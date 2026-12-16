@@ -5,33 +5,47 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class LessonProgress extends Model
+class Course extends Model
 {
     use HasFactory;
 
-    protected $table = 'lesson_progress';
-
     protected $fillable = [
-        'enrollment_id', 'lesson_id', 'watched_seconds',
-        'is_completed', 'completed_at',
+        'teacher_id', 'title', 'description', 'thumbnail',
+        'learning_outcomes', 'level', 'price', 'is_published',
     ];
 
     protected function casts(): array
     {
         return [
-            'is_completed' => 'boolean',
-            'completed_at' => 'datetime',
+            'price' => 'decimal:2',
+            'is_published' => 'boolean',
         ];
     }
 
-    public function enrollment(): BelongsTo
+    public function teacher(): BelongsTo
     {
-        return $this->belongsTo(Enrollment::class);
+        return $this->belongsTo(User::class, 'teacher_id');
     }
 
-    public function lesson(): BelongsTo
+    public function lessons(): HasMany
     {
-        return $this->belongsTo(Lesson::class);
+        return $this->hasMany(Lesson::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(CourseReview::class);
     }
 }

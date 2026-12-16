@@ -3,66 +3,43 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class User extends Authenticatable
+class Assessment extends Model
 {
-    use HasFactory, Notifiable;
+    use HasFactory;
 
     protected $fillable = [
-        'name', 'email', 'password', 'role', 'avatar', 'bio',
-        'specialization', 'approval_status', 'is_active',
+        'lesson_id', 'type', 'title', 'description', 'difficulty',
+        'questions', 'passing_score', 'time_limit_minutes',
+        'requirements', 'deliverables', 'evaluation_criteria', 'model_answer', 'due_date',
+        'max_grade', 'created_by_ai', 'is_published',
     ];
 
-    protected $hidden = ['password'];
+    // model_answer is for instructors and AI grading only — never send it to students.
+    protected $hidden = ['model_answer'];
 
     protected function casts(): array
     {
         return [
-            'password' => 'hashed',
-            'is_active' => 'boolean',
+            'questions' => 'array',
+            'passing_score' => 'decimal:2',
+            'max_grade' => 'decimal:2',
+            'due_date' => 'datetime',
+            'created_by_ai' => 'boolean',
+            'is_published' => 'boolean',
         ];
     }
 
-    public function courses(): HasMany
+    public function lesson(): BelongsTo
     {
-        return $this->hasMany(Course::class, 'teacher_id');
-    }
-
-    public function payments(): HasMany
-    {
-        return $this->hasMany(Payment::class, 'student_id');
-    }
-
-    public function enrollments(): HasMany
-    {
-        return $this->hasMany(Enrollment::class, 'student_id');
+        return $this->belongsTo(Lesson::class);
     }
 
     public function submissions(): HasMany
     {
-        return $this->hasMany(Submission::class, 'student_id');
-    }
-
-    public function aiConversations(): HasMany
-    {
-        return $this->hasMany(AiConversation::class, 'student_id');
-    }
-
-    public function courseReviews(): HasMany
-    {
-        return $this->hasMany(CourseReview::class, 'student_id');
-    }
-
-    public function instructorReviewsGiven(): HasMany
-    {
-        return $this->hasMany(InstructorReview::class, 'student_id');
-    }
-
-    public function instructorReviewsReceived(): HasMany
-    {
-        return $this->hasMany(InstructorReview::class, 'teacher_id');
+        return $this->hasMany(Submission::class);
     }
 }
