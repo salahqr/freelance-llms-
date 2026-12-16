@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Resources\Api\V1\Admin;
+namespace App\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class PaymentDetailResource extends JsonResource
+class StudentResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
