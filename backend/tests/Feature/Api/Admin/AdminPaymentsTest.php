@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests\Feature\Api\V1\Admin;
+namespace Tests\Feature\Api\Admin;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
-class AdminStudentsTest extends TestCase
+class AdminPaymentsTest extends TestCase
 {
     /**
      * A basic feature test example.

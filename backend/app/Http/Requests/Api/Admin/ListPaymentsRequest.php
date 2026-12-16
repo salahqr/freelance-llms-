@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Requests\Api\V1\Admin;
+namespace App\Http\Requests\Api\Admin;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateStudentStatusRequest extends FormRequest
+class ListPaymentsRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
