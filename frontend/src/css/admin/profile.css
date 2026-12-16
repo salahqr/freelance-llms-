@@ -1,0 +1,15 @@
+.profile-card-head { display: flex; align-items: center; gap: var(--space-4); }
+.profile-card-head h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.profile-card-head p, .card-head p { font-size: 14px; }
+
+.profile-actions { gap: 10px; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+
+.password-meter { display: flex; gap: 4px; }
+.password-meter i { flex: 1; height: 4px; border-radius: 2px; background: var(--color-border); transition: background .2s; }
+.password-meter.weak i.on { background: var(--color-danger); }
+.password-meter.fair i.on { background: var(--color-warning); }
+.password-meter.good i.on { background: var(--color-primary); }
+.password-meter.strong i.on { background: var(--color-success); }
+.password-meter-label { font-size: 12px; color: var(--color-muted); }
+
+@media (prefers-reduced-motion: reduce) { .password-meter i { transition: none; } }
