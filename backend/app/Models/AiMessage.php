@@ -5,26 +5,22 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class AiConversation extends Model
+class AiMessage extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['student_id', 'lesson_id', 'title'];
+    public $timestamps = false;
 
-    public function student(): BelongsTo
+    protected $fillable = ['conversation_id', 'sender', 'message', 'created_at'];
+
+    protected function casts(): array
     {
-        return $this->belongsTo(User::class, 'student_id');
+        return ['created_at' => 'datetime'];
     }
 
-    public function lesson(): BelongsTo
+    public function conversation(): BelongsTo
     {
-        return $this->belongsTo(Lesson::class);
-    }
-
-    public function messages(): HasMany
-    {
-        return $this->hasMany(AiMessage::class, 'conversation_id');
+        return $this->belongsTo(AiConversation::class, 'conversation_id');
     }
 }
