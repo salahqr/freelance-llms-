@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookOpen, CircleOff, GraduationCap, Search, Star, Users } from 'lucide-react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import AdminPageHeader from '../../components/admin/layout/AdminPageHeader';
 import { Avatar, DataTable, DonutChart, ErrorState, Pagination, RatingStars, StatCard, StatusBadge } from '../../components/common';
 import { useDebounce } from '../../hooks';
 import { ADMIN_PAGES } from '../../config/adminNavigation';
-import { instructorsService } from '../../services/admin/instructorsService';
+import { fetchInstructors, selectInstructorList } from '../../store/slices/adminInstructorsSlice';
 import { CHART_COLORS } from '../../components/common/constants';
 import { formatDate } from '../../utils/format';
 import '../../css/admin/instructors.css';
@@ -27,6 +28,8 @@ function StatusChart({ title, data, labels, colors }) {
 
 export default function Instructors() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const instructorState = useSelector(selectInstructorList);
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const filterFromUrl = statusForTab(searchParams.get('approval_status') || searchParams.get('status'));
@@ -35,34 +38,16 @@ export default function Instructors() {
   const [page, setPage] = useState(1);
   const [sortBy, setSortBy] = useState('created_at');
   const [sortDirection, setSortDirection] = useState('desc');
-  const [payload, setPayload] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const requestId = useRef(0);
-  const controller = useRef(null);
+  const payload = instructorState.list;
+  const loading = instructorState.listStatus === 'loading' || instructorState.listStatus === 'idle';
+  const error = instructorState.listStatus === 'failed' ? instructorState.listError : null;
   const debouncedSearch = useDebounce(search, 350);
 
-  const load = useCallback(async () => {
-    const id = ++requestId.current;
-    controller.current?.abort();
-    controller.current = new AbortController();
-    setLoading(true);
-    setError(null);
-    try {
-      const result = await instructorsService.list({ page, per_page: 10, search: debouncedSearch, approval_status: filterFromUrl, is_active: active, sort_by: sortBy, sort_direction: sortDirection }, { signal: controller.current.signal });
-      if (id === requestId.current) setPayload(result);
-    } catch (requestError) {
-      if (id === requestId.current) setError(requestError);
-    } finally {
-      if (id === requestId.current) setLoading(false);
-    }
-  }, [page, debouncedSearch, filterFromUrl, active, sortBy, sortDirection]);
-
   useEffect(() => {
-    let cancelled = false;
-    Promise.resolve().then(() => { if (!cancelled) load(); });
-    return () => { cancelled = true; requestId.current += 1; controller.current?.abort(); };
-  }, [load]);
+    const request = dispatch(fetchInstructors({ page, per_page: 10, search: debouncedSearch, approval_status: filterFromUrl, is_active: active, sort_by: sortBy, sort_direction: sortDirection }));
+    return () => request.abort();
+  }, [dispatch, page, debouncedSearch, filterFromUrl, active, sortBy, sortDirection]);
+  const load = () => dispatch(fetchInstructors({ page, per_page: 10, search: debouncedSearch, approval_status: filterFromUrl, is_active: active, sort_by: sortBy, sort_direction: sortDirection }));
 
   const setTab = (value) => {
     const next = new URLSearchParams(searchParams);

@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { ArrowLeft, BookOpen, Check, CircleOff, Mail, Star, Users, X } from 'lucide-react';
 import AdminPageHeader from '../../components/admin/layout/AdminPageHeader';
 import { Alert, Avatar, Badge, Button, ConfirmDialog, ErrorState, Skeleton, StatusBadge, useToast } from '../../components/common';
-import { instructorsService } from '../../services/admin/instructorsService';
+import { decideInstructorApplication, fetchInstructor, selectInstructorDetail, setInstructorActive } from '../../store/slices/adminInstructorsSlice';
 import { formatDate } from '../../utils/format';
 
 function InstructorSummary({ detail }) {
@@ -36,43 +37,32 @@ function CourseCard({ course }) {
 
 export default function InstructorReview() {
   const { id } = useParams();
+  const dispatch = useDispatch();
+  const detailState = useSelector((state) => selectInstructorDetail(state, id));
   const navigate = useNavigate();
   const location = useLocation();
   const toast = useToast();
   const requestedReturnTo = location.state?.returnTo || new URLSearchParams(location.search).get('returnTo');
   const returnTo = requestedReturnTo?.startsWith('/admin/instructors') ? requestedReturnTo : '/admin/instructors';
-  const [detail, setDetail] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [action, setAction] = useState(null);
-  const [saving, setSaving] = useState(false);
   const [conflict, setConflict] = useState('');
-  const requestId = useRef(0);
-
-  const load = useCallback(async () => {
-    const request = ++requestId.current;
-    setLoading(true); setError(null);
-    try {
-      const result = await instructorsService.get(id);
-      if (request === requestId.current) setDetail(result);
-    } catch (requestError) {
-      if (request === requestId.current) setError(requestError);
-    } finally {
-      if (request === requestId.current) setLoading(false);
-    }
-  }, [id]);
+  const [formError, setFormError] = useState(null);
+  const detail = detailState.data;
+  const loading = detailState.status === 'loading' || detailState.status === 'idle';
+  const error = detailState.status === 'failed' ? detailState.error : null;
+  const saving = useSelector((state) => state.adminInstructors.mutationStatus === 'loading');
+  const load = () => dispatch(fetchInstructor(id));
   useEffect(() => {
-    let cancelled = false;
-    Promise.resolve().then(() => { if (!cancelled) load(); });
-    return () => { cancelled = true; requestId.current += 1; };
-  }, [load]);
+    const request = dispatch(fetchInstructor(id));
+    return () => request.abort();
+  }, [dispatch, id]);
 
   const save = async () => {
     if (!action || !detail?.instructor || saving) return;
-    setSaving(true); setConflict('');
+    setConflict(''); setFormError(null);
     try {
-      if (action.type === 'approval') await instructorsService.updateApproval(id, { approval_status: action.value });
-      else await instructorsService.updateStatus(id, { is_active: action.value });
+      if (action.type === 'approval') await dispatch(decideInstructorApplication({ id, approval_status: action.value })).unwrap();
+      else await dispatch(setInstructorActive({ id, is_active: action.value })).unwrap();
       toast.success(action.type === 'approval' ? `Application ${action.value === 'approved' ? 'approved' : 'rejected'}.` : `Instructor account ${action.value ? 'activated' : 'deactivated'}.`);
       setAction(null);
       if (action.type === 'approval') navigate(returnTo, { replace: true, state: { refreshInstructors: true } });
@@ -83,9 +73,9 @@ export default function InstructorReview() {
         await load();
         setAction(null);
       } else if (requestError?.status === 422) {
-        setError(requestError);
+        setFormError(requestError);
       } else toast.error(requestError?.message || 'Could not save this change.');
-    } finally { setSaving(false); }
+    }
   };
 
   const instructor = detail?.instructor;
@@ -96,7 +86,7 @@ export default function InstructorReview() {
       <InstructorSummary detail={detail} />
       <section className="card instructor-review-courses"><div className="card-head"><div><h3>Courses</h3><p className="muted mb-0">Enrollment completion and successful sales by currency.</p></div></div>{detail.courses.length ? <div className="instructor-review-course-grid">{detail.courses.map((course) => <CourseCard key={course.id} course={course} />)}</div> : <p className="muted">This instructor has no courses.</p>}</section>
       <section className="card instructor-review-reviews"><div className="card-head"><div><h3>Recent reviews</h3><p className="muted mb-0">Instructor ratings and comments.</p></div></div>{detail.recent_reviews.length ? <ul>{detail.recent_reviews.map((review) => <li key={review.id}><Avatar src={review.student?.avatar} name={review.student?.name} size={34} /><div className="instructor-review-review-copy"><strong>{review.student?.name || 'Student'}</strong><span className="instructor-review-stars">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)} <small>{review.rating}/5 · {formatDate(review.created_at)}</small></span>{review.comment && <p>{review.comment}</p>}</div></li>)}</ul> : <p className="muted">No instructor reviews yet.</p>}</section>
-      {instructor.approval_status === 'pending' && <section className="card instructor-review-decision"><div><h3>Application decision</h3><p className="muted mb-0">Approve or reject this pending request. The decision cannot be changed later.</p></div><div className="instructor-review-buttons"><Button icon={Check} onClick={() => setAction({ type: 'approval', value: 'approved' })}>Approve application</Button><Button variant="danger" icon={X} onClick={() => setAction({ type: 'approval', value: 'rejected' })}>Reject application</Button></div>{error?.status === 422 && <Alert tone="danger">{error.errors?.approval_status?.[0] || error.message}</Alert>}</section>}
+      {instructor.approval_status === 'pending' && <section className="card instructor-review-decision"><div><h3>Application decision</h3><p className="muted mb-0">Approve or reject this pending request. The decision cannot be changed later.</p></div><div className="instructor-review-buttons"><Button icon={Check} onClick={() => setAction({ type: 'approval', value: 'approved' })}>Approve application</Button><Button variant="danger" icon={X} onClick={() => setAction({ type: 'approval', value: 'rejected' })}>Reject application</Button></div>{formError?.status === 422 && <Alert tone="danger">{formError.errors?.approval_status?.[0] || formError.message}</Alert>}</section>}
       <section className="card instructor-review-account"><div><h3>Account access</h3><p className="muted mb-0">Activation is separate from the application decision. Course and enrollment records are retained.</p></div><Button variant={instructor.is_active ? 'secondary' : 'primary'} icon={instructor.is_active ? CircleOff : Check} onClick={() => setAction({ type: 'status', value: !instructor.is_active })}>{instructor.is_active ? 'Deactivate account' : 'Activate account'}</Button></section>
     </div>}
     <ConfirmDialog open={Boolean(action)} onClose={() => !saving && setAction(null)} onConfirm={save} loading={saving} title={action?.type === 'approval' ? `${action?.value === 'approved' ? 'Approve' : 'Reject'} application?` : `${action?.value ? 'Activate' : 'Deactivate'} account?`} message={action?.type === 'approval' ? `Confirm that you want to ${action.value === 'approved' ? 'approve' : 'reject'} ${instructor?.name}'s instructor application.` : `Confirm that you want to ${action?.value ? 'activate' : 'deactivate'} ${instructor?.name}'s account. Their approval decision and course records will stay unchanged.`} confirmLabel={action?.type === 'approval' ? (action?.value === 'approved' ? 'Approve application' : 'Reject application') : (action?.value ? 'Activate account' : 'Deactivate account')} danger={action?.value === 'rejected' || (action?.type === 'status' && !action.value)} />
