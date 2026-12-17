@@ -44,6 +44,8 @@ export default function AppRoutes() {
         </Route>
 
         <Route element={<ProtectedRoute roles={['student']} loginPath={STUDENT_LOGIN_PATH} />}>
+          <Route path="/checkout/:courseId" element={<Checkout />} />
+          <Route path="/payment/result" element={<PaymentResult />} />
           <Route path="/student/*" element={<StudentRoutes />} />
         </Route>
 
