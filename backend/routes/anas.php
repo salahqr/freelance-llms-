@@ -4,7 +4,11 @@ use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Instructor\AnalyticsController as InstructorAnalyticsController;
 use App\Http\Controllers\Instructor\StudentController as InstructorStudentController;
+use App\Http\Controllers\Student\CheckoutController as StudentCheckoutController;
+use App\Http\Controllers\Student\ProgressController as StudentProgressController;
+use App\Http\Controllers\Student\ResultController as StudentResultController;
 use App\Http\Middleware\EnsureUserIsInstructor;
+use App\Http\Middleware\EnsureUserIsStudent;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')
@@ -25,4 +29,14 @@ Route::prefix('instructor')
         Route::get('/students/{studentId}', [InstructorStudentController::class, 'show'])
             ->whereNumber('studentId');
         Route::get('/analytics', [InstructorAnalyticsController::class, 'index']);
+    });
+
+Route::prefix('student')
+    ->middleware(['auth:sanctum', EnsureUserIsStudent::class, 'active'])
+    ->group(function () {
+        Route::get('/results', [StudentResultController::class, 'index']);
+        Route::get('/results/{submissionId}', [StudentResultController::class, 'show'])
+            ->whereNumber('submissionId');
+        Route::get('/progress', [StudentProgressController::class, 'index']);
+        Route::post('/checkout', [StudentCheckoutController::class, 'store']);
     });

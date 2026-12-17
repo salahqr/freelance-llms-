@@ -2,11 +2,11 @@ import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute, GuestRoute } from './guards';
 import { PageLoader } from '../components/common/Feedback';
-import { INSTRUCTOR_LOGIN_PATH } from '../config/instructorNavigation';
 
 const AdminLogin = lazy(() => import('../pages/admin/AdminLogin'));
 const AdminRoutes = lazy(() => import('./AdminRoutes'));
 const InstructorRoutes = lazy(() => import('./InstructorRoutes'));
+const StudentRoutes = lazy(() => import('./StudentRoutes'));
 const UnauthorizedPage = lazy(() => import('../pages/errors/UnauthorizedPage'));
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
 
@@ -25,8 +25,12 @@ export default function AppRoutes() {
           <Route path="/admin/*" element={<AdminRoutes />} />
         </Route>
 
-        <Route element={<ProtectedRoute roles={['teacher']} loginPath={INSTRUCTOR_LOGIN_PATH} />}>
+        <Route element={<ProtectedRoute roles={['teacher']} loginPath="/admin/login" />}>
           <Route path="/instructor/*" element={<InstructorRoutes />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['student']} loginPath="/admin/login" />}>
+          <Route path="/student/*" element={<StudentRoutes />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
