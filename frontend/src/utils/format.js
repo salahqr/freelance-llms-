@@ -31,3 +31,15 @@ export const roleLabel = (role) => ({ teacher: 'Instructor', student: 'Student',
 export const formatBytes = (b = 0) => (b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1000)} KB`);
 export const splitLines = (text) => String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
 export const homePathFor = (user) => (!user ? '/' : user.role === 'admin' ? '/admin/dashboard' : user.role === 'teacher' ? (user.approval_status === 'approved' ? '/instructor' : '/instructor/pending') : '/student');
+
+export const formatNumber = (n = 0) => Number(n || 0).toLocaleString('en-US');
+export const formatMoney = (amount = 0, currency = 'JOD') =>
+  `${Number(amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+export const formatCompact = (n = 0) => Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n || 0));
+export const formatGrowth = (growth) => {
+  if (!growth) return null;
+  if (growth.value === null) return growth.label === 'new' ? 'New' : 'N/A';
+  return `${growth.value > 0 ? '+' : ''}${growth.value}%`;
+};
+export const localIsoDate = (date = new Date()) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;

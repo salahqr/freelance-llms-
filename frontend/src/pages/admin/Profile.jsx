@@ -6,7 +6,7 @@ import { ADMIN_PAGES } from '../../config/adminNavigation';
 import Button from '../../components/common/Button';
 import { Input } from '../../components/common/FormControls';
 import { Avatar } from '../../components/common/Media';
-import { Badge, StatusBadge } from '../../components/common/Feedback';
+import { StatusBadge } from '../../components/common/Feedback';
 import { profileService } from '../../services/admin/profileService';
 import { fieldErrors } from '../../services/api';
 import { userUpdated } from '../../store/slices/authSlice';
@@ -117,15 +117,7 @@ export default function Profile() {
               <Input label="Full name" icon={UserRound} required autoComplete="name" maxLength={150}
                 value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} error={errors.name} />
               <Input label="Email address" type="email" icon={Mail} required autoComplete="email" maxLength={255}
-                value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} error={errors.email}
-                hint="You sign in with this email." />
-              <div className="field span-2">
-                <span className="field-label">Role</span>
-                <div className="row wrap" style={{ gap: 10 }}>
-                  <Badge tone="primary">{roleLabel(user.role)}</Badge>
-                  <span className="field-hint">Roles cannot be changed from your profile.</span>
-                </div>
-              </div>
+                value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} error={errors.email} />
             </div>
 
             <div className="row end profile-actions">
@@ -170,7 +162,6 @@ export default function Profile() {
             <div><dt>Role</dt><dd>{roleLabel(user.role)}</dd></div>
             <div><dt>Status</dt><dd><StatusBadge status={user.is_active ? 'active' : 'inactive'} label={user.is_active ? 'Active' : 'Inactive'} /></dd></div>
             <div><dt>Member since</dt><dd>{formatDate(user.created_at)}</dd></div>
-            <div><dt>Account ID</dt><dd>#{user.id}</dd></div>
           </dl>
         </aside>
       </div>
