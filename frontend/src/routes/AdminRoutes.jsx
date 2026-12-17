@@ -5,6 +5,7 @@ import AdminLayout from '../layouts/AdminLayout';
 const Dashboard = lazy(() => import('../pages/admin/Dashboard'));
 const Students = lazy(() => import('../pages/admin/Students'));
 const Instructors = lazy(() => import('../pages/admin/Instructors'));
+const InstructorReview = lazy(() => import('../pages/admin/InstructorReview'));
 const Courses = lazy(() => import('../pages/admin/Courses'));
 const Enrollments = lazy(() => import('../pages/admin/Enrollments'));
 const Payments = lazy(() => import('../pages/admin/Payments'));
@@ -19,6 +20,7 @@ export default function AdminRoutes() {
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="students" element={<Students />} />
         <Route path="instructors" element={<Instructors />} />
+        <Route path="instructors/:id" element={<InstructorReview />} />
         <Route path="courses" element={<Courses />} />
         <Route path="enrollments" element={<Enrollments />} />
         <Route path="payments" element={<Payments />} />

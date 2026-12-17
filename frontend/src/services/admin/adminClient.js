@@ -6,7 +6,7 @@ export const cleanParams = (params = {}) =>
   Object.fromEntries(Object.entries(params).filter(([, v]) => v !== '' && v !== null && v !== undefined));
 
 export const adminApi = {
-  list: (path, params) => unwrapPage(api.get(`${ADMIN_PREFIX}${path}`, { params: cleanParams(params) })),
+  list: (path, params, config = {}) => unwrapPage(api.get(`${ADMIN_PREFIX}${path}`, { params: cleanParams(params), signal: config.signal })),
 
   get: (path, params) => unwrap(api.get(`${ADMIN_PREFIX}${path}`, { params: cleanParams(params) })),
   post: (path, body) => unwrap(api.post(`${ADMIN_PREFIX}${path}`, body)),
