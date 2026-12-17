@@ -1,10 +1,10 @@
 <?php
 
-use App\Http\Controllers\Api\V1\Admin\PaymentController;
-use App\Http\Controllers\Api\V1\Admin\StudentController;
+use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\StudentController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('v1/admin')
+Route::prefix('admin')
     ->middleware(['auth:sanctum', 'admin', 'active'])
     ->group(function () {
         Route::get('/students', [StudentController::class, 'index']);
