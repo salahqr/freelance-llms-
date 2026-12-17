@@ -5,6 +5,7 @@ import { PageLoader } from '../components/common/Feedback';
 
 const AdminLogin = lazy(() => import('../pages/admin/AdminLogin'));
 const AdminRoutes = lazy(() => import('./AdminRoutes'));
+const InstructorRoutes = lazy(() => import('./InstructorRoutes'));
 const UnauthorizedPage = lazy(() => import('../pages/errors/UnauthorizedPage'));
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
 
@@ -21,6 +22,10 @@ export default function AppRoutes() {
 
         <Route element={<ProtectedRoute roles={['admin']} loginPath="/admin/login" />}>
           <Route path="/admin/*" element={<AdminRoutes />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['teacher']} loginPath="/admin/login" />}>
+          <Route path="/instructor/*" element={<InstructorRoutes />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
