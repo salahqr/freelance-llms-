@@ -12,10 +12,8 @@ class EnsureUserIsAdmin
     {
         $user = $request->user();
 
-        if (! $user || $user->role !== 'admin') {
-            return response()->json([
-                'message' => 'Forbidden.',
-            ], 403);
+        if (! $user || $user->role !== 'admin' || ! $user->is_active) {
+            abort(403, 'This action is restricted to administrators.');
         }
 
         return $next($request);

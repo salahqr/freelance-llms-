@@ -1,0 +1,165 @@
+.instructor-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; }
+.instructor-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.instructor-chart-card { padding: 18px 20px; }
+.instructor-chart-card h3 { margin: 0 0 8px; font-size: 14px; }
+.instructor-chart-content { display: grid; grid-template-columns: minmax(130px, 190px) 1fr; align-items: center; gap: 12px; }
+.instructor-chart-legend { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.instructor-chart-legend li { display: grid; grid-template-columns: 9px 1fr auto; align-items: center; gap: 8px; font-size: 12px; color: var(--color-muted); }
+.instructor-chart-legend strong { color: var(--color-text); font-size: 13px; }
+.instructor-legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+.instructor-directory { padding: 0; overflow: hidden; }
+.instructor-directory-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px 18px; }
+.instructor-directory-head h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.instructor-directory-head p { font-size: 13px; }
+.instructor-total { flex-shrink: 0; border: 1px solid var(--color-border); border-radius: 999px; padding: 5px 11px; color: var(--color-muted); font-size: 12px; font-weight: 600; }
+.instructor-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 0 24px 18px; }
+.instructor-search { flex: 1 1 260px; max-width: 440px; }
+.instructor-search .input { height: 40px; }
+.instructor-sort, .instructor-account-filter { display: grid; gap: 5px; color: var(--color-muted); font-size: 12px; font-weight: 600; }
+.instructor-sort .select, .instructor-account-filter .select { height: 40px; min-width: 150px; padding-top: 0; padding-bottom: 0; font-size: 13px; }
+.instructor-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--color-border); overflow: visible; }
+.instructor-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 0 0 auto; border: 1px solid var(--color-border); border-radius: var(--radius-full); margin: 0; padding: 7px 12px; color: var(--color-muted); background: var(--color-white); font: inherit; font-size: 12px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: color .18s, background .18s, border-color .18s; }
+.instructor-tabs button:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.instructor-tabs button.active { border-color: var(--color-lavender); background: var(--color-lavender); color: var(--color-primary); }
+.instructor-tabs button span { display: grid; min-width: 20px; height: 20px; place-items: center; border-radius: 999px; padding: 0 5px; background: var(--color-warning-soft); color: var(--color-warning); font-size: 11px; }
+.instructor-directory .table-wrap { max-width: 100%; overflow-x: hidden; border: 0; border-radius: 0; }
+.instructor-directory .table { width: 100%; min-width: 0; table-layout: fixed; }
+.instructor-directory .table { font-size: 12px; }
+.instructor-directory .table th, .instructor-directory .table td { padding: 10px 7px; overflow-wrap: anywhere; }
+.instructor-directory .table th { white-space: normal; }
+.instructor-directory .table th:nth-child(1), .instructor-directory .table td:nth-child(1) { width: 20%; }
+.instructor-directory .table th:nth-child(2), .instructor-directory .table td:nth-child(2) { width: 12%; }
+.instructor-directory .table th:nth-child(3), .instructor-directory .table td:nth-child(3),
+.instructor-directory .table th:nth-child(4), .instructor-directory .table td:nth-child(4) { width: 7%; }
+.instructor-directory .table th:nth-child(5), .instructor-directory .table td:nth-child(5) { width: 12%; }
+.instructor-directory .table th:nth-child(6), .instructor-directory .table td:nth-child(6) { width: 10%; }
+.instructor-directory .table th:nth-child(7), .instructor-directory .table td:nth-child(7),
+.instructor-directory .table th:nth-child(8), .instructor-directory .table td:nth-child(8) { width: 10.5%; }
+.instructor-directory .table th:nth-child(9), .instructor-directory .table td:nth-child(9) { width: 11%; }
+.instructor-directory .table th:first-child, .instructor-directory .table td:first-child { padding-left: 24px; }
+.instructor-directory .table th:last-child, .instructor-directory .table td:last-child { padding-right: 24px; }
+.instructor-identity { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.instructor-identity .avatar { flex: 0 0 auto; }
+.instructor-identity-copy { display: grid; gap: 3px; min-width: 0; }
+.instructor-identity-copy strong { overflow: hidden; color: var(--color-text); text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.instructor-identity-copy span { overflow: hidden; color: var(--color-muted); text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.instructor-table-metric { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--color-muted); }
+.instructor-details-button { padding-inline: 7px; font-size: 11px; white-space: nowrap; }
+.instructor-actions { display: flex; align-items: center; justify-content: flex-end; gap: 5px; white-space: nowrap; }
+.instructor-actions .btn { padding-inline: 9px; }
+.instructor-open { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--color-muted); cursor: pointer; }
+.instructor-open:hover { background: var(--color-lavender); color: var(--color-primary); }
+.instructor-directory > .pagination { padding: 0 24px 20px; margin-top: 16px; }
+.instructor-detail-loading { display: grid; gap: 18px; }
+.instructor-detail { display: grid; gap: 20px; }
+.instructor-profile { display: flex; align-items: center; gap: 14px; }
+.instructor-profile h3 { margin: 0 0 5px; font-size: 1.05rem; }
+.instructor-profile a { display: inline-flex; align-items: center; gap: 6px; color: var(--color-muted); font-size: 13px; text-decoration: none; overflow-wrap: anywhere; }
+.instructor-profile a:hover { color: var(--color-primary); }
+.instructor-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.instructor-bio { margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
+.instructor-detail-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.instructor-detail-stats > div { display: grid; justify-items: center; gap: 4px; padding: 14px 6px; border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-primary); text-align: center; }
+.instructor-detail-stats strong { color: var(--color-text); font-size: 17px; }
+.instructor-detail-stats span { color: var(--color-muted); font-size: 11px; }
+.instructor-detail-section { border-top: 1px solid var(--color-border); padding-top: 16px; }
+.instructor-detail-section h4 { margin: 0 0 12px; font-size: 13px; }
+.instructor-detail-section dl { display: grid; gap: 12px; margin: 0; }
+.instructor-detail-section dl div { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.instructor-detail-section dt { color: var(--color-muted); }
+.instructor-detail-section dd { margin: 0; color: var(--color-text); text-align: right; }
+.instructor-course-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.instructor-course-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.instructor-course-list li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.instructor-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.instructor-review-page { display: grid; gap: 18px; max-width: 1100px; margin: 0 auto; }
+.instructor-review-loading { display: grid; gap: 16px; }
+.instructor-review-profile { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
+.instructor-review-profile-info { min-width: 0; }
+.instructor-review-profile-info h3 { margin: 0 0 5px; font-size: 1.2rem; }
+.instructor-review-profile-info a { display: inline-flex; align-items: center; gap: 6px; color: var(--color-muted); font-size: 13px; text-decoration: none; overflow-wrap: anywhere; }
+.instructor-review-profile-info p { margin: 6px 0 0; color: var(--color-muted); font-size: 12px; }
+.instructor-review-state { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.instructor-review-bio { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.instructor-review-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.instructor-review-kpis .card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; row-gap: 3px; padding: 16px; }
+.instructor-review-kpis svg { grid-row: span 2; color: var(--color-primary); }
+.instructor-review-kpis strong { color: var(--color-text); font-size: 18px; }
+.instructor-review-kpis span { color: var(--color-muted); font-size: 12px; }
+.instructor-review-kpis small { display: block; font-size: 10px; }
+.instructor-review-courses, .instructor-review-reviews { padding: 22px; }
+.instructor-review-courses .card-head, .instructor-review-reviews .card-head { margin-bottom: 16px; }
+.instructor-review-courses .card-head h3, .instructor-review-reviews .card-head h3 { margin: 0 0 4px; font-size: 1rem; }
+.instructor-review-courses .card-head p, .instructor-review-reviews .card-head p { font-size: 12px; }
+.instructor-review-course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.instructor-review-course { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.instructor-review-course-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.instructor-review-course-head > div { display: grid; align-items: start; justify-items: start; gap: 8px; }
+.instructor-review-course-head h4 { margin: 0; font-size: 14px; }
+.instructor-review-enrollments { flex-shrink: 0; color: var(--color-muted); font-size: 12px; }
+.instructor-review-course-progress { display: flex; justify-content: space-between; color: var(--color-muted); font-size: 12px; }
+.instructor-review-course-progress strong { color: var(--color-text); }
+.instructor-review-progress { height: 7px; overflow: hidden; border-radius: 99px; background: var(--color-lavender); }
+.instructor-review-progress span { display: block; height: 100%; border-radius: inherit; background: var(--color-primary); }
+.instructor-review-revenue { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; color: var(--color-muted); font-size: 12px; }
+.instructor-review-revenue strong { flex-basis: 100%; color: var(--color-text); font-size: 12px; }
+.instructor-review-revenue > span:not(.muted) { padding: 4px 8px; border-radius: 99px; background: var(--color-surface); color: var(--color-text); font-weight: 600; }
+.instructor-review-reviews ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.instructor-review-reviews li { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+.instructor-review-reviews li:last-child { padding-bottom: 0; border: 0; }
+.instructor-review-review-copy { display: grid; gap: 4px; min-width: 0; }
+.instructor-review-review-copy > strong { font-size: 13px; }
+.instructor-review-review-copy p { margin: 2px 0 0; color: var(--color-muted); font-size: 13px; line-height: 1.5; }
+.instructor-review-stars { color: #D97706; font-size: 14px; }
+.instructor-review-stars small { margin-left: 5px; color: var(--color-muted); font-size: 11px; }
+.instructor-review-decision, .instructor-review-account { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.instructor-review-decision h3, .instructor-review-account h3 { margin: 0 0 4px; font-size: 15px; }
+.instructor-review-decision p, .instructor-review-account p { max-width: 650px; font-size: 12px; }
+.instructor-review-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.instructor-review-decision > .alert { flex-basis: 100%; }
+@media (max-width: 1100px) { .instructor-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .instructor-charts { grid-template-columns: 1fr; }
+  .instructor-stats { gap: 10px; }
+  .instructor-stats .card { padding: 14px; gap: 10px; }
+  .instructor-stats .stat-icon { width: 38px; height: 38px; }
+  .instructor-stats .stat-value { font-size: 1.25rem; }
+  .instructor-directory-head { align-items: flex-start; padding: 18px 16px 14px; }
+  .instructor-total { font-size: 11px; }
+  .instructor-toolbar { padding: 0 16px 14px; }
+  .instructor-search { flex-basis: 100%; max-width: none; }
+  .instructor-sort, .instructor-account-filter { flex: 1; }
+  .instructor-sort .select, .instructor-account-filter .select { min-width: 0; width: 100%; }
+  .instructor-tabs { gap: 7px; padding: 12px 16px; }
+  .instructor-tabs button { padding: 7px 10px; font-size: 11px; }
+  .instructor-directory .table-wrap { overflow: visible; }
+  .instructor-directory .table, .instructor-directory .table tbody { display: block; width: 100%; }
+  .instructor-directory .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .instructor-directory .table tbody { display: grid; gap: 10px; padding: 12px; }
+  .instructor-directory .table tbody tr { display: grid; grid-template-columns: 1fr; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-white); }
+  .instructor-directory .table tbody tr:hover { background: var(--color-white); }
+  .instructor-directory .table tbody td { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: auto; min-width: 0; padding: 8px 12px; border-bottom: 1px solid var(--color-border); text-align: right; }
+  .instructor-directory .table tbody td::before { flex: 0 0 auto; color: var(--color-muted); font-size: 11px; font-weight: 600; text-align: left; }
+  .instructor-directory .table tbody td:nth-child(1) { justify-content: flex-start; padding: 13px 12px; }
+  .instructor-directory .table tbody td:nth-child(1)::before { content: none; }
+  .instructor-directory .table tbody td:nth-child(2)::before { content: 'Specialization'; }
+  .instructor-directory .table tbody td:nth-child(3)::before { content: 'Courses'; }
+  .instructor-directory .table tbody td:nth-child(4)::before { content: 'Students'; }
+  .instructor-directory .table tbody td:nth-child(5)::before { content: 'Rating'; }
+  .instructor-directory .table tbody td:nth-child(6)::before { content: 'Joined'; }
+  .instructor-directory .table tbody td:nth-child(7)::before { content: 'Request'; }
+  .instructor-directory .table tbody td:nth-child(8)::before { content: 'Account'; }
+  .instructor-directory .table tbody td:nth-child(9) { justify-content: flex-end; border-bottom: 0; }
+  .instructor-directory .table tbody td:nth-child(9)::before { content: none; }
+  .instructor-directory .instructor-identity-copy { max-width: calc(100vw - 120px); text-align: left; }
+  .instructor-directory .instructor-identity-copy strong, .instructor-directory .instructor-identity-copy span { max-width: 100%; }
+  .instructor-directory .table .rating { justify-content: flex-end; flex-wrap: wrap; }
+  .instructor-directory > .pagination { padding-inline: 16px; }
+  .instructor-review-profile { grid-template-columns: auto 1fr; padding: 18px; }
+  .instructor-review-state { grid-column: 1 / -1; justify-content: flex-start; }
+  .instructor-review-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .instructor-review-kpis .card { padding: 12px; }
+  .instructor-review-course-grid { grid-template-columns: 1fr; }
+  .instructor-review-decision, .instructor-review-account { align-items: flex-start; }
+  .instructor-review-buttons { width: 100%; }
+}
