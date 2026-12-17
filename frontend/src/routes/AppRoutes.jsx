@@ -9,6 +9,9 @@ const ForgotPassword = lazy(() => import('../pages/auth/ForgotPassword'));
 const ResetPassword = lazy(() => import('../pages/auth/ResetPassword'));
 const InstructorPending = lazy(() => import('../pages/auth/InstructorPending'));
 
+const Checkout = lazy(() => import('../pages/student/Checkout'));
+const PaymentResult = lazy(() => import('../pages/student/PaymentResult'));
+
 const AdminLogin = lazy(() => import('../pages/admin/AdminLogin'));
 const AdminRoutes = lazy(() => import('./AdminRoutes'));
 const InstructorRoutes = lazy(() => import('./InstructorRoutes'));
@@ -44,6 +47,8 @@ export default function AppRoutes() {
         </Route>
 
         <Route element={<ProtectedRoute roles={['student']} loginPath="/login" />}>
+          <Route path="/checkout/:courseId" element={<Checkout />} />
+          <Route path="/payment/result" element={<PaymentResult />} />
           <Route path="/student/*" element={<StudentRoutes />} />
         </Route>
 

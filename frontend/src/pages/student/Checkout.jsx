@@ -1,20 +1,12 @@
-import { useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, CreditCard, ShieldCheck } from 'lucide-react';
-import { Button, Card, StatusBadge } from '../../components/common';
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, BookOpen, CheckCircle2, ExternalLink, Lock, ShieldCheck } from 'lucide-react';
+import { Button, Card, ErrorState, Skeleton, StatusBadge } from '../../components/common';
 import { studentCheckoutService } from '../../services/student/checkoutService';
 
-const PAYMENT_METHODS = [
-  { value: 'card', label: 'Credit / Debit Card' },
-  { value: 'cliq', label: 'CliQ / Instant Transfer' },
-  { value: 'wallet', label: 'Mobile Wallet' },
-];
-
-const CURRENCIES = ['JOD', 'USD', 'EUR'];
-
-const formatMoney = (amount, currency = 'JOD') => {
+const formatMoney = (amount, currency = 'USD') => {
   if (amount === null || amount === undefined) return '—';
-  const code = String(currency || 'JOD').toUpperCase();
+  const code = String(currency || 'USD').toUpperCase();
   const num = Number(amount);
   if (Number.isNaN(num)) return `${amount} ${code}`;
   try {
@@ -26,92 +18,54 @@ const formatMoney = (amount, currency = 'JOD') => {
 
 export default function Checkout() {
   const { courseId } = useParams();
-  const location = useLocation();
   const navigate = useNavigate();
 
-  const courseState = location.state?.course || null;
-
-  const [paymentMethod, setPaymentMethod] = useState('card');
-  const [currency, setCurrency] = useState('JOD');
-  const [cardHolder, setCardHolder] = useState('');
-  const [cardNumber, setCardNumber] = useState('');
-  const [expiry, setExpiry] = useState('');
-  const [cvv, setCvv] = useState('');
-
-  const [submitting, setSubmitting] = useState(false);
+  const [course, setCourse] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [receipt, setReceipt] = useState(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const [redirecting, setRedirecting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
+
+  const fetchCourse = useCallback(async () => {
+    setLoading(true);
     setError(null);
-
-    if (paymentMethod === 'card' && (!cardHolder.trim() || cardNumber.replace(/\s+/g, '').length < 12)) {
-      setError('Please enter valid cardholder name and card number.');
-      return;
-    }
-
-    setSubmitting(true);
     try {
-      const res = await studentCheckoutService.checkout({
-        course_id: Number(courseId),
-        payment_method: paymentMethod,
-        currency,
-      });
-      const payload = res?.payment ? res : res?.data || res;
-      setReceipt(payload);
+      const res = await studentCheckoutService.getCourse(courseId);
+      setCourse(res);
     } catch (err) {
-      setError(err?.response?.data?.message || err?.message || 'Payment failed. Please try again.');
+      setError(err?.response?.data?.message || err?.message || 'Could not load course details.');
     } finally {
-      setSubmitting(false);
+      setLoading(false);
+    }
+  }, [courseId]);
+
+  useEffect(() => {
+    fetchCourse();
+  }, [fetchCourse]);
+
+  const handleStripeCheckout = async () => {
+    setSubmitError(null);
+    setRedirecting(true);
+    try {
+      const res = await studentCheckoutService.createSession({
+        course_id: Number(courseId),
+        currency: course?.currency,
+      });
+
+      if (!res?.checkout_url) {
+        throw new Error('Stripe checkout URL was not returned.');
+      }
+
+      window.location.assign(res.checkout_url);
+    } catch (err) {
+      setSubmitError(err?.response?.data?.message || err?.message || 'Failed to start Stripe checkout.');
+      setRedirecting(false);
     }
   };
 
-  if (receipt?.payment) {
-    const { payment } = receipt;
-    return (
-      <div style={{ maxWidth: 560, margin: '0 auto', display: 'grid', gap: 16 }}>
-        <Card style={{ padding: 24, textAlign: 'center', display: 'grid', gap: 12, justifyItems: 'center' }}>
-          <CheckCircle2 size={46} color="var(--color-success, #16a34a)" />
-          <h1 style={{ margin: 0, fontSize: 22 }}>Payment Successful</h1>
-          <p className="small muted" style={{ margin: 0 }}>
-            Your enrollment is now active and you can start learning immediately.
-          </p>
-
-          <Card style={{ width: '100%', padding: 16, textAlign: 'left', display: 'grid', gap: 8 }}>
-            <div className="row between small">
-              <span className="muted">Course</span>
-              <strong>{payment.course_title}</strong>
-            </div>
-            <div className="row between small">
-              <span className="muted">Transaction ID</span>
-              <strong>{payment.transaction_id}</strong>
-            </div>
-            <div className="row between small">
-              <span className="muted">Amount Paid</span>
-              <strong>{formatMoney(payment.amount, payment.currency)}</strong>
-            </div>
-            <div className="row between small">
-              <span className="muted">Payment Method</span>
-              <strong style={{ textTransform: 'uppercase' }}>{payment.payment_method}</strong>
-            </div>
-            <div className="row between small">
-              <span className="muted">Status</span>
-              <StatusBadge status={payment.status} label={payment.status} />
-            </div>
-          </Card>
-
-          <div className="row" style={{ gap: 10, marginTop: 8 }}>
-            <Button onClick={() => navigate('/student/progress')}>Go to My Progress</Button>
-            <Button variant="ghost" onClick={() => navigate('/student/results')}>View Results</Button>
-          </div>
-        </Card>
-      </div>
-    );
-  }
-
   return (
-    <div style={{ maxWidth: 600, margin: '0 auto', display: 'grid', gap: 16 }}>
+    <div style={{ maxWidth: 640, margin: '32px auto', padding: '0 20px', display: 'grid', gap: 16 }}>
       <div>
         <Button variant="ghost" size="sm" onClick={() => navigate(-1)}>
           <ArrowLeft size={15} /> Back
@@ -121,158 +75,92 @@ export default function Checkout() {
       <div>
         <h1 style={{ margin: 0, fontSize: 24 }}>Course Checkout</h1>
         <p className="muted small" style={{ margin: '4px 0 0' }}>
-          Complete your payment to unlock full course access.
+          Review your order and continue to Stripe&apos;s secure payment page.
         </p>
       </div>
 
-      <Card style={{ padding: 18 }}>
-        <div className="row between" style={{ gap: 12, flexWrap: 'wrap' }}>
-          <div>
-            <div className="xs muted">Course</div>
-            <div className="strong">{courseState?.title || `Course #${courseId}`}</div>
-          </div>
-          {courseState?.price !== undefined && (
-            <div className="strong" style={{ fontSize: 20 }}>
-              {formatMoney(courseState.price, currency)}
-            </div>
-          )}
-        </div>
-      </Card>
-
-      <Card style={{ padding: 20 }}>
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 14 }}>
-          <div>
-            <label className="filter-label" style={{ display: 'block', marginBottom: 6 }}>Payment Method</label>
-            <div style={{ display: 'grid', gap: 8 }}>
-              {PAYMENT_METHODS.map((method) => (
-                <label
-                  key={method.value}
-                  className="row small"
-                  style={{
-                    gap: 10,
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    border: `1px solid ${paymentMethod === method.value ? 'var(--color-primary, #4f46e5)' : 'var(--color-border, #e5e7eb)'}`,
-                    cursor: 'pointer',
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="payment_method"
-                    value={method.value}
-                    checked={paymentMethod === method.value}
-                    onChange={(e) => setPaymentMethod(e.target.value)}
-                  />
-                  <CreditCard size={16} />
-                  <span>{method.label}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="checkout-currency" className="filter-label" style={{ display: 'block', marginBottom: 6 }}>
-              Currency
-            </label>
-            <select
-              id="checkout-currency"
-              className="filter-select"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-              style={{ width: '100%' }}
-            >
-              {CURRENCIES.map((code) => (
-                <option key={code} value={code}>{code}</option>
-              ))}
-            </select>
-          </div>
-
-          {paymentMethod === 'card' && (
-            <div style={{ display: 'grid', gap: 12 }}>
-              <div>
-                <label htmlFor="card-holder" className="filter-label" style={{ display: 'block', marginBottom: 4 }}>
-                  Cardholder Name
-                </label>
-                <input
-                  id="card-holder"
-                  type="text"
-                  className="filter-select"
-                  style={{ width: '100%' }}
-                  placeholder="Full name on card"
-                  value={cardHolder}
-                  onChange={(e) => setCardHolder(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div>
-                <label htmlFor="card-number" className="filter-label" style={{ display: 'block', marginBottom: 4 }}>
-                  Card Number
-                </label>
-                <input
-                  id="card-number"
-                  type="text"
-                  className="filter-select"
-                  style={{ width: '100%' }}
-                  placeholder="4242 4242 4242 4242"
-                  value={cardNumber}
-                  onChange={(e) => setCardNumber(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <div>
-                  <label htmlFor="card-expiry" className="filter-label" style={{ display: 'block', marginBottom: 4 }}>
-                    Expiry Date
-                  </label>
-                  <input
-                    id="card-expiry"
-                    type="text"
-                    className="filter-select"
-                    style={{ width: '100%' }}
-                    placeholder="MM/YY"
-                    value={expiry}
-                    onChange={(e) => setExpiry(e.target.value)}
-                    required
-                  />
+      {loading ? (
+        <Card style={{ padding: 20, display: 'grid', gap: 12 }}>
+          <Skeleton height={26} width="60%" />
+          <Skeleton height={18} width="40%" />
+          <Skeleton height={80} />
+        </Card>
+      ) : error ? (
+        <ErrorState message={error} onRetry={fetchCourse} />
+      ) : course ? (
+        <>
+          <Card style={{ padding: 20, display: 'grid', gap: 14 }}>
+            <div className="row between" style={{ gap: 12, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+              <div style={{ display: 'grid', gap: 6 }}>
+                <div className="row" style={{ gap: 8 }}>
+                  {course.level && <StatusBadge status={course.level} label={course.level} />}
+                  <span className="xs muted row" style={{ gap: 4 }}>
+                    <BookOpen size={13} /> {course.lessons_count} lessons
+                  </span>
                 </div>
-                <div>
-                  <label htmlFor="card-cvv" className="filter-label" style={{ display: 'block', marginBottom: 4 }}>
-                    CVV
-                  </label>
-                  <input
-                    id="card-cvv"
-                    type="password"
-                    className="filter-select"
-                    style={{ width: '100%' }}
-                    placeholder="123"
-                    maxLength={4}
-                    value={cvv}
-                    onChange={(e) => setCvv(e.target.value)}
-                    required
-                  />
+                <h2 style={{ margin: 0, fontSize: 19 }}>{course.title}</h2>
+                <div className="xs muted">Instructor: {course.teacher_name}</div>
+              </div>
+
+              <div style={{ textAlign: 'right' }}>
+                <div className="xs muted">Total</div>
+                <div className="strong" style={{ fontSize: 24, color: 'var(--color-primary, #4f46e5)' }}>
+                  {course.price > 0 ? formatMoney(course.price, course.currency) : 'Free'}
                 </div>
               </div>
             </div>
-          )}
 
-          {error && (
-            <div className="small" style={{ color: 'var(--color-danger, #dc2626)', padding: '8px 12px', borderRadius: 8, background: '#fef2f2' }}>
-              {error}
-            </div>
-          )}
+            {course.description && (
+              <p className="small muted" style={{ margin: 0 }}>{course.description}</p>
+            )}
+          </Card>
 
-          <div className="row between" style={{ marginTop: 6, flexWrap: 'wrap', gap: 10 }}>
-            <span className="xs muted row" style={{ gap: 6 }}>
-              <ShieldCheck size={15} /> Instant enrollment upon confirmation
-            </span>
-            <Button type="submit" disabled={submitting}>
-              {submitting ? 'Processing...' : 'Confirm & Pay'}
-            </Button>
-          </div>
-        </form>
-      </Card>
+          <Card style={{ padding: 20, display: 'grid', gap: 14 }}>
+            {course.already_enrolled ? (
+              <div style={{ display: 'grid', gap: 12 }}>
+                <div className="row small strong" style={{ gap: 8, color: 'var(--color-success, #16a34a)' }}>
+                  <CheckCircle2 size={18} /> You are already enrolled in this course.
+                </div>
+                <div>
+                  <Button onClick={() => navigate('/student/progress')}>Go to My Progress</Button>
+                </div>
+              </div>
+            ) : course.price <= 0 ? (
+              <div className="small muted">
+                This course is free and does not require Stripe payment. Enroll directly from the course page.
+              </div>
+            ) : (
+              <>
+                <div style={{ display: 'grid', gap: 6 }}>
+                  <div className="strong small">Secure Checkout via Stripe</div>
+                  <p className="xs muted" style={{ margin: 0 }}>
+                    You will be redirected to Stripe to complete your payment safely. Once confirmed, you&apos;ll return here automatically and your enrollment will activate immediately.
+                  </p>
+                </div>
+
+                {submitError && (
+                  <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: '#fef2f2', color: '#dc2626' }}>
+                    {submitError}
+                  </div>
+                )}
+
+                <div className="row between" style={{ flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
+                  <span className="xs muted row" style={{ gap: 6 }}>
+                    <Lock size={14} /> Encrypted by Stripe · <ShieldCheck size={14} /> Instant access
+                  </span>
+                  <Button onClick={handleStripeCheckout} disabled={redirecting}>
+                    {redirecting ? 'Redirecting to Stripe...' : (
+                      <>
+                        Pay {formatMoney(course.price, course.currency)} with Stripe <ExternalLink size={15} />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </>
+            )}
+          </Card>
+        </>
+      ) : null}
     </div>
   );
 }

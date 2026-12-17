@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
+use App\Services\StripeCheckoutService;
 
 class StudentDashboardTasksTest extends TestCase
 {
@@ -257,5 +258,98 @@ class StudentDashboardTasksTest extends TestCase
             'course_id' => $paidCourseId,
             'payment_method' => 'card',
         ])->assertStatus(409);
+    }
+
+
+    public function test_stripe_checkout_creates_pending_payment_and_verifies_enrollment_idempotently(): void
+    {
+        $teacher = $this->createUser('teacher');
+        $student = $this->createUser('student');
+        $otherStudent = $this->createUser('student');
+
+        $paidCourseId = DB::table('courses')->insertGetId([
+            'teacher_id' => $teacher->id,
+            'title' => 'Advanced Laravel',
+            'level' => 'advanced',
+            'price' => 75.50,
+            'is_published' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $freeCourseId = DB::table('courses')->insertGetId([
+            'teacher_id' => $teacher->id,
+            'title' => 'Free Intro',
+            'level' => 'beginner',
+            'price' => 0,
+            'is_published' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->mock(StripeCheckoutService::class, function ($mock) use ($student, $paidCourseId) {
+            $mock->shouldReceive('createCheckoutSession')->once()->andReturn([
+                'id' => 'cs_test_lancehub_123',
+                'url' => 'https://checkout.stripe.com/c/pay/cs_test_lancehub_123',
+                'status' => 'open',
+                'payment_status' => 'unpaid',
+            ]);
+
+            $mock->shouldReceive('retrieveCheckoutSession')
+                ->with('cs_test_lancehub_123')
+                ->times(3)
+                ->andReturn([
+                    'id' => 'cs_test_lancehub_123',
+                    'status' => 'complete',
+                    'payment_status' => 'paid',
+                    'currency' => 'USD',
+                    'amount_total' => 7550,
+                    'metadata' => [
+                        'student_id' => (string) $student->id,
+                        'course_id' => (string) $paidCourseId,
+                    ],
+                ]);
+        });
+
+        Sanctum::actingAs($student);
+
+        $this->postJson('/api/student/checkout/session', [
+            'course_id' => $freeCourseId,
+        ])->assertStatus(422);
+
+        $sessionRes = $this->postJson('/api/student/checkout/session', [
+            'course_id' => $paidCourseId,
+            'currency' => 'USD',
+        ])->assertCreated();
+
+        $sessionRes->assertJsonPath('data.session_id', 'cs_test_lancehub_123');
+        $sessionRes->assertJsonPath('data.checkout_url', 'https://checkout.stripe.com/c/pay/cs_test_lancehub_123');
+        $this->assertDatabaseHas('payments', [
+            'student_id' => $student->id,
+            'course_id' => $paidCourseId,
+            'transaction_id' => 'cs_test_lancehub_123',
+            'status' => 'pending',
+        ]);
+
+        Sanctum::actingAs($otherStudent);
+        $this->postJson('/api/student/checkout/verify', [
+            'session_id' => 'cs_test_lancehub_123',
+        ])->assertForbidden();
+
+        Sanctum::actingAs($student);
+        $verify1 = $this->postJson('/api/student/checkout/verify', [
+            'session_id' => 'cs_test_lancehub_123',
+        ])->assertOk();
+
+        $verify1->assertJsonPath('data.verified', true);
+        $verify1->assertJsonPath('data.payment.status', 'succeeded');
+        $verify1->assertJsonPath('data.enrollment.status', 'active');
+
+        $this->postJson('/api/student/checkout/verify', [
+            'session_id' => 'cs_test_lancehub_123',
+        ])->assertOk();
+
+        $this->assertEquals(1, DB::table('payments')->where('transaction_id', 'cs_test_lancehub_123')->count());
+        $this->assertEquals(1, DB::table('enrollments')->where('student_id', $student->id)->where('course_id', $paidCourseId)->count());
     }
 }

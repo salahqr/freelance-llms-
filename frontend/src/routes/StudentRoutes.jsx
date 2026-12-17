@@ -2,7 +2,8 @@ import { lazy, Suspense } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Award, LogOut, TrendingUp } from 'lucide-react';
-import { Avatar, Button } from '../components/common';
+import { Button } from '../components/common';
+import { Avatar } from '../components/common/Media';
 import { PageLoader } from '../components/common/Feedback';
 import { logout, selectUser } from '../store/slices/authSlice';
 
@@ -66,5 +67,21 @@ function StudentShell() {
       </nav>
       <Outlet />
     </div>
+  );
+}
+
+export default function StudentRoutes() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route element={<StudentShell />}>
+          <Route index element={<Navigate to="progress" replace />} />
+          <Route path="results" element={<Results />} />
+          <Route path="progress" element={<MyProgress />} />
+          <Route path="checkout/:courseId" element={<Checkout />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }
