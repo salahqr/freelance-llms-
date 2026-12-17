@@ -5,6 +5,11 @@ import { PageLoader } from '../components/common/Feedback';
 import { INSTRUCTOR_LOGIN_PATH } from '../config/instructorNavigation';
 import { STUDENT_LOGIN_PATH } from '../config/studentNavigation';
 
+const Login = lazy(() => import('../pages/auth/Login'));
+const Register = lazy(() => import('../pages/auth/Register'));
+const ForgotPassword = lazy(() => import('../pages/auth/ForgotPassword'));
+const ResetPassword = lazy(() => import('../pages/auth/ResetPassword'));
+const InstructorPending = lazy(() => import('../pages/auth/InstructorPending'));
 const AdminLogin = lazy(() => import('../pages/admin/AdminLogin'));
 const AdminRoutes = lazy(() => import('./AdminRoutes'));
 const InstructorRoutes = lazy(() => import('./InstructorRoutes'));
@@ -19,6 +24,10 @@ export default function AppRoutes() {
         <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
         <Route element={<GuestRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin/login" element={<AdminLogin />} />
         </Route>
 
@@ -27,6 +36,10 @@ export default function AppRoutes() {
         </Route>
 
         <Route element={<ProtectedRoute roles={['teacher']} loginPath={INSTRUCTOR_LOGIN_PATH} />}>
+          <Route path="/instructor/pending" element={<InstructorPending />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['teacher']} requireApproved loginPath={INSTRUCTOR_LOGIN_PATH} />}>
           <Route path="/instructor/*" element={<InstructorRoutes />} />
         </Route>
 
