@@ -1,13 +1,12 @@
 import api, { unwrap, unwrapPage } from '../api';
+import { cleanParams } from '../admin/adminClient';
 
 export const INSTRUCTOR_PREFIX = '/instructor';
 
-export const cleanParams = (params = {}) =>
-  Object.fromEntries(Object.entries(params).filter(([, v]) => v !== '' && v !== null && v !== undefined));
-
+// Calls /api/instructor/* (Laravel checks the user is an approved instructor: middleware "instructor").
+// Same helpers as adminApi: list() returns the whole page {success, data}, the others return data only.
 export const instructorApi = {
-  list: (path, params, config = {}) =>
-    unwrapPage(api.get(`${INSTRUCTOR_PREFIX}${path}`, { params: cleanParams(params), signal: config.signal })),
+  list: (path, params, config = {}) => unwrapPage(api.get(`${INSTRUCTOR_PREFIX}${path}`, { params: cleanParams(params), signal: config.signal })),
 
   get: (path, params) => unwrap(api.get(`${INSTRUCTOR_PREFIX}${path}`, { params: cleanParams(params) })),
   post: (path, body) => unwrap(api.post(`${INSTRUCTOR_PREFIX}${path}`, body)),
