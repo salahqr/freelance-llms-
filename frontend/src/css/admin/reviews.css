@@ -1,0 +1,61 @@
+.reviews-stats { margin-bottom: var(--space-6); }
+
+.reviews-tabs { margin-bottom: var(--space-4); }
+.reviews-tabs .tab.active .tab-count { background: var(--color-lavender); color: var(--color-primary); }
+
+.reviews-panel { margin-bottom: var(--space-6); }
+
+.reviews-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
+.reviews-search { flex: 1 1 260px; }
+.reviews-search .search-bar { max-width: none; min-width: 0; }
+.reviews-search .input { height: 40px; }
+.reviews-filters .filter-control:not(.reviews-search) { flex: 0 1 auto; }
+.reviews-clear { height: 40px; }
+
+.reviews-distribution { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); align-items: center; margin-bottom: var(--space-6); }
+.reviews-distribution-summary { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-right: var(--space-6); border-right: 1px solid var(--color-border); }
+.reviews-average { font-size: 2.6rem; line-height: 1; font-weight: 800; color: var(--color-text); letter-spacing: -.02em; }
+.reviews-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.reviews-bar-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 48px 52px; align-items: center; gap: 12px; }
+.reviews-bar-label { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 13px; color: var(--color-text); }
+.reviews-bar-label svg { color: var(--color-star); }
+.reviews-bar-track { height: 10px; background: var(--color-surface); border-radius: 999px; overflow: hidden; }
+.reviews-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #F59E0B, #FBBF24); transition: width .6s cubic-bezier(.22, 1, .36, 1); }
+.reviews-bar-count { font-weight: 600; font-size: 13px; text-align: right; }
+.reviews-bar-pct { text-align: right; }
+
+.reviews-table-head { margin-bottom: var(--space-4); }
+.reviews-refreshing { opacity: .6; transition: opacity .2s; pointer-events: none; }
+
+.reviews-person { gap: 10px; min-width: 160px; flex-wrap: nowrap; }
+.reviews-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.reviews-thumb { width: 56px; flex-shrink: 0; border-radius: 8px; }
+.reviews-comment { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 280px; font-size: 14px; color: var(--color-text-soft, var(--color-text)); }
+.reviews-no-comment { font-style: italic; font-size: 13px; }
+.reviews-date { white-space: nowrap; font-size: 14px; }
+.reviews-actions { gap: 4px; flex-wrap: nowrap; }
+.reviews-delete-btn { color: var(--color-danger); }
+.reviews-delete-btn:hover { background: var(--color-danger-soft); color: var(--color-danger); }
+
+.reviews-details-name { font-size: 16px; }
+.reviews-details-score { margin-left: 6px; }
+.reviews-details .info-list dd { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.reviews-details-comment { margin: 0; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+
+.reviews-confirm-target { display: block; margin-top: var(--space-3); padding: 10px 12px; background: var(--color-surface); border-radius: var(--radius-md); color: var(--color-text); overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  .reviews-distribution { grid-template-columns: 1fr; gap: var(--space-4); }
+  .reviews-distribution-summary { padding-right: 0; padding-bottom: var(--space-4); border-right: 0; border-bottom: 1px solid var(--color-border); }
+}
+
+@media (max-width: 600px) {
+  .reviews-tabs .tab { flex: 1; justify-content: center; padding: 12px 4px; font-size: 13px; }
+  .reviews-tabs .tab svg { display: none; }
+  .reviews-filters .filter-control:not(.reviews-search), .reviews-clear { flex: 1 1 100%; }
+  .reviews-filters .date-range .date-input { min-width: 0; flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-bar-fill { transition: none; }
+}

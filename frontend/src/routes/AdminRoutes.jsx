@@ -10,7 +10,7 @@ const InstructorReview = lazy(() => import('../pages/admin/InstructorReview'));
 const Courses = lazy(() => import('../pages/admin/Courses'));
 const Enrollments = lazy(() => import('../pages/admin/Enrollments'));
 const Payments = lazy(() => import('../pages/admin/Payments'));
-const Reviews = lazy(() => import('../pages/admin/Reviews'));
+const Reviews = lazy(() => import('../pages/admin/reviews/Reviews'));
 const Profile = lazy(() => import('../pages/admin/Profile'));
 
 export default function AdminRoutes() {
