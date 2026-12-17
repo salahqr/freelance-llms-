@@ -6,6 +6,7 @@ import {
   Button, DataTable, DetailsDrawer, ErrorState, Input, LoadingSpinner,
   Pagination, Select, StatCard,
 } from '../../components/common';
+import '../../css/admin/courses-enrollments.css';
 
 const grid = { display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))' };
 const defaults = { page: 1, direction: 'desc' };
