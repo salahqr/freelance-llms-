@@ -8,7 +8,7 @@ export default function InstructorLayout() {
       nav={INSTRUCTOR_NAV}
       basePath={INSTRUCTOR_BASE}
       loginPath={INSTRUCTOR_LOGIN_PATH}
-      promo={<PromoLink title="AI Assessment Generator" text="Turn any lesson into a quiz or assignment draft in seconds." to="/instructor/assessments" label="Go to assessments" />}
+      promo={<PromoLink title="AI Assessment Generator" text="Turn any lesson into a quiz or assignment draft in seconds." to="/instructor/ai-generator" label="Open the generator" />}
     />
   );
 }
