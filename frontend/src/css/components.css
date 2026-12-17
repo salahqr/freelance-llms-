@@ -144,7 +144,7 @@
 .dropdown-sep { height: 1px; background: var(--color-border); margin: 6px 0; }
 
 /* ---------- Table ---------- */
-.table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; }
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
 .table th { text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-muted); padding: 12px 16px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); white-space: nowrap; }
 .table td { padding: 14px 16px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
@@ -211,6 +211,7 @@
 .stat-trend { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; }
 .stat-trend.up { color: var(--color-success); }
 .stat-trend.down { color: var(--color-danger); }
+.stat-trend.neutral { color: var(--color-muted); }
 .loading-center { display: grid; place-items: center; min-height: 160px; }
 
 /* Toolbar filters */
