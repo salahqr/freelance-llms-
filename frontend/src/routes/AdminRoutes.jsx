@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AdminLayout from '../layouts/AdminLayout';
+import NotFoundPage from '../pages/errors/NotFoundPage';
 
 const Dashboard = lazy(() => import('../pages/admin/Dashboard'));
 const Students = lazy(() => import('../pages/admin/Students'));
@@ -27,7 +28,8 @@ export default function AdminRoutes() {
         <Route path="reviews" element={<Reviews />} />
         <Route path="profile" element={<Profile />} />
 
-        <Route path="*" element={<Navigate to="dashboard" replace />} />
+        {/* <Route path="*" element={<Navigate to="dashboard" replace />} /> */}
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
