@@ -1,0 +1,71 @@
+section.card:is([aria-label="Courses"], [aria-label="Enrollments"]) {
+  container: learning / inline-size;
+  padding: 12px;
+}
+
+:is([aria-label="Courses table"], [aria-label="Enrollments table"]) {
+  .table { min-width: 0; font-size: 13px; }
+  .table th { padding: 11px 6px; font-size: 11px; letter-spacing: .02em; }
+  .table td { padding: 10px 6px; overflow-wrap: anywhere; }
+  .table :is(th, td):first-child { padding-left: 12px; }
+  .table :is(th, td):last-child { padding-right: 12px; }
+  .row { gap: 6px; }
+  .btn-sm { padding-inline: 8px; font-size: 12px; }
+  .badge { padding-inline: 7px; }
+}
+
+[aria-label="Courses table"] {
+  /* Allow the inline 210px course column to shrink. */
+  td:first-child > .row { min-width: 0 !important; gap: 9px; }
+  td:first-child .row > div:first-child { max-width: 48px; }
+  td:first-child { width: 23%; }
+  td:nth-child(2) { white-space: nowrap; }
+}
+
+@container learning (max-width: 1050px) {
+  .rating svg:not(:first-child) { display: none; }
+  .table td:last-child .row { flex-direction: column; align-items: stretch; gap: 2px; }
+}
+
+@container learning (max-width: 800px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table, .table tbody { display: block; }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .table tbody tr:last-child { border: 0; }
+  .table tbody tr td:nth-child(n) { width: auto; padding: 0; border: 0; }
+  .table td::before { display: block; color: var(--color-muted); font-size: 12px; }
+  .table td:first-child, .table td:last-child { grid-column: 1 / -1; }
+  .table td:first-child { font-size: 15px; font-weight: 600; }
+  .table tbody td:last-child .row { flex-direction: row; gap: 8px; }
+
+  [aria-label="Courses table"] {
+    td:nth-child(2)::before { content: "Level"; }
+    td:nth-child(3)::before { content: "Lessons"; }
+    td:nth-child(4)::before { content: "Students"; }
+    td:nth-child(5)::before { content: "Price"; }
+    td:nth-child(6)::before { content: "Rating"; }
+    td:nth-child(7)::before { content: "Sales"; }
+  }
+
+  [aria-label="Enrollments table"] {
+    td:nth-child(2)::before { content: "Course"; }
+    td:nth-child(3)::before { content: "Instructor"; }
+    td:nth-child(4)::before { content: "Enrolled"; }
+    td:nth-child(5)::before { content: "Progress"; }
+    td:nth-child(6)::before { content: "Type"; }
+  }
+}
