@@ -1,31 +1,41 @@
-import { lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import InstructorLayout from '../layouts/InstructorLayout';
-import NotFoundPage from '../pages/errors/NotFoundPage';
+import { INSTRUCTOR_PAGES } from '../config/instructorNavigation';
+import { Card } from '../components/common';
+import { PageLoader } from '../components/common/Feedback';
 
-const Dashboard = lazy(() => import('../pages/instructor/Dashboard'));
-const Courses = lazy(() => import('../pages/instructor/Courses'));
-const Assessments = lazy(() => import('../pages/instructor/Assessments'));
-const Submissions = lazy(() => import('../pages/instructor/Submissions'));
-const Students = lazy(() => import('../pages/instructor/Students'));
-const Reviews = lazy(() => import('../pages/instructor/Reviews'));
-const Profile = lazy(() => import('../pages/instructor/Profile'));
+const MyStudents = lazy(() => import('../pages/instructor/MyStudents'));
+const StudentDetails = lazy(() => import('../pages/instructor/StudentDetails'));
+const Analytics = lazy(() => import('../pages/instructor/Analytics'));
+const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
 
-// Paths are relative to /instructor (see config/instructorNavigation.js).
+function ComingSoon({ page }) {
+  return (
+    <Card style={{ padding: 28 }}>
+      <h1 style={{ margin: '0 0 6px', fontSize: 22 }}>{page.label}</h1>
+      <p className="small muted" style={{ margin: 0 }}>{page.description}</p>
+    </Card>
+  );
+}
+
 export default function InstructorRoutes() {
   return (
-    <Routes>
-      <Route element={<InstructorLayout />}>
-        <Route index element={<Dashboard />} />
-        <Route path="courses" element={<Courses />} />
-        <Route path="assessments" element={<Assessments />} />
-        <Route path="submissions" element={<Submissions />} />
-        <Route path="students" element={<Students />} />
-        <Route path="reviews" element={<Reviews />} />
-        <Route path="profile" element={<Profile />} />
-
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route element={<InstructorLayout />}>
+          <Route index element={<ComingSoon page={INSTRUCTOR_PAGES.dashboard} />} />
+          <Route path="courses" element={<ComingSoon page={INSTRUCTOR_PAGES.courses} />} />
+          <Route path="assessments" element={<ComingSoon page={INSTRUCTOR_PAGES.assessments} />} />
+          <Route path="submissions" element={<ComingSoon page={INSTRUCTOR_PAGES.submissions} />} />
+          <Route path="students" element={<MyStudents />} />
+          <Route path="students/:id" element={<StudentDetails />} />
+          <Route path="analytics" element={<Analytics />} />
+          <Route path="reviews" element={<ComingSoon page={INSTRUCTOR_PAGES.reviews} />} />
+          <Route path="profile" element={<ComingSoon page={INSTRUCTOR_PAGES.profile} />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }

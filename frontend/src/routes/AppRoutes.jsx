@@ -19,6 +19,10 @@ export default function AppRoutes() {
         <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
         <Route element={<GuestRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin/login" element={<AdminLogin />} />
         </Route>
 
@@ -26,7 +30,11 @@ export default function AppRoutes() {
           <Route path="/admin/*" element={<AdminRoutes />} />
         </Route>
 
-        <Route element={<ProtectedRoute roles={['teacher']} loginPath={INSTRUCTOR_LOGIN_PATH} />}>
+        <Route element={<ProtectedRoute roles={['teacher']} loginPath="/login" />}>
+          <Route path="/instructor/pending" element={<InstructorPending />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['teacher']} requireApproved loginPath="/login" />}>
           <Route path="/instructor/*" element={<InstructorRoutes />} />
         </Route>
 
