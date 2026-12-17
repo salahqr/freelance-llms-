@@ -1,4 +1,4 @@
-import { adminApi } from './adminClient';
+import { adminApi } from "./adminClient";
 
 export const instructorsService = {
   list: (params, config) => adminApi.list('/instructors', params, config),
