@@ -32,6 +32,7 @@ Route::prefix('instructor')
         Route::get('/analytics', [InstructorAnalyticsController::class, 'index']);
     });
 
+    
 Route::prefix('student')
     ->middleware(['auth:sanctum', EnsureUserIsStudent::class, 'active'])
     ->group(function () {
@@ -39,10 +40,14 @@ Route::prefix('student')
         Route::get('/results/{submissionId}', [StudentResultController::class, 'show'])
             ->whereNumber('submissionId');
         Route::get('/progress', [StudentProgressController::class, 'index']);
-        Route::post('/checkout', [StudentCheckoutController::class, 'store']);
+
+        Route::get('/checkout/course/{courseId}', [StudentCheckoutController::class, 'showCourse'])
+            ->whereNumber('courseId');
+        Route::post('/checkout/session', [StudentCheckoutController::class, 'createSession']);
+        Route::post('/checkout/verify', [StudentCheckoutController::class, 'verifySession']);
     });
 
-    Route::prefix('auth')->group(function () {
+Route::prefix('auth')->group(function () {
     Route::post('/register', [PublicAuthController::class, 'register']);
     Route::post('/forgot-password', [PublicAuthController::class, 'forgotPassword'])
         ->middleware('throttle:6,1');
