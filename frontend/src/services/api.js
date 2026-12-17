@@ -12,6 +12,7 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (axios.isCancel(error)) return Promise.reject({ status: 0, canceled: true, message: 'Request canceled.', errors: {} });
     const status = error.response?.status || 0;
     const normalized = {
       status,

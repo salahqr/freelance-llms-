@@ -1,26 +1,29 @@
 import { Link } from 'react-router-dom';
-import { Clock, BookOpen, Users, TrendingUp, TrendingDown } from 'lucide-react';
+import { Clock, BookOpen, Users, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { Thumbnail, Avatar, RatingStars } from './Media';
 import { StatusBadge, Skeleton } from './Feedback';
 import { formatPrice, formatDuration, capitalize } from '../../utils/format';
 
 export const Card = ({ className = '', children, ...props }) => <div className={`card ${className}`} {...props}>{children}</div>;
 
-export function StatCard({ icon: Icon, label, value, tone, hint, trend, loading, onClick }) {
+const TREND_ICONS = { up: TrendingUp, down: TrendingDown, neutral: Minus };
+
+export function StatCard({ icon: Icon, label, value, tone, hint, trend, loading, onClick, title, children }) {
   const Tag = onClick ? 'button' : 'div';
   return (
-    <Tag type={onClick ? 'button' : undefined} className={`card stat-card ${onClick ? 'card-hover stat-card-btn' : ''}`} onClick={onClick}>
+    <Tag type={onClick ? 'button' : undefined} className={`card stat-card ${onClick ? 'card-hover stat-card-btn' : ''}`} onClick={onClick} title={title}>
       {Icon && <div className={`stat-icon ${tone || ''}`}><Icon size={22} /></div>}
       <div className="flex-1">
         {loading ? <Skeleton height={26} width="50%" style={{ marginBottom: 6 }} /> : <div className="stat-value">{value ?? '—'}</div>}
         <div className="stat-label">{label}</div>
         {trend && !loading && (
-          <div className={`stat-trend ${trend.direction === 'down' ? 'down' : 'up'}`}>
-            {trend.direction === 'down' ? <TrendingDown size={14} /> : <TrendingUp size={14} />}
+          <div className={`stat-trend ${TREND_ICONS[trend.direction] ? trend.direction : 'up'}`}>
+            {(() => { const TrendIcon = TREND_ICONS[trend.direction] || TrendingUp; return <TrendIcon size={14} />; })()}
             <strong>{trend.value}</strong>{trend.label && <span className="muted"> {trend.label}</span>}
           </div>
         )}
         {hint && <div className="xs muted">{hint}</div>}
+        {children}
       </div>
     </Tag>
   );

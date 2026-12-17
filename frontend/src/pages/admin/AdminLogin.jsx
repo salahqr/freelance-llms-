@@ -53,8 +53,7 @@ export default function AdminLogin() {
         <Logo to="/admin/login" />
         <form className="auth-form-wrap" onSubmit={submit} noValidate>
           <span className="admin-login-badge"><ShieldCheck size={14} aria-hidden="true" />Admin Workspace</span>
-          <h1>Admin sign in</h1>
-          <p className="muted mb-6">Sign in with your administrator account to manage LanceHub.</p>
+          <h1 className="mb-6">Admin sign in</h1>
           {message && <Alert tone="danger" className="mb-4">{message}</Alert>}
           <div className="stack">
             <Input label="Email address" type="email" icon={Mail} autoComplete="username" required autoFocus
@@ -64,12 +63,10 @@ export default function AdminLogin() {
             <Button type="submit" block size="lg" loading={loading}>Sign in</Button>
           </div>
         </form>
-        <p className="admin-login-foot">Only administrators can access this area.</p>
       </div>
       <aside className="auth-aside">
-        <p className="eyebrow admin-login-eyebrow">LanceHub administration</p>
-        <h2>Manage students, instructors, courses and payments in one place.</h2>
-        <p>Every admin action is checked by the server, so your platform stays safe.</p>
+        <h2>LanceHub administration</h2>
+        <p className="admin-login-lead">Manage students, instructors, courses and payments in one place.</p>
       </aside>
     </div>
   );
