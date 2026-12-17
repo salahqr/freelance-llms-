@@ -1,12 +1,13 @@
 // Shared dashboard frame: sidebar navigation + header + page area (<Outlet />).
 // Used by the Instructor layout (and later the Student layout). Styles: css/layouts.css (.dash-shell, .sidebar, .dash-header).
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Menu, LogOut, User, ChevronDown } from 'lucide-react';
 import Logo from './Logo';
 import { Avatar } from './Media';
 import { Dropdown } from './Overlay';
+import { PageLoader } from './Feedback';
 import { logout } from '../../store/slices/authSlice';
 import { useAuth, useToast } from '../../hooks';
 import { roleLabel } from '../../utils/format';
@@ -69,7 +70,7 @@ export default function DashboardShell({ nav, basePath, loginPath = '/login', pr
             ]}
           />
         </header>
-        <main className="dash-content" id="main"><Outlet /></main>
+        <main className="dash-content" id="main"><Suspense fallback={<PageLoader />}><Outlet /></Suspense></main>
       </div>
     </div>
   );

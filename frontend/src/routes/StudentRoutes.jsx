@@ -1,70 +1,31 @@
-import { lazy, Suspense } from 'react';
-import { Navigate, NavLink, Outlet, Route, Routes, useNavigate } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { Award, LogOut, TrendingUp } from 'lucide-react';
-import { Avatar, Button } from '../components/common';
-import { PageLoader } from '../components/common/Feedback';
-import { logout, selectUser } from '../store/slices/authSlice';
+import { lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import StudentLayout from '../layouts/StudentLayout';
+import NotFoundPage from '../pages/errors/NotFoundPage';
 
+const Dashboard = lazy(() => import('../pages/student/Dashboard'));
+const MyCourses = lazy(() => import('../pages/student/MyCourses'));
+const Assessments = lazy(() => import('../pages/student/Assessments'));
 const Results = lazy(() => import('../pages/student/Results'));
-const MyProgress = lazy(() => import('../pages/student/MyProgress'));
-const Checkout = lazy(() => import('../pages/student/Checkout'));
-const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
+const AiAssistant = lazy(() => import('../pages/student/AiAssistant'));
+const Purchases = lazy(() => import('../pages/student/Purchases'));
+const Profile = lazy(() => import('../pages/student/Profile'));
 
-function StudentShell() {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const user = useSelector(selectUser);
-
-  const handleLogout = async () => {
-    await dispatch(logout());
-    navigate('/login', { replace: true });
-  };
-
-  const linkStyle = ({ isActive }) => ({
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 8,
-    padding: '8px 14px',
-    borderRadius: 10,
-    fontWeight: 600,
-    fontSize: 14,
-    textDecoration: 'none',
-    color: isActive ? '#fff' : 'var(--color-text, #1e293b)',
-    background: isActive ? 'var(--color-primary, #4f46e5)' : 'transparent',
-  });
-
+// Paths are relative to /student (see config/studentNavigation.js).
+export default function StudentRoutes() {
   return (
-    <div style={{ maxWidth: 1240, margin: '0 auto', padding: '24px 20px' }}>
-      <nav
-        className="card row between"
-        style={{ gap: 12, padding: 10, marginBottom: 20, flexWrap: 'wrap' }}
-      >
-        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <NavLink to="/student/results" style={linkStyle}>
-            <Award size={16} /> Results & Feedback
-          </NavLink>
-          <NavLink to="/student/progress" style={linkStyle}>
-            <TrendingUp size={16} /> My Progress
-          </NavLink>
-        </div>
+    <Routes>
+      <Route element={<StudentLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="courses" element={<MyCourses />} />
+        <Route path="assessments" element={<Assessments />} />
+        <Route path="results" element={<Results />} />
+        <Route path="ai-assistant" element={<AiAssistant />} />
+        <Route path="purchases" element={<Purchases />} />
+        <Route path="profile" element={<Profile />} />
 
-        <div className="row" style={{ gap: 10 }}>
-          {user && (
-            <div className="row" style={{ gap: 8 }}>
-              <Avatar src={user.avatar} name={user.name} size={32} />
-              <div style={{ lineHeight: 1.2 }}>
-                <div className="strong xs">{user.name}</div>
-                <div className="xs muted">{user.email}</div>
-              </div>
-            </div>
-          )}
-          <Button variant="ghost" size="sm" onClick={handleLogout}>
-            <LogOut size={15} /> Sign out
-          </Button>
-        </div>
-      </nav>
-      <Outlet />
-    </div>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }

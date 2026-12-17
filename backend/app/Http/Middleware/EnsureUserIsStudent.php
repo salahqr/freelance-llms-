@@ -13,9 +13,7 @@ class EnsureUserIsStudent
         $user = $request->user();
 
         if (! $user || $user->role !== 'student') {
-            return response()->json([
-                'message' => 'Forbidden. Student access required.',
-            ], 403);
+            abort(403, 'This action is restricted to students.');
         }
 
         return $next($request);
