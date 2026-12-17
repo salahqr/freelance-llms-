@@ -3,6 +3,12 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute, GuestRoute } from './guards';
 import { PageLoader } from '../components/common/Feedback';
 
+const Login = lazy(() => import('../pages/auth/Login'));
+const Register = lazy(() => import('../pages/auth/Register'));
+const ForgotPassword = lazy(() => import('../pages/auth/ForgotPassword'));
+const ResetPassword = lazy(() => import('../pages/auth/ResetPassword'));
+const InstructorPending = lazy(() => import('../pages/auth/InstructorPending'));
+
 const AdminLogin = lazy(() => import('../pages/admin/AdminLogin'));
 const AdminRoutes = lazy(() => import('./AdminRoutes'));
 const InstructorRoutes = lazy(() => import('./InstructorRoutes'));
@@ -14,10 +20,14 @@ export default function AppRoutes() {
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<Navigate to="/admin" replace />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
         <Route element={<GuestRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin/login" element={<AdminLogin />} />
         </Route>
 
@@ -25,11 +35,15 @@ export default function AppRoutes() {
           <Route path="/admin/*" element={<AdminRoutes />} />
         </Route>
 
-        <Route element={<ProtectedRoute roles={['teacher']} loginPath="/admin/login" />}>
+        <Route element={<ProtectedRoute roles={['teacher']} loginPath="/login" />}>
+          <Route path="/instructor/pending" element={<InstructorPending />} />
+        </Route>
+
+        <Route element={<ProtectedRoute roles={['teacher']} requireApproved loginPath="/login" />}>
           <Route path="/instructor/*" element={<InstructorRoutes />} />
         </Route>
 
-        <Route element={<ProtectedRoute roles={['student']} loginPath="/admin/login" />}>
+        <Route element={<ProtectedRoute roles={['student']} loginPath="/login" />}>
           <Route path="/student/*" element={<StudentRoutes />} />
         </Route>
 
