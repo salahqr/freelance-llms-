@@ -10,6 +10,7 @@ use App\Http\Controllers\Student\ResultController as StudentResultController;
 use App\Http\Middleware\EnsureUserIsInstructor;
 use App\Http\Middleware\EnsureUserIsStudent;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\PublicAuthController;
 
 Route::prefix('admin')
     ->middleware(['auth:sanctum', 'admin', 'active'])
@@ -40,3 +41,11 @@ Route::prefix('student')
         Route::get('/progress', [StudentProgressController::class, 'index']);
         Route::post('/checkout', [StudentCheckoutController::class, 'store']);
     });
+
+    Route::prefix('auth')->group(function () {
+    Route::post('/register', [PublicAuthController::class, 'register']);
+    Route::post('/forgot-password', [PublicAuthController::class, 'forgotPassword'])
+        ->middleware('throttle:6,1');
+    Route::post('/reset-password', [PublicAuthController::class, 'resetPassword'])
+        ->middleware('throttle:6,1');
+});
