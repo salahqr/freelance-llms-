@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Mail, Lock, ShieldCheck, Users, BookOpen, BarChart3, CheckCircle2, Sparkles } from 'lucide-react';
+import { Mail, Lock, ShieldCheck, Users, BookOpen, BarChart3, CheckCircle2, TrendingUp } from 'lucide-react';
 import Logo from '../../components/common/Logo';
 import Button from '../../components/common/Button';
 import { Input } from '../../components/common/FormControls';
@@ -73,7 +73,7 @@ export default function AdminLogin() {
             <div className="auth-preview-head"><span>Admin workspace</span><ShieldCheck size={18} /></div>
             <div className="auth-preview-step"><span className="auth-preview-icon"><Users size={17} /></span><span><strong>Review applications</strong><small>Keep instructor requests moving</small></span><CheckCircle2 size={17} /></div>
             <div className="auth-preview-step"><span className="auth-preview-icon"><BookOpen size={17} /></span><span><strong>Manage courses</strong><small>Keep learning content organized</small></span><CheckCircle2 size={17} /></div>
-            <div className="auth-preview-step"><span className="auth-preview-icon"><BarChart3 size={17} /></span><span><strong>Follow platform activity</strong><small>See how the community is doing</small></span><Sparkles size={17} /></div>
+            <div className="auth-preview-step"><span className="auth-preview-icon"><BarChart3 size={17} /></span><span><strong>Follow platform activity</strong><small>See how the community is doing</small></span><TrendingUp size={17} /></div>
           </div>
         </div>
       </aside>

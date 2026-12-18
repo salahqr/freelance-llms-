@@ -139,7 +139,7 @@ export default function Checkout() {
                 </div>
 
                 {submitError && (
-                  <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: '#fef2f2', color: '#dc2626' }}>
+                  <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: 'var(--color-danger-soft)', color: 'var(--color-danger)' }}>
                     {submitError}
                   </div>
                 )}

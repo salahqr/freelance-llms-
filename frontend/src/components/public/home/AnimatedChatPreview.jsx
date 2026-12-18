@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Send, Sparkles } from 'lucide-react';
+import { Send, Bot } from 'lucide-react';
 import { useInView, useReducedMotion } from './motion';
 
 const SCRIPT = [
@@ -36,7 +36,7 @@ export default function AnimatedChatPreview() {
   return (
     <div className="hm-chat" ref={ref} aria-label="Example conversation with the AI Advisor">
       <div className="hm-chat-head">
-        <span className="hm-chat-avatar" aria-hidden="true"><Sparkles size={16} /></span>
+        <span className="hm-chat-avatar" aria-hidden="true"><Bot size={16} /></span>
         <span>
           <strong>LanceHub AI Advisor</strong>
           <small>Illustrative preview</small>

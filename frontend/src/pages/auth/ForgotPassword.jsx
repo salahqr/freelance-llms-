@@ -38,7 +38,7 @@ export default function ForgotPassword() {
         </div>
 
         {sentMessage ? (
-          <div style={{ display: 'grid', gap: 12, padding: 14, borderRadius: 12, background: '#ecfdf5', color: '#047857' }}>
+          <div style={{ display: 'grid', gap: 12, padding: 14, borderRadius: 12, background: 'var(--color-success-soft)', color: 'var(--color-success)' }}>
             <div className="row strong small" style={{ gap: 8 }}>
               <CheckCircle2 size={18} /> Reset link requested
             </div>
@@ -47,7 +47,7 @@ export default function ForgotPassword() {
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 14 }}>
             {error && (
-              <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: '#fef2f2', color: '#dc2626' }}>
+              <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: 'var(--color-danger-soft)', color: 'var(--color-danger)' }}>
                 {error}
               </div>
             )}

@@ -7,7 +7,7 @@
 //     onSuggestion={({ grade, feedback }) => { setGrade(grade); setAiFeedback(feedback); }} />
 // Send the (edited) aiFeedback as `ai_feedback` with the final grade.
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import { instructorAiService } from '../../services/instructor/aiService';
 import { useToast } from '../../hooks';
 import { Card, Button, Textarea, DemoTag } from '../common';
@@ -30,7 +30,7 @@ export default function AiGradingPanel({ submission, maxGrade, aiFeedback, onAiF
   return (
     <Card className="stack">
       <div className="row between"><h3 className="mb-0">AI-assisted grading</h3><DemoTag>Suggestion only</DemoTag></div>
-      <Button variant="soft" icon={Sparkles} loading={suggesting} onClick={suggest}>{suggested !== null ? 'Refresh AI suggestion' : 'Get AI suggestion'}</Button>
+      <Button variant="soft" icon={Bot} loading={suggesting} onClick={suggest}>{suggested !== null ? 'Refresh AI suggestion' : 'Get AI suggestion'}</Button>
       {suggested !== null && <div className="small muted">Suggested grade: <strong>{suggested}/{maxGrade}</strong></div>}
       <Textarea label="AI feedback (editable, shared with student once approved)" rows={5} value={aiFeedback} onChange={(e) => onAiFeedbackChange?.(e.target.value)} />
     </Card>

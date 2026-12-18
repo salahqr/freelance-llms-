@@ -44,6 +44,9 @@
 .input-wrap .input-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--color-muted); pointer-events: none; }
 .input-wrap .input { padding-left: 40px; }
 .input-wrap .input-action { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.input-wrap .input-action:hover:not(:disabled) { background: transparent; color: var(--color-text); }
+.input:-webkit-autofill, .input:-webkit-autofill:hover, .input:-webkit-autofill:focus, .filter-select:-webkit-autofill { -webkit-text-fill-color: var(--color-text); caret-color: var(--color-text); -webkit-box-shadow: 0 0 0 1000px var(--color-card) inset; transition: background-color 9999s ease-out 0s; }
+.input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px var(--color-card) inset, var(--ring); }
 .checkbox { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
 .checkbox input { width: 16px; height: 16px; accent-color: var(--color-primary); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }

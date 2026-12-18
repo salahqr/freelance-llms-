@@ -1,5 +1,5 @@
 import {
-  LayoutDashboard, BookOpen, ClipboardList, Award, Sparkles, Receipt, Settings,
+  LayoutDashboard, BookOpen, ClipboardList, Award, Bot, Receipt, Settings,
 } from 'lucide-react';
 
 export const STUDENT_BASE = '/student';
@@ -12,7 +12,7 @@ export const STUDENT_PAGES = {
   courses: { label: 'My Courses', path: '/student/courses', icon: BookOpen, description: 'Courses you are enrolled in and where you stopped.' },
   assessments: { label: 'Assessments', path: '/student/assessments', icon: ClipboardList, description: 'Quizzes and assignments from your courses.' },
   results: { label: 'Results & Feedback', path: '/student/results', icon: Award, description: 'Grades and feedback approved by your instructors.' },
-  aiAssistant: { label: 'AI Assistant', path: '/student/ai-assistant', icon: Sparkles, description: 'Ask the AI Freelance Advisor about clients, pricing and proposals.' },
+  aiAssistant: { label: 'AI Assistant', path: '/student/ai-assistant', icon: Bot, description: 'Ask the AI Freelance Advisor about clients, pricing and proposals.' },
   purchases: { label: 'Purchase History', path: '/student/purchases', icon: Receipt, description: 'Your course payments and their status.' },
   profile: { label: 'Profile & Settings', path: '/student/profile', icon: Settings, description: 'Your name, bio, photo and password.' },
 };
