@@ -1,15 +1,18 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { Lock, Mail } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Lock, Mail, Sparkles } from 'lucide-react';
 import { Alert, Button, Input, Logo } from '../../components/common';
 import { useDocumentTitle } from '../../hooks';
 import { fieldErrors } from '../../services/api';
-import { login } from '../../store/slices/authSlice';
+import { getHomePathForUser, login } from '../../store/slices/authSlice';
 import '../../css/admin/login.css';
 
 export default function Login() {
   useDocumentTitle('Sign in');
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
@@ -20,7 +23,12 @@ export default function Login() {
     setMessage('');
     setLoading(true);
     try {
-      await dispatch(login({ email: form.email.trim(), password: form.password })).unwrap();
+      const session = await dispatch(login({ email: form.email.trim(), password: form.password })).unwrap();
+      const requestedPath = location.state?.from;
+      const returnPath = typeof requestedPath === 'string' && requestedPath.startsWith('/') && !requestedPath.startsWith('//')
+        ? requestedPath
+        : getHomePathForUser(session.user);
+      navigate(returnPath, { replace: true });
     } catch (error) {
       setErrors(fieldErrors(error));
       setMessage(error.status === 422 ? '' : error.message || 'Unable to sign in.');
@@ -29,7 +37,7 @@ export default function Login() {
   return (
     <div className="auth-shell">
       <div className="auth-panel">
-        <Logo to="/login" />
+        <Logo to="/" />
         <form className="auth-form-wrap" onSubmit={submit}>
           <h1 className="mb-6">Sign in</h1>
           {message && <Alert tone="danger" className="mb-4">{message}</Alert>}
@@ -40,7 +48,19 @@ export default function Login() {
           </div>
         </form>
       </div>
-      <aside className="auth-aside"><h2>LanceHub</h2><p>Access your learning workspace.</p></aside>
+      <aside className="auth-aside">
+        <div className="auth-aside-content">
+          <div className="auth-aside-kicker"><Sparkles size={15} /> Learn · Build · Freelance</div>
+          <h2>Turn your skills into your next opportunity.</h2>
+          <p>Learn practical skills, follow a clear path, and keep your progress in one place.</p>
+          <div className="auth-preview" aria-label="How LanceHub helps you learn">
+            <div className="auth-preview-head"><span>Your learning path</span><BookOpen size={18} /></div>
+            <div className="auth-preview-step"><span className="auth-preview-icon"><BookOpen size={17} /></span><span><strong>Choose a course</strong><small>Find a skill to work on</small></span><ArrowRight size={16} /></div>
+            <div className="auth-preview-step"><span className="auth-preview-icon"><CheckCircle2 size={17} /></span><span><strong>Learn step by step</strong><small>Lessons and practice together</small></span><ArrowRight size={16} /></div>
+            <div className="auth-preview-step"><span className="auth-preview-icon"><Sparkles size={17} /></span><span><strong>Put it into practice</strong><small>Build confidence as you learn</small></span><CheckCircle2 size={17} /></div>
+          </div>
+        </div>
+      </aside>
     </div>
   );
 }

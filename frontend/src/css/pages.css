@@ -106,20 +106,22 @@
 
 /* Catalog */
 .page-hero { background: linear-gradient(180deg, var(--color-surface), #fff); padding: var(--space-12) 0 var(--space-8); }
+.page-hero + .section-sm { padding-top: var(--space-6); }
 .filters-bar { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: flex-end; }
 .filters-bar .field { min-width: 150px; }
 .catalog { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--space-8); align-items: start; }
-.filter-panel { position: sticky; top: calc(var(--nav-height) + 16px); }
-.filter-group { padding-bottom: var(--space-4); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+.filter-panel { position: sticky; top: calc(var(--nav-height) + 16px); padding: var(--space-4); }
+.filter-group { padding-bottom: var(--space-3); margin-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); }
 .filter-group:last-child { border: 0; margin: 0; padding: 0; }
-.filter-group h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); margin-bottom: 10px; }
-.radio-list { display: flex; flex-direction: column; gap: 6px; }
-.radio-list label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; padding: 4px 0; }
+.filter-group h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); margin-bottom: 6px; }
+.radio-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+.radio-list label { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; cursor: pointer; padding: 2px 0; }
 .radio-list input { accent-color: var(--color-primary); }
 @media (max-width: 900px) { .catalog { grid-template-columns: 1fr; } .filter-panel { position: static; } }
 
 /* Course details */
-.course-hero { background: linear-gradient(135deg, #1E1B4B, #312E81 60%, #4C1D95); color: #fff; padding: var(--space-12) 0; }
+.course-hero { background: linear-gradient(135deg, #1E1B4B, #312E81 60%, #4C1D95); color: #fff; padding: var(--space-8) 0; }
+.course-hero + .section-sm { padding-top: var(--space-8); }
 .course-hero h1 { color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 .course-hero .breadcrumbs a, .course-hero .breadcrumbs { color: #C7D2FE; }
 .course-hero .breadcrumbs .current { color: #fff; }
