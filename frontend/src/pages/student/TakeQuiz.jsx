@@ -50,6 +50,7 @@ export default function TakeQuizPage() {
   const { id } = useParams();
   const toast = useToast();
   const { data: quiz, setData, loading, error, reload } = useAsync(() => assessmentsService.getAssessment(id), [id]);
+  const [startError, setStartError] = useState(null);
   const [startedAt, setStartedAt] = useState(null);
   const [answers, setAnswers] = useState({});
   const [current, setCurrent] = useState(0);
@@ -62,10 +63,23 @@ export default function TakeQuizPage() {
   const isOpen = quiz?.type === 'quiz' && !['submitted', 'graded', 'overdue'].includes(quiz.status);
   useEffect(() => {
     if (!isOpen || startedAt) return;
-    assessmentsService.start(id).then((s) => { setStartedAt(s.started_at); setAnswers(s.answers || {}); }).catch((e) => toast.error(e));
+    let cancelled = false;
+    assessmentsService.start(id).then((attempt) => {
+      if (cancelled) return;
+      setStartedAt(attempt.started_at);
+      setAnswers(attempt.answers || {});
+    }).catch((failure) => {
+      if (!cancelled) setStartError(failure);
+    });
+    return () => { cancelled = true; };
   }, [isOpen, id, startedAt, toast]);
 
   const submit = useCallback(async (auto = false) => {
+    if (!auto && quiz.questions.some((item) => !answers[item.id]?.trim())) {
+      setConfirm(false);
+      toast.error('Answer all questions before submitting.');
+      return;
+    }
     setSubmitting(true);
     try {
       const filled = auto ? Object.fromEntries(quiz.questions.map((q) => [q.id, answers[q.id] || '(no answer)'])) : answers;
@@ -98,6 +112,8 @@ export default function TakeQuizPage() {
   if (!quiz.questions?.length) return <>{crumbs}<Alert>No questions available.</Alert></>;
   if (!isOpen) return <>{crumbs}<QuizReview quiz={quiz} /></>;
 
+  if (startError) return <ErrorState error={startError} onRetry={() => window.location.reload()} />;
+  if (!startedAt) return <>{crumbs}<Alert>Starting your quiz…</Alert></>;
   const q = quiz.questions[current];
   const answeredCount = quiz.questions.filter((x) => String(answers[x.id] || '').trim()).length;
   const setAnswer = (value) => setAnswers({ ...answers, [q.id]: value });

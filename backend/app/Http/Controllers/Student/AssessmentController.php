@@ -46,7 +46,9 @@ class AssessmentController extends Controller
             'status'=>'in:not_started,in_progress,submitted,graded,returned,overdue']);
         $query=$this->available()->where($request->only('type'));
         if ($request->filled('search')) {
-            $query->where('title','like','%'.$request->search.'%');
+            $term='%'.$request->search.'%';
+            $query->where(fn ($q) => $q->where('title','like',$term)
+                ->orWhereHas('lesson.course',fn ($course) => $course->where('title','like',$term)));
         }
         $rows=$query->latest('id')->get()->map(fn($a)=>$this->present($a)->makeHidden(['questions','requirements','evaluation_criteria','deliverables']));
         if ($request->filled('status')) {
@@ -99,7 +101,7 @@ class AssessmentController extends Controller
                     foreach ($item->questions as $question) {
                         $key=$question['id'];
                         $value=$answers[$key] ?? null;
-                        if (!$value && $value!=='0' || ($question['type']!=='short_answer' && $value!=='(no answer)' && !in_array($value,$question['options'],true))) {
+                        if ($value === null || ($question['type']!=='short_answer' && $value!=='(no answer)' && !in_array($value,$question['options'],true))) {
                             throw ValidationException::withMessages(['answers'=>'Check your answers before submitting.']);
                         }
                         $accepted[$key]=$value;
