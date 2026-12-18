@@ -3,12 +3,16 @@
 use App\Http\Controllers\Admin\InstructorController;
 use App\Http\Controllers\Instructor\CourseController as InstructorCourseController;
 use App\Http\Controllers\Instructor\LessonController as InstructorLessonController;
+use App\Http\Controllers\Public\CourseController as PublicCourseController;
 use App\Http\Controllers\Student\EnrollmentController as StudentEnrollmentController;
 use App\Http\Controllers\Student\LearningController as StudentLearningController;
 use App\Http\Controllers\Student\ReviewController as StudentReviewController;
 use App\Http\Middleware\EnsureUserIsInstructor;
 use App\Http\Middleware\EnsureUserIsStudent;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/courses', [PublicCourseController::class, 'index']);
+Route::get('/courses/{id}', [PublicCourseController::class, 'show'])->whereNumber('id');
 
 Route::prefix('admin')
     ->middleware(['auth:sanctum', 'admin'])
