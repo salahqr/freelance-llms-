@@ -1,3 +1,4 @@
+import assessmentRoutes from './InstructorAssessmentRoutes';
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import InstructorLayout from '../layouts/InstructorLayout';

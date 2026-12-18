@@ -1,6 +1,11 @@
 import { studentApi } from './studentClient';
 
 export const studentCheckoutService = {
-  checkout: ({ course_id, payment_method, currency = 'JOD' }) =>
-    studentApi.post('/checkout', { course_id, payment_method, currency }),
+  getCourse: (courseId) => studentApi.get(`/checkout/course/${courseId}`),
+
+  createSession: ({ course_id, currency }) =>
+    studentApi.post('/checkout/session', { course_id, ...(currency ? { currency } : {}) }),
+
+  verifySession: (sessionId) =>
+    studentApi.post('/checkout/verify', { session_id: sessionId }),
 };
