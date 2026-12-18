@@ -191,7 +191,7 @@
 .hm-path-level { margin-top: 22px; font: 500 12px/1 var(--hm-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--hm-accent-ink); }
 .hm-path-title { margin: 12px 0; font-family: var(--hm-display); font-size: clamp(28px, 2.8vw, 40px); font-weight: 400; line-height: 1; letter-spacing: .004em; text-transform: uppercase; color: var(--hm-ink); }
 .hm-path-text { max-width: 34ch; margin: 0 0 24px; font-size: 15px; line-height: 1.6; color: var(--hm-muted); }
-.hm-path-courses { margin: auto 0 0; padding: 0; list-style: none; border-top: 1px solid var(--hm-border); }
+.hm-path-courses { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hm-border); }
 .hm-path-courses a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--hm-border); font-size: 15px; font-weight: 600; color: var(--hm-ink); }
 .hm-path-courses a svg { flex: none; color: var(--hm-muted); transition: transform .25s var(--ease), color .25s; }
 .hm-path-courses a:hover { color: var(--hm-accent-ink); }
