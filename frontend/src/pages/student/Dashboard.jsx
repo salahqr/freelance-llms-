@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, PlayCircle, CheckCircle2, ClipboardList, Target, Lightbulb, ArrowRight, TrendingUp } from 'lucide-react';
+import { BookOpen, PlayCircle, CheckCircle2, ClipboardList, Lightbulb, ArrowRight, TrendingUp } from 'lucide-react';
 import { useAsync, useAuth, useDocumentTitle } from '../../hooks';
 import { StatCard, Card, Button, ProgressBar, Thumbnail, StatusBadge, EmptyState, ErrorState, Skeleton, TrendChart, CourseCard } from '../../components/common';
 import { formatDate, timeAgo } from '../../utils/format';
@@ -22,14 +22,12 @@ export default function Dashboard() {
         <Button variant="secondary" to="/courses" iconRight={ArrowRight}>Browse courses</Button>
       </Card>
 
-      <div className="grid grid-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))' }}>
-        {loading ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} height={96} radius={18} />) : <>
+      <div className="grid grid-4">
+        {loading ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} height={96} radius={18} />) : <>
           <StatCard icon={TrendingUp} label="Overall progress" value={`${s.overall_percent}%`} hint={`${s.completed_lessons} of ${s.total_lessons} lessons`} tone="green" />
           <StatCard icon={BookOpen} label="Enrolled courses" value={s.enrolled_courses} />
           <StatCard icon={PlayCircle} label="In progress" value={s.in_progress_courses} tone="violet" />
-          <StatCard icon={CheckCircle2} label="Completed" value={s.completed_courses} tone="green" />
           <StatCard icon={ClipboardList} label="Pending assessments" value={s.pending_assessments} tone="amber" />
-          <StatCard icon={Target} label="Average score" value={s.average_score !== null ? `${s.average_score}%` : '—'} />
         </>}
       </div>
 

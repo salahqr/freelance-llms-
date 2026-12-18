@@ -216,7 +216,7 @@
 @media (max-width: 900px) { .quiz-layout { grid-template-columns: 1fr; } }
 
 /* AI chat (student) */
-.chat-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); height: calc(100vh - 68px - 56px); min-height: 520px; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; }
+.chat-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); height: calc(100vh - 60px - 56px); min-height: 520px; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; }
 .chat-side { border-right: 1px solid var(--color-border); display: flex; flex-direction: column; min-height: 0; background: var(--color-card-soft); }
 .chat-side-list { flex: 1; overflow-y: auto; padding: 8px; }
 .conv-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 14px; }
@@ -234,7 +234,7 @@
 .suggestions .prompt-chip { max-width: none; }
 .chat-mobile-toggle { display: none; }
 @media (max-width: 900px) {
-  .chat-layout { grid-template-columns: 1fr; height: calc(100vh - 68px - 32px); }
+  .chat-layout { grid-template-columns: 1fr; height: calc(100vh - 60px - 32px); }
   .chat-side { display: none; }
   .chat-side.open { display: flex; position: absolute; inset: 0; z-index: 5; }
   .chat-layout { position: relative; }

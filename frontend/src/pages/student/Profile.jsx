@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { ensureCsrfCookie } from '../../services/api';
 import { studentApi } from '../../services/student/studentClient';
 import { userUpdated } from '../../store/slices/authSlice';
-import { KeyRound, Save } from 'lucide-react';
+import { ImagePlus, KeyRound, Save } from 'lucide-react';
 import {
   Alert,
   Avatar,
@@ -135,9 +135,11 @@ function PersonalInformation({ user }) {
                 </button>
               ))}
 
-              <label className="stack-sm">
-                <span>Upload</span>
+              <label className="btn btn-secondary btn-sm profile-upload">
+                <ImagePlus size={15} aria-hidden="true" />
+                Upload
                 <input
+                  className="sr-only"
                   type="file"
                   accept={acceptedImages.join(',')}
                   onChange={handleUpload}
@@ -314,7 +316,6 @@ function AccountInformation({ user }) {
           </dd>
         </div>
         <div><dt>Member since</dt><dd>{memberSince}</dd></div>
-        <div><dt>Account ID</dt><dd>#{user.id}</dd></div>
       </dl>
     </Card>
   );
