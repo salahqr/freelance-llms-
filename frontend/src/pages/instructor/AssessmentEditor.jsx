@@ -4,7 +4,8 @@ import { Save, Send, Sparkles } from 'lucide-react';
 import { assessmentService } from '../../services/instructor';
 import { useDocumentTitle, useToast } from '../../hooks';
 import { PageHeader, Card, Button, PageLoader, ErrorState, Alert, StatusBadge } from '../../components/common';
-import AssessmentForm, { emptyAssessment, validateAssessment, toPayload } from '../../components/instructor/AssessmentForm';
+import AssessmentForm from '../../components/instructor/AssessmentForm';
+import { emptyAssessment, validateAssessment, toPayload } from '../../components/instructor/assessmentDraft';
 import LessonPicker from '../../components/instructor/LessonPicker';
 
 export default function AssessmentEditorPage() {

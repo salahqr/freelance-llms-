@@ -5,7 +5,6 @@ namespace App\Http\Resources\Public;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** A course or instructor review with its author (name and avatar only). */
 class ReviewResource extends JsonResource
 {
     public function toArray(Request $request): array
