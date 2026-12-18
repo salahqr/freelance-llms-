@@ -9,6 +9,7 @@ const AiGenerator = lazy(() => import('../pages/instructor/AiGenerator'));
 const MyStudents = lazy(() => import('../pages/instructor/MyStudents'));
 const StudentDetails = lazy(() => import('../pages/instructor/StudentDetails'));
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
+const Profile = lazy(() => import('../pages/instructor/Profile'));
 
 export default function InstructorRoutes() {
   return (
