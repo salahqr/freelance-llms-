@@ -382,3 +382,103 @@
     grid-template-columns: 1fr;
   }
 }
+/* Student Purchase History */
+
+.student-purchases-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.student-purchases-summary .stat-card {
+  min-width: 0;
+  padding: 14px;
+  gap: 10px;
+}
+
+.student-purchases-summary .stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.student-purchases-summary .stat-value {
+  font-size: 1.25rem;
+}
+
+.student-purchases-table-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.student-purchases-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.student-purchases-table th,
+.student-purchases-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.student-purchases-table thead th {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.student-purchases-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.student-purchases-course {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.student-purchases-thumbnail {
+  flex: 0 0 52px;
+  width: 52px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.student-purchases-status {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.student-purchases-status[data-status="succeeded"] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.student-purchases-status[data-status="pending"] {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.student-purchases-status[data-status="failed"] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+@media (max-width: 600px) {
+  .student-purchases-summary {
+    grid-template-columns: 1fr;
+  }
+}
