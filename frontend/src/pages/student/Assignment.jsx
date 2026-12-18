@@ -26,7 +26,6 @@ export default function AssignmentPage() {
   if (a.type !== 'assignment') return <Navigate to={`/student/assessments/${id}/quiz`} replace />;
   const sub = a.submission;
   const canSubmit = a.status !== "overdue" && (!sub || ['in_progress', 'returned'].includes(sub.status));
-  const overdue = a.due_date && new Date(a.due_date) < new Date();
 
   const openConfirm = () => {
     if (!content.trim() && !files.length) return setFormError('Add a written response or attach a file.');
@@ -38,7 +37,7 @@ export default function AssignmentPage() {
     try {
       const payload = new FormData();
       if (content.trim()) payload.append('content', content);
-      if (files[0]) payload.append('file', files[0]);
+      if (files[0]) payload.append('file', files[0].file);
       await assessmentsService.submit(id, payload);
       toast.success('Assignment submitted! Your instructor will review it.');
       setConfirm(false); setContent(''); setFiles([]);
@@ -73,10 +72,11 @@ export default function AssignmentPage() {
               {sub.status === 'submitted' && <Alert>Waiting for your instructor to grade this submission.</Alert>}
             </Card>
           )}
+          {a.status === "overdue" && <Alert tone="warning">The deadline has passed.</Alert>}
           {canSubmit && (
             <Card className="stack">
               <h3 className="mb-0">{sub?.status === 'returned' ? 'Resubmit your work' : 'Submit your work'}</h3>
-              {overdue && <Alert tone="warning">The deadline has passed. Late submissions may be accepted at the instructor&apos;s discretion.</Alert>}
+
               <Textarea label="Written response" rows={10} value={content} onChange={(e) => setContent(e.target.value)} placeholder="Describe the client scenario, apply the lesson framework and add your reflection…" hint={`${content.trim().split(/\s+/).filter(Boolean).length} words`} error={formError} />
               <FileUpload label="Attachment (optional)" accept=".pdf,.doc,.docx,.png,.jpg" files={files} onChange={setFiles} hint="PDF, Word or image up to 10 MB." />
               <div className="row end"><Button icon={Send} onClick={openConfirm}>Submit assignment</Button></div>
