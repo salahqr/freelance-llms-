@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\EnrollmentController;
 use App\Http\Controllers\PublicInstructorController;
+use App\Http\Controllers\Instructor\AssessmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:sanctum', 'active', 'admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -15,3 +16,17 @@ Route::middleware(['auth:sanctum', 'active', 'admin'])->prefix('admin')->name('a
 
 Route::get('instructors', [PublicInstructorController::class, 'index']);
 Route::get('instructors/{id}', [PublicInstructorController::class, 'show'])->whereNumber('id');
+
+Route::middleware(['auth:sanctum','active','instructor'])->prefix('instructor')->controller(AssessmentController::class)->group(function () {
+    Route::get('assessment-options','options');
+    Route::get('assessments','index');
+    Route::post('assessments','save');
+    Route::get('assessments/{id}','show')->whereNumber('id');
+    Route::put('assessments/{id}','save')->whereNumber('id');
+    Route::patch('assessments/{id}/visibility','visibility')->whereNumber('id');
+    Route::delete('assessments/{id}','destroy')->whereNumber('id');
+    Route::get('submissions','submissions');
+    Route::get('submissions/{id}','review')->whereNumber('id');
+    Route::get('submissions/{id}/attachment','attachment')->whereNumber('id');
+    Route::patch('submissions/{id}/grade','grade')->whereNumber('id');
+});
