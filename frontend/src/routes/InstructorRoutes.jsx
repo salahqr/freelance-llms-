@@ -6,10 +6,12 @@ import { INSTRUCTOR_PAGES } from '../config/instructorNavigation';
 import { Card } from '../components/common';
 import { PageLoader } from '../components/common/Feedback';
 
+
 const MyStudents = lazy(() => import('../pages/instructor/MyStudents'));
 const StudentDetails = lazy(() => import('../pages/instructor/StudentDetails'));
 const Reviews = lazy(() => import('../pages/instructor/Reviews'));
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
+const Profile = lazy(() => import('../pages/instructor/Profile'));
 
 function ComingSoon({ page }) {
   return (
@@ -31,7 +33,7 @@ export default function InstructorRoutes() {
           <Route path="students" element={<MyStudents />} />
           <Route path="students/:id" element={<StudentDetails />} />
           <Route path="reviews" element={<Reviews />} />
-          <Route path="profile" element={<ComingSoon page={INSTRUCTOR_PAGES.profile} />} />
+          <Route path="profile" element={<Profile />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
