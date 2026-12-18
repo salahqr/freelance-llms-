@@ -2,6 +2,7 @@
 /* eslint react-refresh/only-export-components: off */
 import { Plus, Trash2, ArrowUp, ArrowDown, CheckCircle2 } from 'lucide-react';
 import { Input, Textarea, Select, Button, Badge, Alert } from '../common';
+import { newQuestion } from './assessmentDraft';
 
 const LEVELS = [{ value: 'beginner', label: 'Beginner' }, { value: 'intermediate', label: 'Intermediate' }, { value: 'advanced', label: 'Advanced' }];
 const Q_TYPES = [{ value: 'mcq', label: 'Multiple choice' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Short answer' }];
