@@ -8,7 +8,7 @@ import { PageLoader } from '../components/common/Feedback';
 
 const MyStudents = lazy(() => import('../pages/instructor/MyStudents'));
 const StudentDetails = lazy(() => import('../pages/instructor/StudentDetails'));
-const Analytics = lazy(() => import('../pages/instructor/Analytics'));
+const Reviews = lazy(() => import('../pages/instructor/Reviews'));
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
 
 function ComingSoon({ page }) {
@@ -30,8 +30,7 @@ export default function InstructorRoutes() {
           {assessmentRoutes}
           <Route path="students" element={<MyStudents />} />
           <Route path="students/:id" element={<StudentDetails />} />
-          <Route path="analytics" element={<Analytics />} />
-          <Route path="reviews" element={<ComingSoon page={INSTRUCTOR_PAGES.reviews} />} />
+          <Route path="reviews" element={<Reviews />} />
           <Route path="profile" element={<ComingSoon page={INSTRUCTOR_PAGES.profile} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
