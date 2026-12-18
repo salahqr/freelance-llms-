@@ -15,3 +15,4 @@ export { ToastProvider } from './Toast';
 export { useToast } from './toastContext';
 export { CHART_COLORS, DATE_PRESETS, AVATAR_PRESETS, THUMBNAIL_PRESETS } from './constants';
 export { default as Logo } from './Logo';
+export { default as RichText } from './RichText';

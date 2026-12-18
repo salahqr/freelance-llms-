@@ -10,10 +10,6 @@ const Register = lazy(() => import('../pages/auth/Register'));
 const ForgotPassword = lazy(() => import('../pages/auth/ForgotPassword'));
 const ResetPassword = lazy(() => import('../pages/auth/ResetPassword'));
 const InstructorPending = lazy(() => import('../pages/auth/InstructorPending'));
-
-const Checkout = lazy(() => import('../pages/student/Checkout'));
-const PaymentResult = lazy(() => import('../pages/student/PaymentResult'));
-
 const AdminLogin = lazy(() => import('../pages/admin/AdminLogin'));
 const AdminRoutes = lazy(() => import('./AdminRoutes'));
 const InstructorRoutes = lazy(() => import('./InstructorRoutes'));

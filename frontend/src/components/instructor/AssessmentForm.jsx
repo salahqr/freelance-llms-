@@ -1,7 +1,7 @@
-import { newQuestion } from './assessmentDraft';
 // Editable assessment draft (quiz or assignment). Used by the manual editor and the AI generator review.
 import { Plus, Trash2, ArrowUp, ArrowDown, CheckCircle2 } from 'lucide-react';
 import { Input, Textarea, Select, Button, Badge, Alert } from '../common';
+import { newQuestion } from './assessmentDraft';
 
 const LEVELS = [{ value: 'beginner', label: 'Beginner' }, { value: 'intermediate', label: 'Intermediate' }, { value: 'advanced', label: 'Advanced' }];
 const Q_TYPES = [{ value: 'mcq', label: 'Multiple choice' }, { value: 'true_false', label: 'True / False' }, { value: 'short_answer', label: 'Short answer' }];
@@ -64,7 +64,7 @@ export default function AssessmentForm({ value, onChange, errors = {}, lessonOpt
           <Textarea className="span-2" label="Description" rows={2} value={value.description || ''} onChange={set('description')} />
           <Input label="Deadline" type="datetime-local" value={value.due_date ? value.due_date.slice(0, 16) : ''} onChange={set('due_date')} />
           <Input label="Passing score (%)" type="number" min={0} max={100} value={value.passing_score} onChange={set('passing_score')} />
-          {isQuiz && <Input label="Time limit (minutes)" type="number" min={1} value={value.time_limit_minutes || ''} onChange={set('time_limit_minutes')} hint="Leave empty for no limit" />}
+          {isQuiz && <Input label="Time limit (minutes)" type="number" min={0} value={value.time_limit_minutes || ''} onChange={set('time_limit_minutes')} hint="Leave empty for no limit" />}
           {isQuiz ? <Input label="Maximum grade" value={`${totalMarks} (sum of marks)`} disabled /> : <Input label="Maximum grade" type="number" min={1} value={value.max_grade} onChange={set('max_grade')} error={errors.max_grade} required />}
         </div>
       </div>
