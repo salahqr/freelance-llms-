@@ -6,6 +6,6 @@ import { cleanParams } from '../admin/adminClient';
 export const publicApi = {
   list: (path, params, config = {}) => unwrapPage(api.get(path, { params: cleanParams(params), signal: config.signal })),
 
-  get: (path, params) => unwrap(api.get(path, { params: cleanParams(params) })),
+  get: (path, params, config = {}) => unwrap(api.get(path, { params: cleanParams(params), signal: config.signal })),
   post: (path, body) => unwrap(api.post(path, body)),
 };

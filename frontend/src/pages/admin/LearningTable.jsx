@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowDown, ArrowUp, ListFilter } from 'lucide-react';
 import AdminPageHeader from '../../components/admin/layout/AdminPageHeader';
 import { ADMIN_PAGES } from '../../config/adminNavigation';
@@ -11,7 +12,7 @@ import '../../css/admin/courses-enrollments.css';
 const grid = { display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))' };
 const defaults = { page: 1, direction: 'desc' };
 
-function RecordDetails({ service, id, close, children }) {
+function RecordDetails({ service, id, close, children, width }) {
   const [record, setRecord] = useState(null);
   const [error, setError] = useState(null);
   const [attempt, setAttempt] = useState(0);
@@ -24,21 +25,41 @@ function RecordDetails({ service, id, close, children }) {
   }, [service, id, attempt]);
 
   return (
-    <DetailsDrawer open onClose={close} title={record?.title || record?.course?.title || 'Details'} width={560}>
+    <DetailsDrawer open onClose={close} title={record?.title || record?.course?.title || 'Details'} width={width}>
       {error ? <ErrorState error={error} onRetry={() => { setError(null); setAttempt(attempt + 1); }} />
         : record ? children(record) : <LoadingSpinner center />}
     </DetailsDrawer>
   );
 }
 
-export default function LearningTable({ name, service, fields, sorts, columns, details, action, revision = 0, search }) {
+export default function LearningTable({ name, service, fields, sorts, columns, details, action, revision = 0, search, detailParam, detailsWidth = 560 }) {
   const page = ADMIN_PAGES[name];
   const [filters, setFilters] = useState(defaults);
   const [result, setResult] = useState({});
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(null);
-  const close = useCallback(() => setSelected(null), []);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const openDetails = (id) => {
+    if (detailParam) {
+      const next = new URLSearchParams(searchParams);
+      next.set(detailParam, id);
+      setSearchParams(next, { replace: true });
+    } else setSelected(id);
+  };
+  const close = useCallback(() => {
+    setSelected(null);
+    if (detailParam && searchParams.has(detailParam)) {
+      const next = new URLSearchParams(searchParams);
+      next.delete(detailParam);
+      setSearchParams(next, { replace: true });
+    }
+  }, [detailParam, searchParams, setSearchParams]);
+
+  const requestedId = detailParam ? searchParams.get(detailParam) : null;
+  const selectedId = detailParam
+    ? (requestedId && /^\d+$/.test(requestedId) ? requestedId : null)
+    : selected;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,7 +95,7 @@ export default function LearningTable({ name, service, fields, sorts, columns, d
     key: 'details', label: 'Actions',
     render: (row) => (
       <div className="row">
-        <Button size="sm" variant="secondary" onClick={() => setSelected(row.id)}>Details</Button>
+        <Button size="sm" variant="secondary" onClick={() => openDetails(row.id)}>Details</Button>
         {action?.(row)}
       </div>
     ),
@@ -120,7 +141,7 @@ export default function LearningTable({ name, service, fields, sorts, columns, d
           </section>
         )}
       </div>
-      {selected && <RecordDetails service={service} id={selected} close={close}>{details}</RecordDetails>}
+      {selectedId && <RecordDetails service={service} id={selectedId} close={close} width={detailsWidth}>{details}</RecordDetails>}
     </>
   );
 }

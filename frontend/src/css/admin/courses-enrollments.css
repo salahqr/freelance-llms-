@@ -1,3 +1,104 @@
+.admin-course-detail { display: grid; gap: 16px; color: var(--color-text); }
+.admin-course-overview { display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); gap: 16px; align-items: stretch; padding: 14px; border: 1px solid #E4E1F7; border-radius: var(--radius-lg); background: linear-gradient(135deg, #F7F6FF, #fff 72%); }
+.admin-course-overview-thumb { height: 100%; min-height: 120px; border-radius: var(--radius-md); }
+.admin-course-overview-copy { display: grid; align-content: start; gap: 10px; min-width: 0; }
+.admin-course-overview-copy > p { margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.55; }
+.admin-course-teacher { display: flex; align-items: center; gap: 9px; padding-top: 8px; border-top: 1px solid var(--color-border); }
+.admin-course-teacher > span { display: grid; gap: 1px; }
+.admin-course-teacher small { color: var(--color-muted); font-size: 11px; }
+.admin-course-teacher strong { font-size: 13px; }
+.admin-course-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.admin-course-metrics > div { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; }
+.admin-course-metrics > div > svg { flex: 0 0 auto; color: var(--color-primary); }
+.admin-course-metrics span { display: grid; gap: 2px; min-width: 0; }
+.admin-course-metrics small { color: var(--color-muted); font-size: 11px; }
+.admin-course-metrics strong { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.admin-course-section { min-width: 0; padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; }
+.admin-course-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.admin-course-section-head h3 { margin: 0; font-size: 14px; }
+.admin-course-section-head p { margin: 3px 0 0; color: var(--color-muted); font-size: 11px; }
+.admin-course-section-head > span, .admin-course-section-head > strong { display: grid; min-width: 28px; height: 28px; place-items: center; padding: 0 8px; border-radius: var(--radius-full); background: var(--color-lavender); color: var(--color-primary); font-size: 12px; font-weight: 700; }
+.admin-course-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.admin-course-outcomes li { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: var(--radius-sm); background: #F7F8FC; color: #374151; font-size: 12px; line-height: 1.4; }
+.admin-course-outcomes svg { flex: 0 0 auto; color: var(--color-success); }
+.admin-course-lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.admin-course-lesson { display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 11px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #FCFCFE; }
+.admin-course-lesson-number { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: var(--color-lavender); color: var(--color-primary); font-size: 11px; font-weight: 700; }
+.admin-course-lesson-copy { display: grid; gap: 8px; min-width: 0; }
+.admin-course-lesson-copy > strong { font-size: 12px; line-height: 1.4; }
+.admin-course-lesson-copy .row { gap: 6px; }
+.admin-course-lesson-copy .badge { font-size: 10px; }
+.admin-course-assessment { color: var(--color-muted); font-size: 10px; }
+.admin-course-bottom-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 12px; align-items: start; }
+.admin-course-completion { height: 7px; margin: -2px 0 12px; overflow: hidden; border-radius: var(--radius-full); background: var(--color-lavender); }
+.admin-course-completion span { display: block; height: 100%; border-radius: inherit; background: var(--gradient-brand); }
+.admin-course-enrollments { display: grid; gap: 6px; }
+.admin-course-enrollment { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 8px; border-radius: var(--radius-sm); background: #F7F8FC; }
+.admin-course-enrollment > strong { flex: 1; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.admin-course-enrollment .badge { flex: 0 0 auto; font-size: 10px; }
+.admin-course-more { display: block; margin-top: 9px; color: var(--color-muted); font-size: 11px; }
+.admin-course-sales { display: grid; gap: 8px; }
+.admin-course-sales > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: var(--radius-md); background: var(--color-primary-soft); }
+.admin-course-sales span { color: var(--color-primary); font-size: 12px; font-weight: 700; }
+.admin-course-sales strong { font-size: 16px; }
+.admin-course-reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.admin-course-reviews article { min-width: 0; padding: 11px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #FCFCFE; }
+.admin-course-reviews article p { margin: 7px 0 0; color: #475569; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.admin-course-empty { margin: 0; color: var(--color-muted); font-size: 12px; }
+
+.enrollment-detail { display: grid; gap: 15px; }
+.enrollment-detail-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 15px; border: 1px solid #E4E1F7; border-radius: var(--radius-lg); background: linear-gradient(135deg, #F7F6FF, #fff 75%); }
+.enrollment-detail-person { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.enrollment-detail-person > div { display: grid; gap: 2px; min-width: 0; }
+.enrollment-detail-person small, .enrollment-detail-course small { color: var(--color-muted); font-size: 11px; }
+.enrollment-detail-person strong { font-size: 14px; }
+.enrollment-detail-person span { color: var(--color-muted); font-size: 11px; }
+.enrollment-detail-summary-badges { display: flex; align-items: flex-start; justify-content: flex-end; gap: 7px; flex-wrap: wrap; }
+.enrollment-detail-course { display: flex; grid-column: 1 / -1; align-items: center; gap: 10px; padding-top: 11px; border-top: 1px solid var(--color-border); color: var(--color-primary); }
+.enrollment-detail-course > div { display: grid; gap: 2px; }
+.enrollment-detail-course strong { color: var(--color-text); font-size: 13px; }
+.enrollment-detail-course span { display: flex; align-items: center; gap: 4px; color: var(--color-muted); font-size: 11px; }
+.enrollment-detail-progress, .enrollment-detail-section { min-width: 0; padding: 15px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: #fff; }
+.enrollment-detail-progress { background: #FBFAFF; }
+.enrollment-detail-progress-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.enrollment-detail-progress-head h3, .enrollment-detail-section-head h3 { margin: 0; font-size: 14px; }
+.enrollment-detail-progress-head p, .enrollment-detail-section-head p { margin: 3px 0 0; color: var(--color-muted); font-size: 11px; }
+.enrollment-detail-progress-head > strong { color: var(--color-primary); font-size: 20px; }
+.enrollment-detail-completed { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--color-success); font-size: 11px; font-weight: 600; }
+.enrollment-detail-lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.enrollment-detail-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.enrollment-lesson-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.enrollment-lesson-list li { display: flex; align-items: flex-start; gap: 7px; padding: 9px 10px; border-radius: var(--radius-sm); background: #F7F8FC; color: #374151; font-size: 11px; line-height: 1.4; }
+.enrollment-lesson-list svg { flex: 0 0 auto; margin-top: 1px; color: var(--color-success); }
+.enrollment-detail-empty { margin: 0; color: var(--color-muted); font-size: 12px; }
+.enrollment-assessment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.enrollment-assessment-card { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #FCFCFE; }
+.enrollment-assessment-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: var(--color-lavender); color: var(--color-primary); }
+.enrollment-assessment-copy { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.enrollment-assessment-copy strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.enrollment-assessment-copy small { color: var(--color-muted); font-size: 10px; }
+.enrollment-assessment-card .badge { flex: 0 0 auto; font-size: 10px; }
+.enrollment-payment-section > .enrollment-detail-section-head > svg { color: var(--color-primary); }
+.enrollment-payment-card { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--color-primary-soft); }
+.enrollment-payment-card > div, .enrollment-payment-card > span { display: grid; gap: 3px; min-width: 0; }
+.enrollment-payment-card small { color: var(--color-muted); font-size: 10px; }
+.enrollment-payment-card > div > strong { color: var(--color-primary); font-size: 16px; }
+.enrollment-payment-card > span { color: var(--color-text); font-size: 11px; }
+.enrollment-payment-card .badge { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .admin-course-overview { grid-template-columns: 1fr; }
+  .admin-course-overview-thumb { min-height: 0; aspect-ratio: 16 / 8; }
+  .admin-course-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-course-outcomes, .admin-course-lessons, .admin-course-bottom-grid, .admin-course-reviews { grid-template-columns: 1fr; }
+  .enrollment-detail-lessons, .enrollment-assessment-grid { grid-template-columns: 1fr; }
+  .enrollment-detail-summary { grid-template-columns: 1fr; }
+  .enrollment-detail-summary-badges { justify-content: flex-start; }
+  .enrollment-detail-course { grid-column: auto; }
+  .enrollment-payment-card { grid-template-columns: 1fr auto; }
+  .enrollment-payment-card > span { grid-column: 1 / -1; grid-row: 2; }
+}
+
 section.card:is([aria-label="Courses"], [aria-label="Enrollments"]) {
   container: learning / inline-size;
   padding: 12px;

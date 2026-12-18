@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Mail, Lock, ShieldCheck } from 'lucide-react';
+import { Mail, Lock, ShieldCheck, Users, BookOpen, BarChart3, CheckCircle2, Sparkles } from 'lucide-react';
 import Logo from '../../components/common/Logo';
 import Button from '../../components/common/Button';
 import { Input } from '../../components/common/FormControls';
@@ -50,7 +50,7 @@ export default function AdminLogin() {
   return (
     <div className="auth-shell">
       <div className="auth-panel">
-        <Logo to="/admin/login" />
+        <Logo to="/" />
         <form className="auth-form-wrap" onSubmit={submit} noValidate>
           <span className="admin-login-badge"><ShieldCheck size={14} aria-hidden="true" />Admin Workspace</span>
           <h1 className="mb-6">Admin sign in</h1>
@@ -65,8 +65,17 @@ export default function AdminLogin() {
         </form>
       </div>
       <aside className="auth-aside">
-        <h2>LanceHub administration</h2>
-        <p className="admin-login-lead">Manage students, instructors, courses and payments in one place.</p>
+        <div className="auth-aside-content">
+          <div className="auth-aside-kicker"><ShieldCheck size={15} /> LanceHub · Admin</div>
+          <h2>Keep your learning community moving forward.</h2>
+          <p className="admin-login-lead">Review instructor applications, manage course activity, and support students from one workspace.</p>
+          <div className="auth-preview" aria-label="Admin workspace features">
+            <div className="auth-preview-head"><span>Admin workspace</span><ShieldCheck size={18} /></div>
+            <div className="auth-preview-step"><span className="auth-preview-icon"><Users size={17} /></span><span><strong>Review applications</strong><small>Keep instructor requests moving</small></span><CheckCircle2 size={17} /></div>
+            <div className="auth-preview-step"><span className="auth-preview-icon"><BookOpen size={17} /></span><span><strong>Manage courses</strong><small>Keep learning content organized</small></span><CheckCircle2 size={17} /></div>
+            <div className="auth-preview-step"><span className="auth-preview-icon"><BarChart3 size={17} /></span><span><strong>Follow platform activity</strong><small>See how the community is doing</small></span><Sparkles size={17} /></div>
+          </div>
+        </div>
       </aside>
     </div>
   );
