@@ -23,14 +23,13 @@ export default function InstructorsPage() {
             <Select aria-label="Specialization" placeholder="All specializations" options={data?.specializations || []}
               value={specialization} onChange={(e) => { setSpecialization(e.target.value); setPage(1); }} />
             <SearchBar value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder="Search by name or specialization…" />
+          </div>
         </div>
       </section>
       <section className="section-sm">
         <div className="container">
           {error ? <ErrorState error={error} onRetry={reload} /> : loading ? <SkeletonCards count={4} height={280} /> : data.data.length === 0 ? (
             <EmptyState icon={UserX} title="No instructors found" message="Try another name or specialization." />
-          </div>
-          </div>
           ) : (
             <>
               <div className="grid grid-4">{data.data.map((i) => <InstructorCard key={i.id} instructor={i} />)}</div>
