@@ -7,12 +7,12 @@ import { formatCompact, formatGrowth, formatMoney, formatNumber } from '../../..
 
 const GROUP_LABEL = { day: 'day', week: 'week', month: 'month' };
 
-const LEVEL_COLORS = { beginner: '#059669', intermediate: '#4F46E5', advanced: '#F59E0B' };
+const LEVEL_COLORS = { beginner: '#059669', intermediate: '#00C2D1', advanced: '#F59E0B' };
 const LEVEL_LABELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 
 const USER_SERIES = [
-  { key: 'students', label: 'New students', color: '#4F46E5' },
-  { key: 'instructors', label: 'New instructors', color: '#8B5CF6' },
+  { key: 'students', label: 'New students', color: '#00C2D1' },
+  { key: 'instructors', label: 'New instructors', color: '#1666D2' },
 ];
 
 function GrowthBadge({ growth }) {
@@ -47,10 +47,10 @@ export function RevenueOverviewChart({ points = [], stat, meta, loading }) {
         <TrendChart
           data={points}
           height={280}
-          series={[{ key: 'revenue', label: 'Revenue', color: '#4F46E5' }]}
+          series={[{ key: 'revenue', label: 'Revenue', color: '#00C2D1' }]}
           yFormatter={formatCompact}
           tooltip={<ChartTooltip rows={(p) => [
-            { label: 'Revenue', value: formatMoney(p.revenue, currency), color: '#4F46E5' },
+            { label: 'Revenue', value: formatMoney(p.revenue, currency), color: '#00C2D1' },
             { label: 'Successful payments', value: formatNumber(p.payments) },
           ]} />}
         />
@@ -111,9 +111,9 @@ export function EnrollmentTrendsChart({ points = [], loading }) {
         <BarsChart
           data={points}
           height={280}
-          series={[{ key: 'enrollments', label: 'Enrollments', color: '#6366F1' }]}
+          series={[{ key: 'enrollments', label: 'Enrollments', color: '#0097A7' }]}
           tooltip={<ChartTooltip rows={(p) => [
-            { label: 'Enrollments', value: formatNumber(p.enrollments), color: '#6366F1' },
+            { label: 'Enrollments', value: formatNumber(p.enrollments), color: '#0097A7' },
             { label: 'Still active', value: formatNumber(p.active) },
             { label: 'Completed', value: formatNumber(p.completed) },
           ]} />}

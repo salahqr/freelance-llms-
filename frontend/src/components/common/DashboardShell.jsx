@@ -8,6 +8,7 @@ import Logo from './Logo';
 import { Avatar } from './Media';
 import { Dropdown } from './Overlay';
 import { PageLoader } from './Feedback';
+import ThemeToggle from './ThemeToggle';
 import { logout } from '../../store/slices/authSlice';
 import { useAuth, useToast } from '../../hooks';
 import { roleLabel } from '../../utils/format';
@@ -60,6 +61,7 @@ export default function DashboardShell({ nav, basePath, loginPath = '/login', pr
           <button type="button" className="btn btn-secondary btn-icon menu-btn" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu size={18} /></button>
           <div className="flex-1 hide-sm"><span className="muted small">Welcome back,</span> <strong>{user?.name?.split(' ')[0]}</strong></div>
           {headerAction}
+          <ThemeToggle />
           <Dropdown
             label="Account menu"
             trigger={<button type="button" className="user-chip"><Avatar src={user?.avatar} name={user?.name} size={30} /><span className="hide-sm">{roleLabel(user?.role)}</span><ChevronDown size={15} /></button>}

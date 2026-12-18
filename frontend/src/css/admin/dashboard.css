@@ -47,7 +47,7 @@
 .dash-status:disabled { cursor: default; opacity: .55; }
 .dash-status-pct { min-width: 44px; text-align: right; }
 
-.dash-tooltip { background: var(--color-white); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 10px 30px -12px rgba(30, 27, 75, .18); padding: 10px 12px; min-width: 180px; font-size: 13px; }
+.dash-tooltip { background: var(--color-white); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 10px 30px -12px rgba(23, 23, 23, .18); padding: 10px 12px; min-width: 180px; font-size: 13px; }
 .dash-tooltip-title { font-weight: 700; margin-bottom: 2px; }
 .dash-tooltip dl { margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
 .dash-tooltip-row { display: flex; justify-content: space-between; gap: 16px; }
@@ -59,8 +59,8 @@
 
 .dash .table th, .dash .table td { padding-left: 12px; padding-right: 12px; }
 .dash-rank { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--color-surface); font-weight: 700; font-size: 13px; color: var(--color-muted); }
-.dash-rank.top-1 { background: var(--color-primary); color: #fff; }
-.dash-rank.top-2 { background: var(--color-primary-soft); color: var(--color-primary); }
+.dash-rank.top-1 { background: var(--color-primary); color: var(--color-on-primary); }
+.dash-rank.top-2 { background: var(--color-primary-soft); color: var(--color-primary-text); }
 .dash-rank.top-3 { background: var(--color-lavender); color: var(--color-accent); }
 .dash-course { display: flex; align-items: center; gap: 10px; min-width: 200px; max-width: 300px; }
 .dash-course-thumb { width: 48px; flex: none; border-radius: 10px; overflow: hidden; }

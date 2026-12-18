@@ -79,7 +79,7 @@ export default function LessonFormPage() {
           <Card className="stack">
             <h3 className="mb-0">Educational attachments</h3>
             {form.attachments.map((a, i) => (
-              <div key={a.path || a.name} className="attachment"><FileText color="var(--color-primary)" /><div className="flex-1 small"><strong>{a.name}</strong><div className="xs muted">{formatBytes(a.size)}</div></div><Button size="sm" variant="ghost" icon={Trash2} aria-label={`Remove ${a.name}`} onClick={() => setForm({ ...form, attachments: form.attachments.filter((_, j) => j !== i) })} /></div>
+              <div key={a.path || a.name} className="attachment"><FileText color="var(--color-primary-text)" /><div className="flex-1 small"><strong>{a.name}</strong><div className="xs muted">{formatBytes(a.size)}</div></div><Button size="sm" variant="ghost" icon={Trash2} aria-label={`Remove ${a.name}`} onClick={() => setForm({ ...form, attachments: form.attachments.filter((_, j) => j !== i) })} /></div>
             ))}
             <FileUpload multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xlsx,.png,.jpg" files={newFiles} onChange={setNewFiles} hint="Worksheets, templates and checklists." />
           </Card>

@@ -17,7 +17,7 @@ const SUBMISSION_STATUS_META = [
   { key: 'graded', name: 'Graded', color: '#10B981' },
   { key: 'returned', name: 'Returned', color: '#EC4899' },
   { key: 'submitted', name: 'Pending Review', color: '#F59E0B' },
-  { key: 'in_progress', name: 'In Progress', color: '#6366F1' },
+  { key: 'in_progress', name: 'In Progress', color: '#0097A7' },
 ];
 
 const formatDate = (value) => {
@@ -192,7 +192,7 @@ export default function MyProgress() {
                   data={monthlyActivity}
                   xKey="label"
                   series={[
-                    { key: 'completed_lessons', label: 'Completed Lessons', color: '#4F46E5' },
+                    { key: 'completed_lessons', label: 'Completed Lessons', color: '#00C2D1' },
                     { key: 'submissions_count', label: 'Submissions', color: '#10B981' },
                   ]}
                   height={250}
@@ -242,7 +242,7 @@ export default function MyProgress() {
                   layout="vertical"
                   height={Math.max(240, courseBarData.length * 48)}
                   series={[
-                    { key: 'progress_percent', label: 'Progress %', color: '#4F46E5' },
+                    { key: 'progress_percent', label: 'Progress %', color: '#00C2D1' },
                     { key: 'average_grade', label: 'Avg. Grade %', color: '#10B981' },
                   ]}
                   formatter={(value, name) => [`${Number(value).toFixed(1)}%`, name]}

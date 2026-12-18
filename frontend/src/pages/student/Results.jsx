@@ -473,7 +473,7 @@ export default function Results() {
                     )}
                     {detail.file_path && (
                       <div className="xs" style={{ marginTop: 8 }}>
-                        <a href={detail.file_path} target="_blank" rel="noreferrer" style={{ color: 'var(--color-primary)' }}>
+                        <a href={detail.file_path} target="_blank" rel="noreferrer" style={{ color: 'var(--color-primary-text)' }}>
                           View attached file →
                         </a>
                       </div>

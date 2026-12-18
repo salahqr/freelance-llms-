@@ -20,7 +20,7 @@ export default function InstructorProfilePage() {
             <Avatar src={ins.avatar} name={ins.name} size={112} />
             <div className="flex-1">
               <h1 style={{ fontSize: 'clamp(1.8rem,3.5vw,2.4rem)', marginBottom: 4 }}>{ins.name}</h1>
-              <div className="strong" style={{ color: 'var(--color-primary)' }}>{ins.specialization}</div>
+              <div className="strong" style={{ color: 'var(--color-primary-text)' }}>{ins.specialization}</div>
               <div className="mt-2"><RatingStars value={ins.rating} count={ins.reviews_count} /></div>
             </div>
           </div>

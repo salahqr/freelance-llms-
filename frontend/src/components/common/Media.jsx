@@ -3,8 +3,8 @@ import { Star } from 'lucide-react';
 import { initials } from '../../utils/format';
 
 const PALETTES = [
-  ['#4F46E5', '#8B5CF6'], ['#6366F1', '#A78BFA'], ['#4338CA', '#7C3AED'], ['#7C3AED', '#C4B5FD'],
-  ['#4F46E5', '#38BDF8'], ['#5B21B6', '#A78BFA'], ['#312E81', '#6366F1'], ['#6D28D9', '#F0ABFC'],
+  ['#0097A7', '#00C2D1'], ['#1666D2', '#00C2D1'], ['#0D3A63', '#00C2D1'], ['#081A31', '#1666D2'],
+  ['#00737F', '#2BCFDC'], ['#12395E', '#4C9DFF'], ['#0B4F8A', '#00C2D1'], ['#202D3B', '#0097A7'],
 ];
 const presetIndex = (value) => Number(String(value).split(':')[1]) || 1;
 

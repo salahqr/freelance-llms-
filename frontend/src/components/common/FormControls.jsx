@@ -94,7 +94,7 @@ export function FileUpload({ label, hint, accept, multiple, files = [], onChange
         onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
       >
-        <UploadCloud size={26} color="var(--color-primary)" style={{ margin: '0 auto 6px' }} />
+        <UploadCloud size={26} color="var(--color-primary-text)" style={{ margin: '0 auto 6px' }} />
         <div className="strong small">Click to choose or drag files here</div>
         <div className="xs muted">{accept ? accept.replaceAll(',', ', ') : 'Any file'} · max {maxSizeMb} MB</div>
         <input ref={inputRef} type="file" hidden accept={accept} multiple={multiple} onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
@@ -103,7 +103,7 @@ export function FileUpload({ label, hint, accept, multiple, files = [], onChange
         <div className="file-list">
           {files.map((f, i) => (
             <div className="file-item" key={`${f.name}-${i}`}>
-              {f.preview ? <img src={f.preview} alt="" /> : <FileText size={20} color="var(--color-primary)" />}
+              {f.preview ? <img src={f.preview} alt="" /> : <FileText size={20} color="var(--color-primary-text)" />}
               <div className="flex-1"><div className="truncate strong">{f.name}</div><div className="xs muted">{formatBytes(f.size)}</div></div>
               <button type="button" className="btn btn-ghost btn-sm btn-icon" aria-label={`Remove ${f.name}`} onClick={() => onChange(files.filter((_, j) => j !== i))}><X size={15} /></button>
             </div>

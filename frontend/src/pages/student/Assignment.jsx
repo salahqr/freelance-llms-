@@ -7,7 +7,7 @@ import { formatDateTime, splitLines, capitalize } from '../../utils/format';
 import { assessmentsService } from '../../services/student/assessmentsService';
 
 const Section = ({ icon: Icon, title, text }) => (
-  <div><div className="row mb-2"><Icon size={18} color="var(--color-primary)" /><h4 className="mb-0">{title}</h4></div><ul className="small" style={{ color: 'var(--color-text-soft)' }}>{splitLines(text).map((l) => <li key={l}>{l}</li>)}</ul></div>
+  <div><div className="row mb-2"><Icon size={18} color="var(--color-primary-text)" /><h4 className="mb-0">{title}</h4></div><ul className="small" style={{ color: 'var(--color-text-soft)' }}>{splitLines(text).map((l) => <li key={l}>{l}</li>)}</ul></div>
 );
 
 export default function AssignmentPage() {
@@ -66,7 +66,7 @@ export default function AssignmentPage() {
               <div className="card-head mb-0"><h3>Your submission</h3><StatusBadge status={sub.status} /></div>
               <div className="xs muted">Submitted {formatDateTime(sub.submitted_at)}</div>
               {sub.content && <p className="small pre-line mb-0" style={{ background: 'var(--color-surface)', padding: 14, borderRadius: 12 }}>{sub.content}</p>}
-              {sub.file_path && <div className="attachment"><FileText color="var(--color-primary)" /><span className="small">{sub.file_path.split('/').pop()}</span></div>}
+              {sub.file_path && <div className="attachment"><FileText color="var(--color-primary-text)" /><span className="small">{sub.file_path.split('/').pop()}</span></div>}
               {sub.status === 'graded' && <Alert tone="success"><strong>Grade: {sub.grade}/{a.max_grade}</strong>{sub.feedback && <> — {sub.feedback}</>}</Alert>}
               {sub.status === 'returned' && <Alert tone="warning"><strong>Returned for revision.</strong> {sub.feedback}</Alert>}
               {sub.status === 'submitted' && <Alert>Waiting for your instructor to grade this submission.</Alert>}

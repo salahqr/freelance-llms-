@@ -45,7 +45,7 @@ export function CourseCard({ course, to, footer }) {
         {footer || (
           <div className="course-card-foot">
             <span className={`price ${Number(course.price) === 0 ? 'free' : ''}`}>{formatPrice(course.price)}</span>
-            <span className="small strong" style={{ color: 'var(--color-primary)' }}>View course →</span>
+            <span className="small strong" style={{ color: 'var(--color-primary-text)' }}>View course →</span>
           </div>
         )}
       </div>
@@ -59,7 +59,7 @@ export function InstructorCard({ instructor }) {
       <Avatar src={instructor.avatar} name={instructor.name} size={76} />
       <div>
         <h3 style={{ marginBottom: 4 }}>{instructor.name}</h3>
-        <div className="small" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>{instructor.specialization}</div>
+        <div className="small" style={{ color: 'var(--color-primary-text)', fontWeight: 600 }}>{instructor.specialization}</div>
       </div>
       {instructor.bio && <p className="small muted clamp-3 mb-0">{instructor.bio}</p>}
       <div className="row small muted" style={{ marginTop: 'auto', gap: 14 }}>

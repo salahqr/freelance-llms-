@@ -65,7 +65,7 @@ export default function Register() {
     padding: '12px 14px',
     borderRadius: 12,
     border: `2px solid ${active ? 'var(--color-primary, #4f46e5)' : 'var(--color-border, #e5e7eb)'}`,
-    background: active ? 'rgba(79, 70, 229, 0.06)' : 'transparent',
+    background: active ? 'var(--color-primary-soft)' : 'transparent',
     cursor: 'pointer',
     textAlign: 'left',
     display: 'grid',
@@ -76,7 +76,7 @@ export default function Register() {
     <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 20, background: 'var(--color-bg, #f8fafc)' }}>
       <Card style={{ width: 'min(500px, 100%)', padding: 28, display: 'grid', gap: 18 }}>
         <div>
-          <div className="strong" style={{ color: 'var(--color-primary, #4f46e5)', fontSize: 18, marginBottom: 10 }}>
+          <div className="strong" style={{ color: 'var(--color-primary-text)', fontSize: 18, marginBottom: 10 }}>
             LanceHub
           </div>
           <h1 style={{ margin: 0, fontSize: 24 }}>Create your account</h1>
@@ -87,13 +87,13 @@ export default function Register() {
 
         <div className="row" style={{ gap: 12 }}>
           <button type="button" style={roleCardStyle(role === 'student')} onClick={() => setRole('student')}>
-            <GraduationCap size={20} color={role === 'student' ? 'var(--color-primary, #4f46e5)' : 'var(--color-muted, #64748b)'} />
+            <GraduationCap size={20} color={role === 'student' ? 'var(--color-primary-text)' : 'var(--color-muted)'} />
             <span className="strong small">Student</span>
             <span className="xs muted">Enroll in courses & track progress</span>
           </button>
 
           <button type="button" style={roleCardStyle(role === 'teacher')} onClick={() => setRole('teacher')}>
-            <BookOpen size={20} color={role === 'teacher' ? 'var(--color-primary, #4f46e5)' : 'var(--color-muted, #64748b)'} />
+            <BookOpen size={20} color={role === 'teacher' ? 'var(--color-primary-text)' : 'var(--color-muted)'} />
             <span className="strong small">Instructor</span>
             <span className="xs muted">Publish courses & earn revenue</span>
           </button>
@@ -222,7 +222,7 @@ export default function Register() {
 
         <div className="small muted" style={{ textAlign: 'center' }}>
           Already have an account?{' '}
-          <Link to="/login" state={location.state} style={{ color: 'var(--color-primary, #4f46e5)', fontWeight: 600 }}>
+          <Link to="/login" state={location.state} style={{ color: 'var(--color-primary-text)', fontWeight: 600 }}>
             Sign in
           </Link>
         </div>

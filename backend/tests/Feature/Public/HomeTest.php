@@ -33,6 +33,7 @@ class HomeTest extends TestCase
         $response = $this->getJson('/api/home')->assertOk()->assertJsonPath('success', true);
 
         $data = $response->json('data');
+        $this->assertSame(['Client Communication'], array_column($data['courses'], 'title'));
         $this->assertSame(['Client Communication'], array_column($data['featured_courses'], 'title'));
         $this->assertSame(['Client Communication'], array_column($data['popular_courses'], 'title'));
         $this->assertSame(1, $data['featured_courses'][0]['lessons_count']);
@@ -42,7 +43,7 @@ class HomeTest extends TestCase
         $this->assertSame(['Sarah Teacher'], array_column($data['instructors'], 'name'));
         $this->assertArrayNotHasKey('email', $data['instructors'][0]);
         $this->assertSame('Very practical.', $data['reviews'][0]['comment']);
-        $this->assertSame(['courses' => 1, 'instructors' => 1, 'students' => 1, 'lessons' => 1], $data['stats']);
+        $this->assertSame(['courses' => 1, 'instructors' => 1, 'students' => 1, 'reviews' => 1, 'lessons' => 1], $data['stats']);
     }
 
     private function user(string $role, string $name, string $approval = 'approved'): User

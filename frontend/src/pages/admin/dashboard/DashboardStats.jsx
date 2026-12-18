@@ -7,7 +7,7 @@ import { formatGrowth, formatMoney, formatNumber, timeAgo } from '../../../utils
 
 const COMPLETION_HELP = 'Completed enrollments ÷ all enrollments started in this period.';
 
-function Sparkline({ values = [], color = '#4F46E5', id }) {
+function Sparkline({ values = [], color = '#00C2D1', id }) {
   if (values.length < 2 || values.every((v) => !v)) return null;
   const data = values.map((value, i) => ({ i, value }));
   return (
@@ -62,7 +62,7 @@ export default function DashboardStats({ statistics: s, meta, loading }) {
       <StatCard icon={BookOpen} tone="violet" label="Total courses" value={formatNumber(s.total_courses.value)}
         hint={`${formatNumber(s.total_courses.published)} published · ${formatNumber(s.total_courses.draft)} drafts · ${formatNumber(s.total_courses.period_value)} new`}
         trend={trendOf(s.total_courses.growth, compare)} onClick={go('/admin/courses')}>
-        <Sparkline id="courses" values={s.total_courses.sparkline} color="#8B5CF6" />
+        <Sparkline id="courses" values={s.total_courses.sparkline} color="#1666D2" />
       </StatCard>
 
       <StatCard icon={ClipboardList} label="Total enrollments" value={formatNumber(s.total_enrollments.value)}
@@ -74,7 +74,7 @@ export default function DashboardStats({ statistics: s, meta, loading }) {
       <StatCard icon={GraduationCap} tone="violet" label="Students" value={formatNumber(s.total_students.value)}
         hint={`${formatNumber(s.total_students.active)} active · ${formatNumber(s.total_students.period_value)} new`}
         trend={trendOf(s.total_students.growth, compare)} onClick={go('/admin/students')}>
-        <Sparkline id="students" values={s.total_students.sparkline} color="#8B5CF6" />
+        <Sparkline id="students" values={s.total_students.sparkline} color="#1666D2" />
       </StatCard>
 
       <StatCard icon={Presentation} label="Instructors" value={formatNumber(s.total_instructors.value)}

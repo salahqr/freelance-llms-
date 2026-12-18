@@ -1,0 +1,74 @@
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #00C2D1;
+  --color-primary-hover: #33D2DE;
+  --color-primary-soft: rgba(0, 194, 209, 0.14);
+  --color-primary-text: #3DD5E0;
+  --color-on-primary: #04262B;
+  --color-accent: #4C9DFF;
+  --color-accent-soft: rgba(76, 157, 255, 0.16);
+  --color-lavender: #34495E;
+
+  --color-bg: #202D3B;
+  --color-surface: #263747;
+  --color-white: #2C3E50;
+  --color-card: #2C3E50;
+  --color-card-soft: #2F4356;
+  --color-row-hover: #34495E;
+  --color-nav-bg: #202D3B;
+  --color-nav-bg-solid: #202D3B;
+  --color-header-bg: rgba(32, 45, 59, 0.88);
+  --color-skeleton: #34495E;
+  --color-skeleton-shine: #3D5368;
+
+  --color-text: #F5F7FA;
+  --color-text-soft: #D3DDE7;
+  --color-muted: #A8B8C8;
+  --color-border: #3A4D60;
+  --color-border-strong: #4A5F74;
+  --color-border-hover: #4F8A99;
+
+  --color-success: #34D399;
+  --color-success-soft: rgba(52, 211, 153, 0.14);
+  --color-warning: #FBBF24;
+  --color-warning-soft: rgba(251, 191, 36, 0.14);
+  --color-danger: #F87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+  --color-info: #38BDF8;
+  --color-info-soft: rgba(56, 189, 248, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 30px -12px rgba(4, 10, 18, 0.6);
+  --shadow-lg: 0 24px 60px -24px rgba(4, 10, 18, 0.75);
+  --ring: 0 0 0 3px rgba(0, 194, 209, 0.4);
+}
+
+[data-theme='dark'] .alert { color: #BDEFF3; }
+[data-theme='dark'] .alert-warning { color: #FCD34D; }
+[data-theme='dark'] .alert-danger { color: #FCA5A5; }
+[data-theme='dark'] .alert-success { color: #6EE7B7; }
+[data-theme='dark'] .demo-tag { background: rgba(251, 191, 36, 0.12); color: #FCD34D; border-color: rgba(251, 191, 36, 0.3); }
+[data-theme='dark'] .badge-violet { color: #9CC7FF; }
+
+[data-theme='dark'] .side-label { color: var(--color-muted); }
+[data-theme='dark'] .side-link { color: var(--color-text-soft); }
+[data-theme='dark'] .side-promo { background: linear-gradient(140deg, rgba(0, 194, 209, 0.16), rgba(76, 157, 255, 0.12)); }
+
+[data-theme='dark'] .rating-input button { color: #4A5F74; }
+[data-theme='dark'] .q-nav button.answered { border-color: var(--color-primary); }
+[data-theme='dark'] .footer { background: var(--color-bg); border-top: 1px solid var(--color-border); }
+[data-theme='dark'] ::selection { background: rgba(0, 194, 209, 0.35); color: #fff; }
+
+[data-theme='dark'] .recharts-cartesian-grid line { stroke: var(--color-border); }
+[data-theme='dark'] .recharts-cartesian-axis-tick-value { fill: var(--color-muted); }
+[data-theme='dark'] .recharts-default-tooltip {
+  background: var(--color-card) !important;
+  border-color: var(--color-border) !important;
+}
+[data-theme='dark'] .recharts-tooltip-cursor { fill: var(--color-row-hover); }
+
+body {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}

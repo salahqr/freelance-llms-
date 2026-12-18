@@ -19,8 +19,8 @@
 .instructor-sort .select, .instructor-account-filter .select { height: 40px; min-width: 150px; padding-top: 0; padding-bottom: 0; font-size: 13px; }
 .instructor-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--color-border); overflow: visible; }
 .instructor-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 0 0 auto; border: 1px solid var(--color-border); border-radius: var(--radius-full); margin: 0; padding: 7px 12px; color: var(--color-muted); background: var(--color-white); font: inherit; font-size: 12px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: color .18s, background .18s, border-color .18s; }
-.instructor-tabs button:hover { border-color: var(--color-primary); color: var(--color-primary); }
-.instructor-tabs button.active { border-color: var(--color-lavender); background: var(--color-lavender); color: var(--color-primary); }
+.instructor-tabs button:hover { border-color: var(--color-primary); color: var(--color-primary-text); }
+.instructor-tabs button.active { border-color: var(--color-lavender); background: var(--color-lavender); color: var(--color-primary-text); }
 .instructor-tabs button span { display: grid; min-width: 20px; height: 20px; place-items: center; border-radius: 999px; padding: 0 5px; background: var(--color-warning-soft); color: var(--color-warning); font-size: 11px; }
 .instructor-directory .table-wrap { max-width: 100%; overflow-x: hidden; border: 0; border-radius: 0; }
 .instructor-directory .table { width: 100%; min-width: 0; table-layout: fixed; }
@@ -48,18 +48,18 @@
 .instructor-actions { display: flex; align-items: center; justify-content: flex-end; gap: 5px; white-space: nowrap; }
 .instructor-actions .btn { padding-inline: 9px; }
 .instructor-open { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--color-muted); cursor: pointer; }
-.instructor-open:hover { background: var(--color-lavender); color: var(--color-primary); }
+.instructor-open:hover { background: var(--color-lavender); color: var(--color-primary-text); }
 .instructor-directory > .pagination { padding: 0 24px 20px; margin-top: 16px; }
 .instructor-detail-loading { display: grid; gap: 18px; }
 .instructor-detail { display: grid; gap: 20px; }
 .instructor-profile { display: flex; align-items: center; gap: 14px; }
 .instructor-profile h3 { margin: 0 0 5px; font-size: 1.05rem; }
 .instructor-profile a { display: inline-flex; align-items: center; gap: 6px; color: var(--color-muted); font-size: 13px; text-decoration: none; overflow-wrap: anywhere; }
-.instructor-profile a:hover { color: var(--color-primary); }
+.instructor-profile a:hover { color: var(--color-primary-text); }
 .instructor-badges { display: flex; gap: 8px; flex-wrap: wrap; }
 .instructor-bio { margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
 .instructor-detail-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.instructor-detail-stats > div { display: grid; justify-items: center; gap: 4px; padding: 14px 6px; border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-primary); text-align: center; }
+.instructor-detail-stats > div { display: grid; justify-items: center; gap: 4px; padding: 14px 6px; border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-primary-text); text-align: center; }
 .instructor-detail-stats strong { color: var(--color-text); font-size: 17px; }
 .instructor-detail-stats span { color: var(--color-muted); font-size: 11px; }
 .instructor-detail-section { border-top: 1px solid var(--color-border); padding-top: 16px; }
@@ -83,7 +83,7 @@
 .instructor-review-bio { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
 .instructor-review-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .instructor-review-kpis .card { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; row-gap: 3px; padding: 16px; }
-.instructor-review-kpis svg { grid-row: span 2; color: var(--color-primary); }
+.instructor-review-kpis svg { grid-row: span 2; color: var(--color-primary-text); }
 .instructor-review-kpis strong { color: var(--color-text); font-size: 18px; }
 .instructor-review-kpis span { color: var(--color-muted); font-size: 12px; }
 .instructor-review-kpis small { display: block; font-size: 10px; }

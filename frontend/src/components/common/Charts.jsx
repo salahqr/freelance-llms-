@@ -2,7 +2,7 @@ import { ResponsiveContainer, AreaChart, Area, BarChart, Bar, XAxis, YAxis, Cart
 import { CHART_COLORS } from './constants';
 
 const AXIS = { fontSize: 12, fill: '#64748B' };
-const TOOLTIP = { contentStyle: { borderRadius: 12, border: '1px solid #E5E7EB', boxShadow: '0 10px 30px -12px rgba(30,27,75,.18)', fontSize: 13 } };
+const TOOLTIP = { contentStyle: { borderRadius: 12, border: '1px solid #E5E7EB', boxShadow: '0 10px 30px -12px rgba(23,23,23,.18)', fontSize: 13 } };
 
 export function TrendChart({ data, xKey = 'label', series, height = 260, formatter, tooltip, yFormatter }) {
   return (
