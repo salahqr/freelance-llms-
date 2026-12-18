@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\EnrollmentController;
 use App\Http\Controllers\PublicInstructorController;
 use App\Http\Controllers\Instructor\AssessmentController;
+use App\Http\Controllers\Student\AssessmentController as StudentAssessmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:sanctum', 'active', 'admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -29,4 +30,11 @@ Route::middleware(['auth:sanctum','active','instructor'])->prefix('instructor')-
     Route::get('submissions/{id}','review')->whereNumber('id');
     Route::get('submissions/{id}/attachment','attachment')->whereNumber('id');
     Route::patch('submissions/{id}/grade','grade')->whereNumber('id');
+});
+
+Route::middleware(['auth:sanctum','active','student'])->prefix('student/assessments')->controller(StudentAssessmentController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::get('{id}', 'show')->whereNumber('id');
+    Route::post('{id}/start', 'start')->whereNumber('id');
+    Route::post('{id}/submit', 'submit')->whereNumber('id');
 });
