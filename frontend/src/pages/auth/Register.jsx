@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { BookOpen, GraduationCap } from 'lucide-react';
 import { Button, Card } from '../../components/common';
@@ -8,9 +8,13 @@ import { getHomePathForUser, register, selectAuthLoading } from '../../store/sli
 export default function Register() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
   const loading = useSelector(selectAuthLoading);
 
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState(() => (
+    searchParams.get('role') === 'teacher' ? 'teacher' : 'student'
+  ));
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -45,7 +49,11 @@ export default function Register() {
         ...(role === 'teacher' ? { specialization: specialization.trim(), bio: bio.trim() } : {}),
       };
       const res = await dispatch(register(payload)).unwrap();
-      navigate(getHomePathForUser(res.user), { replace: true });
+      const requestedPath = location.state?.from;
+      const returnPath = typeof requestedPath === 'string' && requestedPath.startsWith('/') && !requestedPath.startsWith('//')
+        ? requestedPath
+        : getHomePathForUser(res.user);
+      navigate(returnPath, { replace: true });
     } catch (err) {
       setFieldErrors(err?.errors || {});
       setError(err?.message || 'Registration failed. Please check your details.');
@@ -214,7 +222,7 @@ export default function Register() {
 
         <div className="small muted" style={{ textAlign: 'center' }}>
           Already have an account?{' '}
-          <Link to="/login" style={{ color: 'var(--color-primary, #4f46e5)', fontWeight: 600 }}>
+          <Link to="/login" state={location.state} style={{ color: 'var(--color-primary, #4f46e5)', fontWeight: 600 }}>
             Sign in
           </Link>
         </div>

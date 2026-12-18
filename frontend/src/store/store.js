@@ -5,6 +5,7 @@ import adminReviewsReducer from './slices/adminReviewsSlice';
 import adminInstructorsReducer from './slices/adminInstructorsSlice';
 import instructorCoursesReducer from './slices/instructorCoursesSlice';
 import enrollmentsReducer from './slices/enrollmentsSlice';
+import coursesReducer from './slices/coursesSlice';
 
 export const store = configureStore({
   reducer: {
@@ -14,5 +15,6 @@ export const store = configureStore({
     adminInstructors: adminInstructorsReducer,
     instructorCourses: instructorCoursesReducer,
     enrollments: enrollmentsReducer,
+    courses: coursesReducer,
   },
 });

@@ -42,7 +42,7 @@ export default function DashboardShell({ nav, basePath, loginPath = '/login', pr
     <div className="dash-shell">
       <div className={`sidebar-backdrop ${open ? 'open' : ''}`} onClick={() => setOpen(false)} />
       <aside className={`sidebar ${open ? 'open' : ''}`} aria-label="Dashboard navigation">
-        <Logo to={basePath} />
+        <Logo to="/" />
         <nav className="side-nav">
           <div className="side-label">Menu</div>
           {nav.map((item) => (

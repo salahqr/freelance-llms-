@@ -21,7 +21,7 @@ export default function DetailsDrawer({ open, onClose, title, subtitle, children
   if (!open) return null;
   return createPortal(
     <div className="drawer-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref} style={{ width: `min(${width}px, 100vw)` }}>
+      <aside className="drawer drawer-modal" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref} style={{ width: `min(${width}px, calc(100vw - 32px))` }}>
         <header className="drawer-head">
           <div className="flex-1">
             <h2 className="drawer-title">{title}</h2>
