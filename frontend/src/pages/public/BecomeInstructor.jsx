@@ -34,7 +34,7 @@ export default function BecomeInstructor() {
             <div className="row"><span className="ai-orb sm"><Wand2 size={15} /></span><strong>AI assessment generation</strong></div>
             <p className="small muted mb-0">Select a lesson to draft quiz questions, assignment instructions, rubrics and model answers.</p>
             {[[ClipboardCheck, 'You review and edit every question'], [ShieldCheck, 'Nothing is published without your approval'], [Clock, 'Draft assessments from existing lesson content']].map(([Icon, t]) => (
-              <div key={t} className="row small"><Icon size={17} color="var(--color-primary)" />{t}</div>
+              <div key={t} className="row small"><Icon size={17} color="var(--color-primary-text)" />{t}</div>
             ))}
           </Reveal>
         </div>

@@ -1,7 +1,7 @@
 .reviews-stats { margin-bottom: var(--space-6); }
 
 .reviews-tabs { margin-bottom: var(--space-4); }
-.reviews-tabs .tab.active .tab-count { background: var(--color-lavender); color: var(--color-primary); }
+.reviews-tabs .tab.active .tab-count { background: var(--color-lavender); color: var(--color-primary-text); }
 
 .reviews-panel { margin-bottom: var(--space-6); }
 

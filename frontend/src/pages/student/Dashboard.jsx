@@ -52,7 +52,7 @@ export default function Dashboard() {
             )}
           </Card>
           <Card>
-            <div className="card-head"><h3>Learning activity</h3><div className="legend"><span><i style={{ background: '#4F46E5' }} />Lessons completed</span><span><i style={{ background: '#8B5CF6' }} />Assessments submitted</span></div></div>
+            <div className="card-head"><h3>Learning activity</h3><div className="legend"><span><i style={{ background: '#00C2D1' }} />Lessons completed</span><span><i style={{ background: '#1666D2' }} />Assessments submitted</span></div></div>
             {loading ? <Skeleton height={240} /> : <TrendChart data={data.activity} xKey="week" series={[{ key: 'lessons', label: 'Lessons' }, { key: 'assessments', label: 'Assessments' }]} height={240} />}
           </Card>
           <Card>
@@ -80,7 +80,7 @@ export default function Dashboard() {
               <div key={sc.id}><div className="small truncate">{sc.title}</div><ProgressBar value={sc.percent ?? 0} size="sm" showValue /></div>
             ))}</div> : <EmptyState title="No graded assessments yet" />}
           </Card>
-          <Card className="welcome-card" style={{ background: 'linear-gradient(150deg,#1E1B4B,#4C1D95)' }}>
+          <Card className="welcome-card" style={{ background: 'var(--gradient-deep)' }}>
             <div>
               <div className="row mb-2"><span className="ai-orb sm"><Lightbulb size={15} /></span><strong>AI Freelance Advisor</strong></div>
               <p className="small mb-4">Stuck with a client, pricing or a proposal? Get practical guidance in seconds.</p>

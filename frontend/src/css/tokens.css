@@ -1,28 +1,30 @@
-/* LanceHub design tokens — White & Electric Indigo with Soft Lavender Surfaces */
+/* LanceHub design tokens — Electric Cyan & Charcoal */
 :root {
-  --color-primary: #4F46E5;
-  --color-primary-hover: #4338CA;
-  --color-primary-soft: #EEF0FF;
-  --color-accent: #8B5CF6;
-  --color-lavender: #EAE6FA;
-  --color-surface: #F4F5FA;
+  --color-primary: #00C2D1;
+  --color-primary-hover: #00ADBB;
+  --color-primary-soft: #E6F9FA;
+  --color-primary-text: #00737F;
+  --color-on-primary: #04262B;
+  --color-accent: #1666D2;
+  --color-lavender: #D9F3F5;
+  --color-surface: #ECECE9;
   --color-white: #FFFFFF;
-  --color-bg: #FFFFFF;
+  --color-bg: #F5F5F3;
   --color-card: #FFFFFF;
-  --color-card-soft: #FBFAFF;
-  --color-row-hover: #FAFAFE;
-  --color-text-soft: #374151;
-  --color-accent-soft: #F3EEFF;
-  --color-border-hover: #D9D5F5;
-  --color-nav-bg: rgba(255, 255, 255, 0.72);
-  --color-nav-bg-solid: rgba(255, 255, 255, 0.9);
-  --color-header-bg: rgba(244, 245, 250, 0.85);
-  --color-skeleton: #EFF0F6;
-  --color-skeleton-shine: #F7F7FB;
-  --color-text: #111827;
-  --color-muted: #64748B;
+  --color-card-soft: #FAFAF8;
+  --color-row-hover: #F7F7F5;
+  --color-text-soft: #404040;
+  --color-accent-soft: #E8F0FC;
+  --color-border-hover: #A6E9EE;
+  --color-nav-bg: #F5F5F3;
+  --color-nav-bg-solid: #F5F5F3;
+  --color-header-bg: rgba(245, 245, 243, 0.88);
+  --color-skeleton: #E9E9E6;
+  --color-skeleton-shine: #F3F3F1;
+  --color-text: #171717;
+  --color-muted: #6B6B6B;
   --color-border: #E5E7EB;
-  --color-border-strong: #D6D9E3;
+  --color-border-strong: #D4D4D4;
 
   --color-success: #059669;
   --color-success-soft: #E7F7F0;
@@ -34,22 +36,25 @@
   --color-info-soft: #E6F3FB;
   --color-star: #F59E0B;
 
-  --gradient-brand: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+  --gradient-brand: linear-gradient(90deg, #1666D2 0%, #00C2D1 100%);
+  --gradient-deep: linear-gradient(135deg, #081A31 0%, #0D3A63 100%);
 
   --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Anton', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
   --radius-full: 999px;
 
-  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.05);
-  --shadow-sm: 0 2px 8px rgba(30, 27, 75, 0.06);
-  --shadow-md: 0 10px 30px -12px rgba(30, 27, 75, 0.18);
-  --shadow-lg: 0 24px 60px -24px rgba(49, 46, 129, 0.35);
-  --ring: 0 0 0 3px rgba(79, 70, 229, 0.25);
+  --shadow-xs: 0 1px 2px rgba(23, 23, 23, 0.05);
+  --shadow-sm: 0 2px 8px rgba(23, 23, 23, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(23, 23, 23, 0.18);
+  --shadow-lg: 0 24px 60px -24px rgba(23, 23, 23, 0.3);
+  --ring: 0 0 0 3px rgba(0, 194, 209, 0.35);
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
   --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px;

@@ -104,7 +104,7 @@ export default function Checkout() {
 
               <div style={{ textAlign: 'right' }}>
                 <div className="xs muted">Total</div>
-                <div className="strong" style={{ fontSize: 24, color: 'var(--color-primary, #4f46e5)' }}>
+                <div className="strong" style={{ fontSize: 24, color: 'var(--color-primary-text)' }}>
                   {course.price > 0 ? formatMoney(course.price, course.currency) : 'Free'}
                 </div>
               </div>

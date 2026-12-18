@@ -70,7 +70,7 @@ function Review({ s, reload }) {
             <Card className="stack">
               <h3 className="mb-0">Assignment content</h3>
               {s.content ? <p className="small pre-line mb-0" style={{ background: 'var(--color-surface)', padding: 16, borderRadius: 12 }}>{s.content}</p> : <p className="muted small">No written response.</p>}
-              {fileName && <div className="attachment"><FileText color="var(--color-primary)" /><span className="small flex-1">{fileName}</span>{s.file_path && <a className="btn btn-secondary btn-sm" href={'/api/instructor/submissions/' + s.id + '/attachment'} download><Download size={15} />Download</a>}</div>}
+              {fileName && <div className="attachment"><FileText color="var(--color-primary-text)" /><span className="small flex-1">{fileName}</span>{s.file_path && <a className="btn btn-secondary btn-sm" href={'/api/instructor/submissions/' + s.id + '/attachment'} download><Download size={15} />Download</a>}</div>}
               <div className="compare-grid">
                 <div><h4>Evaluation criteria</h4><ul className="small">{splitLines(a.evaluation_criteria).map((c) => <li key={c}>{c}</li>)}</ul></div>
                 <div><h4>Model answer</h4><p className="small muted mb-0">{a.model_answer}</p></div>

@@ -1,4 +1,4 @@
-export const CHART_COLORS = ['#4F46E5', '#8B5CF6', '#A5B4FC', '#C4B5FD', '#6366F1', '#DDD6FE'];
+export const CHART_COLORS = ['#00C2D1', '#1666D2', '#7FE3EA', '#9CC7FF', '#0097A7', '#CDEBFF'];
 
 export const DATE_PRESETS = [
   { label: '7 days', days: 7 },

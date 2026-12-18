@@ -6,10 +6,10 @@ export default function Logo({ to = '/', compact }) {
   return (
     <Link to={to} className="logo" aria-label="LanceHub home">
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#4F46E5" /><stop offset="1" stopColor="#8B5CF6" /></linearGradient></defs>
+        <defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#00C2D1" /><stop offset="1" stopColor="#00C2D1" /></linearGradient></defs>
         <rect width="32" height="32" rx="9" fill={`url(#${gradientId})`} />
-        <path d="M10 8v16h12" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="22" cy="10" r="2.6" fill="#EAE6FA" />
+        <path d="M10 8v16h12" fill="none" stroke="#04262B" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="22" cy="10" r="2.6" fill="#FFFFFF" />
       </svg>
       {!compact && <span>Lance<b>Hub</b></span>}
     </Link>

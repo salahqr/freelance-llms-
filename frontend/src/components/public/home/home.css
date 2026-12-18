@@ -61,30 +61,10 @@
   --color-border-strong: #4A5F74;
 }
 
-.public-shell.is-home .navbar { background: var(--hm-bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid transparent; box-shadow: none; }
-.public-shell.is-home .navbar.scrolled { border-bottom-color: var(--hm-border); box-shadow: none; }
 .public-shell.is-home .navbar .container { max-width: 1320px; padding: 0 clamp(20px, 4vw, 56px); }
-.public-shell.is-home .nav-link { color: var(--hm-muted); border-radius: 0; padding: 8px 10px; }
-.public-shell.is-home .nav-link:hover { color: var(--hm-ink); background: transparent; }
-.public-shell.is-home .nav-link.active { color: var(--hm-ink); box-shadow: inset 0 -2px 0 var(--hm-cyan); }
-.public-shell.is-home .logo svg rect { fill: var(--hm-cyan); }
-.public-shell.is-home .logo svg path { stroke: var(--hm-on-cyan); }
-.public-shell.is-home .logo svg circle { fill: #FFFFFF; }
-.public-shell.is-home .btn { border-radius: 8px; }
-.public-shell.is-home .btn-primary { color: var(--hm-on-cyan); box-shadow: none; }
-.public-shell.is-home .btn-primary:hover:not(:disabled) { color: var(--hm-on-cyan); box-shadow: 0 12px 26px -14px rgba(0, 151, 167, 0.8); }
-.public-shell.is-home .btn-secondary { background: transparent; border-color: var(--color-border-strong); color: var(--hm-ink); }
-.public-shell.is-home .btn-secondary:hover:not(:disabled) { border-color: var(--hm-ink); color: var(--hm-ink); }
 .public-shell.is-home .btn-ghost:hover:not(:disabled) { background: transparent; color: var(--hm-ink); }
 
-.public-shell.is-home .footer { background: var(--hm-bg); color: var(--hm-muted); border-top: 1px solid var(--hm-border); }
 .public-shell.is-home .footer .container { max-width: 1320px; padding: 0 clamp(20px, 4vw, 56px); }
-.public-shell.is-home .footer .logo { display: inline-flex; padding: 0; font-size: 1.2rem; color: var(--hm-ink); }
-.public-shell.is-home .footer .logo b { color: var(--hm-cyan); }
-.public-shell.is-home .footer h4 { color: var(--hm-ink); font: 500 12px/1 var(--hm-mono); text-transform: uppercase; letter-spacing: .14em; }
-.public-shell.is-home .footer a { color: var(--hm-muted); }
-.public-shell.is-home .footer a:hover { color: var(--hm-accent-ink); }
-.public-shell.is-home .footer-bottom { border-top-color: var(--hm-border); }
 
 .hm-page { overflow-x: clip; }
 .hm-wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }

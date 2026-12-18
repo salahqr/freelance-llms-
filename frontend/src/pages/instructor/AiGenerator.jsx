@@ -98,7 +98,7 @@ export default function AiGenerator() {
         </div>
 
         <Card className="stack" style={{ position: 'sticky', top: 84 }}>
-          <div className="row"><FileText size={18} color="var(--color-primary)" /><h3 className="mb-0">Lesson content</h3></div>
+          <div className="row"><FileText size={18} color="var(--color-primary-text)" /><h3 className="mb-0">Lesson content</h3></div>
           {config.lessonId && lesson ? <>
             <div className="small strong">{lesson.title}</div>
             <div className="xs muted">{lesson.analysed_characters.toLocaleString()} characters available for analysis</div>

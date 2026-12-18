@@ -75,7 +75,7 @@ export default function ResetPassword() {
               <AlertTriangle size={18} />
               <span>This password reset link is incomplete or invalid.</span>
             </div>
-            <Link to="/forgot-password" style={{ color: 'var(--color-primary, #4f46e5)', fontWeight: 600 }} className="small">
+            <Link to="/forgot-password" style={{ color: 'var(--color-primary-text)', fontWeight: 600 }} className="small">
               Request a new reset link →
             </Link>
           </div>

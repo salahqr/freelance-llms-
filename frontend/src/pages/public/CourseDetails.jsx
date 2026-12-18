@@ -59,7 +59,7 @@ export default function CourseDetailsPage() {
             <Breadcrumbs items={[{ label: 'Courses', to: '/courses' }, { label: course.title }]} />
             <div className="row wrap mb-4"><StatusBadge status={course.level} />{!course.is_published && <StatusBadge status="draft" label="Draft preview" />}</div>
             <h1>{course.title}</h1>
-            <p className="lead" style={{ color: '#E0E7FF' }}>{course.description}</p>
+            <p className="lead" style={{ color: '#C9D6E2' }}>{course.description}</p>
             <div className="row wrap" style={{ gap: 18, fontSize: 14 }}>
               <RatingStars value={course.rating} count={course.reviews_count} />
               <span className="row" style={{ gap: 6 }}><Users size={16} />{course.students_count} students</span>
@@ -67,7 +67,7 @@ export default function CourseDetailsPage() {
             </div>
             <Link to={`/instructors/${course.teacher.id}`} className="row mt-6" style={{ color: '#fff' }}>
               <Avatar src={course.teacher.avatar} name={course.teacher.name} size={40} />
-              <div><div className="xs" style={{ color: '#C7D2FE' }}>Instructor</div><strong>{course.teacher.name}</strong></div>
+              <div><div className="xs" style={{ color: '#B7CCDD' }}>Instructor</div><strong>{course.teacher.name}</strong></div>
             </Link>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function CourseDetailsPage() {
                   <span className="curriculum-num">{l.position}</span>
                   <span className="flex-1">{l.title}</span>
                   <span className="xs muted">{formatDuration(l.duration_seconds)}</span>
-                  {enrolled ? <PlayCircle size={17} color="var(--color-primary)" /> : <Lock size={15} color="var(--color-muted)" aria-label="Locked" />}
+                  {enrolled ? <PlayCircle size={17} color="var(--color-primary-text)" /> : <Lock size={15} color="var(--color-muted)" aria-label="Locked" />}
                 </div>
               ))}
             </div>
@@ -97,7 +97,7 @@ export default function CourseDetailsPage() {
                 <Avatar src={course.teacher.avatar} name={course.teacher.name} size={64} />
                 <div className="flex-1">
                   <Link to={`/instructors/${course.teacher.id}`}><h4 className="mb-0">{course.teacher.name}</h4></Link>
-                  <div className="small" style={{ color: 'var(--color-primary)' }}>{course.teacher.specialization}</div>
+                  <div className="small" style={{ color: 'var(--color-primary-text)' }}>{course.teacher.specialization}</div>
                   <div className="row wrap small muted mt-2" style={{ gap: 16 }}><RatingStars value={course.teacher.rating} size={13} /><span>{course.teacher.courses_count} courses</span><span>{course.teacher.students_count} students</span></div>
                   <p className="small muted mt-2 mb-0">{course.teacher.bio}</p>
                 </div>
@@ -132,11 +132,11 @@ export default function CourseDetailsPage() {
               )}
               {user && !isStudent && <Alert tone="warning">You are signed in as an instructor. Use a student account to enroll.</Alert>}
               <div className="stack-sm small">
-                <div className="row"><BarChart size={16} color="var(--color-primary)" />{capitalize(course.level)} level</div>
-                <div className="row"><BookOpen size={16} color="var(--color-primary)" />{course.lessons_count} lessons</div>
-                <div className="row"><Clock size={16} color="var(--color-primary)" />{formatDuration(course.duration_seconds)} of content</div>
-                <div className="row"><Award size={16} color="var(--color-primary)" />Quizzes & practical assignments</div>
-                <div className="row"><ShieldCheck size={16} color="var(--color-primary)" />Lesson content unlocks after enrollment</div>
+                <div className="row"><BarChart size={16} color="var(--color-primary-text)" />{capitalize(course.level)} level</div>
+                <div className="row"><BookOpen size={16} color="var(--color-primary-text)" />{course.lessons_count} lessons</div>
+                <div className="row"><Clock size={16} color="var(--color-primary-text)" />{formatDuration(course.duration_seconds)} of content</div>
+                <div className="row"><Award size={16} color="var(--color-primary-text)" />Quizzes & practical assignments</div>
+                <div className="row"><ShieldCheck size={16} color="var(--color-primary-text)" />Lesson content unlocks after enrollment</div>
               </div>
             </div>
           </aside>

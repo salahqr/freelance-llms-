@@ -16,14 +16,14 @@ const CAPABILITIES = [
 function Mascot() {
   return (
     <svg className="ai-mascot" viewBox="0 0 96 96" aria-hidden="true">
-      <defs><radialGradient id="m-g" cx="35%" cy="30%"><stop offset="0" stopColor="#C4B5FD" /><stop offset="1" stopColor="#4F46E5" /></radialGradient></defs>
-      <circle cx="48" cy="48" r="44" fill="#EAE6FA" />
+      <defs><radialGradient id="m-g" cx="35%" cy="30%"><stop offset="0" stopColor="#7FE3EA" /><stop offset="1" stopColor="#0097A7" /></radialGradient></defs>
+      <circle cx="48" cy="48" r="44" fill="#E6F9FA" />
       <rect x="18" y="24" width="60" height="50" rx="22" fill="url(#m-g)" />
-      <rect x="27" y="36" width="42" height="24" rx="12" fill="#1E1B4B" />
+      <rect x="27" y="36" width="42" height="24" rx="12" fill="#081A31" />
       <circle cx="39" cy="48" r="4.5" fill="#A5F3FC"><animate attributeName="r" values="4.5;1;4.5" dur="4s" repeatCount="indefinite" begin="2s" /></circle>
       <circle cx="57" cy="48" r="4.5" fill="#A5F3FC"><animate attributeName="r" values="4.5;1;4.5" dur="4s" repeatCount="indefinite" begin="2s" /></circle>
-      <line x1="48" y1="24" x2="48" y2="14" stroke="#4F46E5" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="48" cy="12" r="4" fill="#8B5CF6" />
+      <line x1="48" y1="24" x2="48" y2="14" stroke="#0097A7" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="48" cy="12" r="4" fill="#00C2D1" />
     </svg>
   );
 }
@@ -62,8 +62,8 @@ export default function AiAssistant() {
             ))}
           </div>
           <div className="grid grid-2 mt-8">
-            <div className="card row top"><BookOpen color="var(--color-primary)" style={{ flexShrink: 0 }} /><div><h4>Lesson-aware conversations</h4><p className="small muted mb-0">Students can start a conversation from any lesson to get advice tied to what they are learning.</p></div></div>
-            <div className="card row top"><History color="var(--color-primary)" style={{ flexShrink: 0 }} /><div><h4>Saved conversation history</h4><p className="small muted mb-0">Rename, revisit and organise past conversations from the student dashboard.</p></div></div>
+            <div className="card row top"><BookOpen color="var(--color-primary-text)" style={{ flexShrink: 0 }} /><div><h4>Lesson-aware conversations</h4><p className="small muted mb-0">Students can start a conversation from any lesson to get advice tied to what they are learning.</p></div></div>
+            <div className="card row top"><History color="var(--color-primary-text)" style={{ flexShrink: 0 }} /><div><h4>Saved conversation history</h4><p className="small muted mb-0">Rename, revisit and organise past conversations from the student dashboard.</p></div></div>
           </div>
           <div className="cta-band mt-8">
             <div><h2>Ready to ask your own questions?</h2><p className="mb-0">Create a free student account to start chatting with the advisor.</p></div>
