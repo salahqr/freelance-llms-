@@ -7,15 +7,8 @@ use App\Models\Enrollment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 
-/**
- * Shared queries for the public catalogue (and the student area, which shows the same course cards).
- *
- * A course is public when it is published AND its teacher is an approved, active instructor.
- * Derived numbers (rating, students, lessons, duration) are computed by the database, never stored.
- */
 class CatalogService
 {
-    /** Escaped LIKE term, same as the admin area: % and _ typed by the user are literal. */
     public static function likeTerm(string $search): string
     {
         return '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $search).'%';
@@ -42,7 +35,6 @@ class CatalogService
             && $user->is_active;
     }
 
-    /** Published courses of approved, active instructors. */
     public function visibleCourses(): Builder
     {
         return Course::query()
@@ -53,7 +45,6 @@ class CatalogService
                 ->where('is_active', true));
     }
 
-    /** Adds the fields used by Public\CourseResource. */
     public function withCourseStats(Builder $query): Builder
     {
         $published = fn (Builder $q) => $q->where('is_published', true);
@@ -69,7 +60,6 @@ class CatalogService
             ->withSum(['lessons as duration_seconds' => $published], 'duration_seconds');
     }
 
-    /** Adds the fields used by Public\InstructorResource. */
     public function withInstructorStats(Builder $query): Builder
     {
         return $query
@@ -85,7 +75,6 @@ class CatalogService
                 ->where('enrollments.status', '!=', 'cancelled')]);
     }
 
-    /** [{star: 5, count: n}, … {star: 1, count: n}] */
     public function ratingDistribution(iterable $reviews): array
     {
         $counts = collect($reviews)->countBy(fn ($review) => (int) $review->rating);

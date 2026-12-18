@@ -10,6 +10,7 @@ use App\Models\LessonProgress;
 use App\Models\Payment;
 use App\Models\Submission;
 use App\Models\User;
+use App\Services\Student\LearningService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -23,6 +24,8 @@ use Illuminate\Support\Collection;
  */
 class InstructorService
 {
+    public function __construct(private readonly LearningService $learning) {}
+
     // ---------- Ownership ----------
 
     public function courses(User $instructor): Builder
@@ -181,5 +184,122 @@ class InstructorService
             'avatar' => $user->avatar,
             'specialization' => $user->specialization,
         ] : null;
+    }
+
+    public function findCourse(User $instructor, int $id): Course
+    {
+        $course = $this->courses($instructor)->find($id);
+        abort_if(! $course, 404, 'Course not found.');
+
+        return $course;
+    }
+
+    public function findAssessment(User $instructor, int $id): Assessment
+    {
+        $assessment = $this->assessments($instructor)->find($id);
+        abort_if(! $assessment, 404, 'Assessment not found.');
+
+        return $assessment;
+    }
+
+    public function progress(Enrollment $enrollment): array
+    {
+        return $this->learning->progress($enrollment);
+    }
+
+    public function ratingDistribution(Collection $reviews): array
+    {
+        return collect([5, 4, 3, 2, 1])
+            ->map(fn (int $star) => ['star' => $star, 'count' => $reviews->where('rating', $star)->count()])
+            ->all();
+    }
+
+    /** The lesson and course an assessment belongs to. */
+    public function context(Assessment $assessment): array
+    {
+        $lesson = $assessment->relationLoaded('lesson') ? $assessment->lesson : $assessment->lesson()->with('course')->first();
+        $course = $lesson?->course;
+
+        return [
+            'lesson' => $lesson ? ['id' => $lesson->id, 'title' => $lesson->title, 'position' => $lesson->position] : null,
+            'course' => $course ? ['id' => $course->id, 'title' => $course->title, 'teacher_id' => $course->teacher_id] : null,
+        ];
+    }
+
+    /** Full assessment for the instructor (correct answers and model answer included). */
+    public function assessmentRow(Assessment $assessment): array
+    {
+        return array_merge($assessment->makeVisible('model_answer')->toArray(), [
+            'passing_score' => $assessment->passing_score !== null ? (float) $assessment->passing_score : null,
+            'max_grade' => (float) $assessment->max_grade,
+            'questions_count' => count($assessment->questions ?? []),
+            'due_date' => $assessment->due_date?->toIso8601String(),
+            'created_at' => $assessment->created_at?->toIso8601String(),
+            'updated_at' => $assessment->updated_at?->toIso8601String(),
+        ], $this->context($assessment));
+    }
+
+    /** Submission with the student and a short summary of the assessment. */
+    public function submissionRow(Submission $submission): array
+    {
+        $assessment = $submission->assessment;
+
+        return [
+            'id' => $submission->id,
+            'assessment_id' => $submission->assessment_id,
+            'student_id' => $submission->student_id,
+            'answers' => $submission->answers,
+            'content' => $submission->content,
+            'file_path' => $submission->file_path,
+            'grade' => $submission->grade !== null ? (float) $submission->grade : null,
+            'feedback' => $submission->feedback,
+            'ai_suggested_grade' => $submission->ai_suggested_grade !== null ? (float) $submission->ai_suggested_grade : null,
+            'ai_feedback' => $submission->ai_feedback,
+            'status' => $submission->status,
+            'started_at' => $submission->started_at?->toIso8601String(),
+            'submitted_at' => $submission->submitted_at?->toIso8601String(),
+            'graded_at' => $submission->graded_at?->toIso8601String(),
+            'percent' => $this->percent($submission),
+            'student' => $this->userSummary($submission->student),
+            'assessment' => $assessment ? array_merge([
+                'id' => $assessment->id,
+                'title' => $assessment->title,
+                'type' => $assessment->type,
+                'max_grade' => (float) $assessment->max_grade,
+                'passing_score' => $assessment->passing_score !== null ? (float) $assessment->passing_score : null,
+                'difficulty' => $assessment->difficulty,
+            ], $this->context($assessment)) : null,
+        ];
+    }
+
+    /** Standard pagination block, the same as the other list endpoints. */
+    public function meta($paginator): array
+    {
+        return [
+            'current_page' => $paginator->currentPage(),
+            'last_page' => $paginator->lastPage(),
+            'per_page' => $paginator->perPage(),
+            'total' => $paginator->total(),
+            'from' => $paginator->firstItem(),
+            'to' => $paginator->lastItem(),
+        ];
+    }
+
+    /** Paginates an already filtered collection (used where the filters need computed fields). */
+    public function paginateCollection(Collection $items, int $page, int $perPage): array
+    {
+        $total = $items->count();
+        $lastPage = max(1, (int) ceil($total / $perPage));
+        $page = min(max(1, $page), $lastPage);
+        $slice = $items->slice(($page - 1) * $perPage, $perPage)->values();
+
+        return [$slice, [
+            'current_page' => $page,
+            'last_page' => $lastPage,
+            'per_page' => $perPage,
+            'total' => $total,
+            'from' => $total ? ($page - 1) * $perPage + 1 : null,
+            'to' => $total ? ($page - 1) * $perPage + $slice->count() : null,
+        ]];
     }
 }
