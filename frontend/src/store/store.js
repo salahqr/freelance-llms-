@@ -3,6 +3,8 @@ import authReducer from './slices/authSlice';
 import adminDashboardReducer from './slices/adminDashboardSlice';
 import adminReviewsReducer from './slices/adminReviewsSlice';
 import adminInstructorsReducer from './slices/adminInstructorsSlice';
+import instructorCoursesReducer from './slices/instructorCoursesSlice';
+import enrollmentsReducer from './slices/enrollmentsSlice';
 
 export const store = configureStore({
   reducer: {
@@ -10,5 +12,7 @@ export const store = configureStore({
     adminDashboard: adminDashboardReducer,
     adminReviews: adminReviewsReducer,
     adminInstructors: adminInstructorsReducer,
+    instructorCourses: instructorCoursesReducer,
+    enrollments: enrollmentsReducer,
   },
 });

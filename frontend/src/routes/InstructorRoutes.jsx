@@ -5,6 +5,10 @@ import NotFoundPage from '../pages/errors/NotFoundPage';
 
 const Dashboard = lazy(() => import('../pages/instructor/Dashboard'));
 const Courses = lazy(() => import('../pages/instructor/Courses'));
+const CourseForm = lazy(() => import('../pages/instructor/CourseForm'));
+const CourseManage = lazy(() => import('../pages/instructor/CourseManage'));
+const LessonForm = lazy(() => import('../pages/instructor/LessonForm'));
+const AssessmentEditor = lazy(() => import('../pages/instructor/AssessmentEditor'));
 const Assessments = lazy(() => import('../pages/instructor/Assessments'));
 const Submissions = lazy(() => import('../pages/instructor/Submissions'));
 const Students = lazy(() => import('../pages/instructor/Students'));
@@ -18,6 +22,13 @@ export default function InstructorRoutes() {
       <Route element={<InstructorLayout />}>
         <Route index element={<Dashboard />} />
         <Route path="courses" element={<Courses />} />
+        <Route path="courses/new" element={<CourseForm />} />
+        <Route path="courses/:id/edit" element={<CourseForm />} />
+        <Route path="courses/:id" element={<CourseManage />} />
+        <Route path="courses/:courseId/lessons/new" element={<LessonForm />} />
+        <Route path="lessons/:lessonId/edit" element={<LessonForm />} />
+        <Route path="assessments/new" element={<AssessmentEditor />} />
+        <Route path="assessments/:id/edit" element={<AssessmentEditor />} />
         <Route path="assessments" element={<Assessments />} />
         <Route path="submissions" element={<Submissions />} />
         <Route path="students" element={<Students />} />

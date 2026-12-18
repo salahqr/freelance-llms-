@@ -3,13 +3,14 @@ import { useAuth } from '../hooks';
 import { homePathFor } from '../utils/format';
 import { PageLoader } from '../components/common/Feedback';
 
-export function ProtectedRoute({ roles, loginPath = '/login' }) {
+export function ProtectedRoute({ roles, loginPath = '/login', requireApproved = false }) {
   const { user, initialized } = useAuth();
   const location = useLocation();
   if (!initialized) return <PageLoader />;
   if (!user) return <Navigate to={loginPath} replace state={{ from: location.pathname + location.search }} />;
   if (user.is_active === false) return <Navigate to="/unauthorized" replace />;
   if (roles && !roles.includes(user.role)) return <Navigate to="/unauthorized" replace />;
+  if (requireApproved && user.role === 'teacher' && user.approval_status !== 'approved') return <Navigate to="/instructor/pending" replace />;
   return <Outlet />;
 }
 
