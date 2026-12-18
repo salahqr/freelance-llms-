@@ -12,6 +12,7 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:8000',
       '/sanctum': 'http://localhost:8000',
+      '/storage': 'http://localhost:8000',
     },
   },
 })

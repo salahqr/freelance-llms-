@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Save, Send, Sparkles } from 'lucide-react';
-import { assessmentService } from '../../services/instructor/assessmentService';
+import { assessmentService } from '../../services/instructor';
 import { useDocumentTitle, useToast } from '../../hooks';
 import { PageHeader, Card, Button, PageLoader, ErrorState, Alert, StatusBadge } from '../../components/common';
-import AssessmentForm from '../../components/instructor/AssessmentForm';
-import { emptyAssessment, validateAssessment, toPayload } from '../../components/instructor/assessmentDraft';
+import AssessmentForm, { emptyAssessment, validateAssessment, toPayload } from '../../components/instructor/AssessmentForm';
 import LessonPicker from '../../components/instructor/LessonPicker';
 
 export default function AssessmentEditorPage() {
@@ -15,7 +14,7 @@ export default function AssessmentEditorPage() {
   useDocumentTitle(isEdit ? 'Edit assessment' : 'New assessment');
   const navigate = useNavigate();
   const toast = useToast();
-  const [draft, setDraft] = useState(isEdit ? null : emptyAssessment('quiz', ''));
+  const [draft, setDraft] = useState(isEdit ? null : emptyAssessment('quiz', Number(params.get('lesson')) || ''));
   const [courseId, setCourseId] = useState(Number(params.get('course')) || '');
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState('');

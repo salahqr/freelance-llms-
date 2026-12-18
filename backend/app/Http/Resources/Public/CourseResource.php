@@ -5,6 +5,7 @@ namespace App\Http\Resources\Public;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/** Course card / details. Expects CatalogService::withCourseStats() for the derived fields. */
 class CourseResource extends JsonResource
 {
     public function toArray(Request $request): array
