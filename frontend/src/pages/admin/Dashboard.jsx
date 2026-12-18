@@ -3,7 +3,6 @@ import AdminPageHeader from '../../components/admin/layout/AdminPageHeader';
 import Button from '../../components/common/Button';
 import { Alert, ErrorState } from '../../components/common/Feedback';
 import { useAdminDashboard } from '../../hooks/admin/useAdminDashboard';
-import { formatDate } from '../../utils/format';
 import DashboardFilters from './dashboard/DashboardFilters';
 import DashboardStats from './dashboard/DashboardStats';
 import { RevenueOverviewChart, UserGrowthChart, EnrollmentTrendsChart, CoursesByLevelChart } from './dashboard/DashboardCharts';
@@ -22,7 +21,6 @@ export default function Dashboard() {
     <>
       <AdminPageHeader
         title="Dashboard Overview"
-        description="Monitor your platform's performance, revenue, and learning activity."
         actions={(
           <DashboardFilters
             filters={d.filters}
@@ -33,15 +31,7 @@ export default function Dashboard() {
             lastUpdated={d.lastUpdated}
           />
         )}
-      >
-        {meta && (
-          <p className="xs muted dash-period mb-0">
-            Showing activity from <strong>{formatDate(meta.start_date)}</strong> to <strong>{formatDate(meta.end_date)}</strong>
-            {meta.previous_start_date && <> · compared with {formatDate(meta.previous_start_date)} – {formatDate(meta.previous_end_date)}</>}
-            {' '}· times in {meta.timezone}
-          </p>
-        )}
-      </AdminPageHeader>
+      />
 
       {error && !statistics && !invalidFilters ? (
         <ErrorState error={error} onRetry={d.retry} title="We couldn't load the dashboard" />

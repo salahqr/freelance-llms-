@@ -10,7 +10,7 @@ export const ADMIN_PAGES = {
   instructors: { label: 'Instructors', path: '/admin/instructors', icon: Presentation, description: 'Review instructor applications and manage approved instructors.' },
   courses: { label: 'Courses', path: '/admin/courses', icon: BookOpen, description: 'Monitor all courses, their status and performance.' },
   enrollments: { label: 'Enrollments', path: '/admin/enrollments', icon: ClipboardList, description: 'Track who is enrolled in which course and their progress.' },
-  payments: { label: 'Payments', path: '/admin/payments', icon: CreditCard, description: 'View course payments, their status and refunds.' },
+  payments: { label: 'Payments', path: '/admin/payments', icon: CreditCard, description: 'View course payments and their status.' },
   reviews: { label: 'Reviews', path: '/admin/reviews', icon: Star, description: 'Moderate course and instructor reviews.' },
   profile: { label: 'Profile', path: '/admin/profile', icon: UserRound, description: 'Your name, email address and password.' },
 };
