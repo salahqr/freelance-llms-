@@ -16,7 +16,6 @@ import { instructorStudentsService } from '../../services/instructor/studentsSer
 const STATUS_OPTIONS = [
   { value: 'active', label: 'Active' },
   { value: 'completed', label: 'Completed' },
-  { value: 'cancelled', label: 'Cancelled' },
 ];
 
 const SORT_OPTIONS = [
