@@ -5,7 +5,7 @@ const Assessments = lazy(() => import('../pages/student/Assessments'));
 const TakeQuiz = lazy(() => import('../pages/student/TakeQuiz'));
 const Assignment = lazy(() => import('../pages/student/Assignment'));
 
-const assessmentRoutes = (
+const AssessmentRoutes = (
   <>
     <Route path="assessments" element={<Assessments />} />
     <Route path="assessments/:id/quiz" element={<TakeQuiz />} />
@@ -13,4 +13,4 @@ const assessmentRoutes = (
   </>
 );
 
-export default assessmentRoutes;
+export default AssessmentRoutes;

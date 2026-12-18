@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { CheckCircle2, Undo2, FileText, Download } from 'lucide-react';
 import { submissionService } from '../../services/instructor/assessmentService';
@@ -8,25 +8,22 @@ import { formatDateTime, splitLines } from '../../utils/format';
 
 export default function SubmissionDetailPage() {
   const { id } = useParams();
-  const toast = useToast();
+
   const { data: s, loading, error, reload } = useAsync(() => submissionService.get(id), [id]);
-  const [grade, setGrade] = useState('');
-  const [feedback, setFeedback] = useState('');
-  const [aiFeedback, setAiFeedback] = useState('');
+  useDocumentTitle('Grade submission');
+  if (loading) return <PageLoader />;
+  if (error) return <ErrorState error={error} onRetry={reload} />;
+  return <Review key={id} s={s} reload={reload} />;
+}
+
+function Review({ s, reload }) {
+  const toast = useToast();
+  const [grade, setGrade] = useState(s.grade ?? s.ai_suggested_grade ?? '');
+  const [feedback, setFeedback] = useState(s.feedback || '');
+  const aiFeedback = s.ai_feedback || '';
   const [gradeError, setGradeError] = useState('');
   const [confirm, setConfirm] = useState(null);
   const [saving, setSaving] = useState(false);
-  useDocumentTitle('Grade submission');
-
-  useEffect(() => {
-    if (!s) return;
-    setGrade(s.grade ?? s.ai_suggested_grade ?? '');
-    setFeedback(s.feedback || (s.status === 'submitted' ? s.ai_feedback : '') || '');
-    setAiFeedback(s.ai_feedback || '');
-  }, [s]);
-
-  if (loading) return <PageLoader />;
-  if (error) return <ErrorState error={error} onRetry={reload} />;
   const a = s.assessment_detail;
   const max = Number(a.max_grade);
 
@@ -87,6 +84,7 @@ export default function SubmissionDetailPage() {
             {s.ai_suggested_grade === null && <p className="muted">No suggestion available.</p>}
             {s.ai_suggested_grade !== null && <div className="small muted">Suggested grade: <strong>{s.ai_suggested_grade}/{max}</strong></div>}
             <Textarea label="Suggested feedback" rows={5} value={aiFeedback} readOnly />
+            {aiFeedback && s.status === "submitted" && <Button variant="secondary" onClick={() => setFeedback(aiFeedback)}>Use suggested feedback</Button>}
           </Card>
           <Card className="stack">
             <h3 className="mb-0">Final grade</h3>

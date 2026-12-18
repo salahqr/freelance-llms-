@@ -6,7 +6,7 @@ const AssessmentEditor = lazy(() => import('../pages/instructor/AssessmentEditor
 const Submissions = lazy(() => import('../pages/instructor/Submissions'));
 const SubmissionDetail = lazy(() => import('../pages/instructor/SubmissionDetail'));
 
-const assessmentRoutes = (
+const AssessmentRoutes = (
   <>
     <Route path="assessments" element={<Assessments />} />
     <Route path="assessments/new" element={<AssessmentEditor />} />
@@ -16,4 +16,4 @@ const assessmentRoutes = (
   </>
 );
 
-export default assessmentRoutes;
+export default AssessmentRoutes;

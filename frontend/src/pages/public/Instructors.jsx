@@ -30,6 +30,7 @@ export default function InstructorsPage() {
           {error ? <ErrorState error={error} onRetry={reload} /> : loading ? <SkeletonCards count={4} height={280} /> : data.data.length === 0 ? (
             <EmptyState icon={UserX} title="No instructors found" message="Try another name or specialization." />
           </div>
+          </div>
           ) : (
             <>
               <div className="grid grid-4">{data.data.map((i) => <InstructorCard key={i.id} instructor={i} />)}</div>
