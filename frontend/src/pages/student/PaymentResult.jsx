@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, Clock, RefreshCw, XCircle } from 'lucide-react';
 import { Button, Card, Skeleton, StatusBadge } from '../../components/common';
 import { studentCheckoutService } from '../../services/student/checkoutService';
+import { refreshEnrollments } from '../../store/slices/enrollmentsSlice';
 
 const formatMoney = (amount, currency = 'USD') => {
   if (amount === null || amount === undefined) return '—';
@@ -17,6 +19,7 @@ const formatMoney = (amount, currency = 'USD') => {
 };
 
 export default function PaymentResult() {
+  const dispatch = useDispatch();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -37,8 +40,7 @@ export default function PaymentResult() {
       setResult(res);
 
       if (res?.verified) {
-        // Notify student enrollments state (e.g. Salah's enrollmentsSlice) once server confirms payment
-        window.dispatchEvent(new CustomEvent('lancehub:enrollment-confirmed', { detail: res }));
+        dispatch(refreshEnrollments());
       }
     } catch (err) {
       setError(err?.response?.data?.message || err?.message || 'Failed to verify payment with server.');

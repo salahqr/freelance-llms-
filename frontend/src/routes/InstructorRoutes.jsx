@@ -1,10 +1,8 @@
-import assessmentRoutes from './InstructorAssessmentRoutes';
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import InstructorLayout from '../layouts/InstructorLayout';
-import { INSTRUCTOR_PAGES } from '../config/instructorNavigation';
-import { Card } from '../components/common';
 import { PageLoader } from '../components/common/Feedback';
+import assessmentRoutes from './InstructorAssessmentRoutes';
 
 const Dashboard = lazy(() => import('../pages/instructor/Dashboard'));
 const AiGenerator = lazy(() => import('../pages/instructor/AiGenerator'));
@@ -12,15 +10,6 @@ const MyStudents = lazy(() => import('../pages/instructor/MyStudents'));
 const StudentDetails = lazy(() => import('../pages/instructor/StudentDetails'));
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
 const Profile = lazy(() => import('../pages/instructor/Profile'));
-
-function ComingSoon({ page }) {
-  return (
-    <Card style={{ padding: 28 }}>
-      <h1 style={{ margin: '0 0 6px', fontSize: 22 }}>{page.label}</h1>
-      <p className="small muted" style={{ margin: 0 }}>{page.description}</p>
-    </Card>
-  );
-}
 
 export default function InstructorRoutes() {
   return (

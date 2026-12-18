@@ -19,7 +19,7 @@ import { roleLabel } from '../../utils/format';
  * @param promo      optional box at the bottom of the sidebar (see PromoLink)
  * @param headerAction optional element shown in the header
  */
-export default function DashboardShell({ nav, basePath, loginPath = '/login', promo, headerAction }) {
+export default function DashboardShell({ nav, basePath, loginPath = '/login', promo, headerAction, showProfile = true }) {
   const { user } = useAuth();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -64,8 +64,7 @@ export default function DashboardShell({ nav, basePath, loginPath = '/login', pr
             label="Account menu"
             trigger={<button type="button" className="user-chip"><Avatar src={user?.avatar} name={user?.name} size={30} /><span className="hide-sm">{roleLabel(user?.role)}</span><ChevronDown size={15} /></button>}
             items={[
-              { label: 'Profile & Settings', icon: User, onClick: () => navigate(`${basePath}/profile`) },
-              { separator: true },
+              ...(showProfile ? [{ label: 'Profile & Settings', icon: User, onClick: () => navigate(`${basePath}/profile`) }, { separator: true }] : []),
               { label: 'Logout', icon: LogOut, danger: true, onClick: doLogout },
             ]}
           />
