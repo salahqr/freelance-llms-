@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { BookOpen, GraduationCap } from 'lucide-react';
 import { Button, Card } from '../../components/common';
@@ -8,9 +8,12 @@ import { getHomePathForUser, register, selectAuthLoading } from '../../store/sli
 export default function Register() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const loading = useSelector(selectAuthLoading);
 
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState(() => (
+    searchParams.get('role') === 'teacher' ? 'teacher' : 'student'
+  ));
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
