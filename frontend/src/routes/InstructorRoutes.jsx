@@ -10,6 +10,11 @@ const MyStudents = lazy(() => import('../pages/instructor/MyStudents'));
 const StudentDetails = lazy(() => import('../pages/instructor/StudentDetails'));
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
 const Profile = lazy(() => import('../pages/instructor/Profile'));
+const Courses = lazy(() => import('../pages/instructor/Courses'));
+const CourseForm = lazy(() => import('../pages/instructor/CourseForm'));
+const CourseManage = lazy(() => import('../pages/instructor/CourseManage'));
+const LessonForm = lazy(() => import('../pages/instructor/LessonForm'));
+const Reviews = lazy(() => import('../pages/instructor/Reviews'));
 
 export default function InstructorRoutes() {
   return (
@@ -17,14 +22,18 @@ export default function InstructorRoutes() {
       <Routes>
         <Route element={<InstructorLayout />}>
           <Route index element={<Dashboard />} />
-          <Route path="courses" element={<ComingSoon page={INSTRUCTOR_PAGES.courses} />} />
-          <Route path="assessments" element={<ComingSoon page={INSTRUCTOR_PAGES.assessments} />} />
+          <Route path="courses" element={<Courses />} />
+          <Route path="courses/new" element={<CourseForm />} />
+          <Route path="courses/:id/edit" element={<CourseForm />} />
+          <Route path="courses/:id" element={<CourseManage />} />
+          <Route path="courses/:courseId/lessons/new" element={<LessonForm />} />
+          <Route path="lessons/:lessonId/edit" element={<LessonForm />} />
+          {assessmentRoutes}
           <Route path="ai-generator" element={<AiGenerator />} />
-          <Route path="submissions" element={<ComingSoon page={INSTRUCTOR_PAGES.submissions} />} />
           <Route path="students" element={<MyStudents />} />
           <Route path="students/:id" element={<StudentDetails />} />
-          <Route path="reviews" element={<ComingSoon page={INSTRUCTOR_PAGES.reviews} />} />
-          <Route path="profile" element={<ComingSoon page={INSTRUCTOR_PAGES.profile} />} />
+          <Route path="reviews" element={<Reviews />} />
+          <Route path="profile" element={<Profile />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
