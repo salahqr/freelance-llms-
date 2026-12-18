@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import Logo from '../../common/Logo';
-import { ADMIN_NAV_SECTIONS, ADMIN_PAGES } from '../../../config/adminNavigation';
+import { ADMIN_NAV_SECTIONS } from '../../../config/adminNavigation';
 
 export function AdminNavList({ collapsed = false, onNavigate, onLogout }) {
   return (
@@ -38,7 +38,7 @@ export default function AdminSidebar({ collapsed, onToggleCollapse, onLogout }) 
   return (
     <aside className={`admin-sidebar ${collapsed ? 'collapsed' : ''}`} aria-label="Admin sidebar">
       <div className="admin-brand">
-        <Logo to={ADMIN_PAGES.dashboard.path} compact={collapsed} />
+        <Logo to="/" compact={collapsed} />
         {!collapsed && <span className="admin-workspace">Admin Workspace</span>}
       </div>
       <AdminNavList collapsed={collapsed} onLogout={onLogout} />

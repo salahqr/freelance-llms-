@@ -44,11 +44,22 @@
 .auth-panel { display: flex; flex-direction: column; padding: var(--space-8) clamp(24px, 6vw, 80px); }
 .auth-form-wrap { width: 100%; max-width: 420px; margin: auto; padding: var(--space-10) 0; }
 .auth-form-wrap h1 { font-size: 2rem; }
-.auth-aside { position: relative; overflow: hidden; background: radial-gradient(circle at 30% 20%, #8B5CF6 0%, transparent 45%), radial-gradient(circle at 80% 80%, #6366F1 0%, transparent 50%), #1E1B4B; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(32px, 5vw, 64px); }
+.auth-aside { position: relative; overflow: hidden; background: radial-gradient(circle at 30% 20%, #8B5CF6 0%, transparent 45%), radial-gradient(circle at 80% 80%, #6366F1 0%, transparent 50%), #1E1B4B; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 5vw, 64px); }
 .auth-aside::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 40px 40px; mask-image: linear-gradient(to top, #000, transparent 85%); }
 .auth-aside > * { position: relative; }
-.auth-aside h2 { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
-.auth-aside p { color: #C7D2FE; }
+.auth-aside-content { position: relative; width: min(100%, 560px); margin: auto; }
+.auth-aside-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(255,255,255,.09); color: #E0E7FF; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.auth-aside h2 { max-width: 520px; margin: 20px 0 12px; color: #fff; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.12; }
+.auth-aside-content > p { max-width: 480px; margin-bottom: 24px; color: #C7D2FE; }
+.auth-preview { display: grid; gap: 6px; padding: 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: rgba(15,13,46,.38); box-shadow: 0 24px 60px -30px rgba(0,0,0,.7); backdrop-filter: blur(12px); }
+.auth-preview-head { display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 10px; color: #E0E7FF; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.auth-preview-head svg { color: #C4B5FD; }
+.auth-preview-step { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.08); color: #C7D2FE; }
+.auth-preview-step > span:nth-child(2) { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.auth-preview-step strong { color: #fff; font-size: 13px; }
+.auth-preview-step small { color: #C7D2FE; font-size: 11px; }
+.auth-preview-step > svg { flex: 0 0 auto; color: #A5B4FC; }
+.auth-preview-icon { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: rgba(196,181,253,.16); color: #DDD6FE; }
 .role-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .role-option { border: 1.5px solid var(--color-border); border-radius: var(--radius-md); padding: 14px; text-align: left; background: #fff; cursor: pointer; transition: border-color .2s, background .2s; }
 .role-option:hover { border-color: var(--color-border-strong); }
@@ -74,7 +85,7 @@
 .dash-main { flex: 1; margin-left: var(--sidebar-width); min-width: 0; display: flex; flex-direction: column; }
 .dash-header { height: 68px; display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8); background: rgba(244,245,250,.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 90; }
 .dash-header .menu-btn { display: none; }
-.dash-content { padding: var(--space-6) var(--space-8) var(--space-12); flex: 1; }
+.dash-content { width: 100%; max-width: 1504px; margin-inline: auto; padding: var(--space-6) var(--space-8) var(--space-12); flex: 1; }
 .page-header { margin-bottom: var(--space-6); }
 .page-title { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin-bottom: 4px; }
 .sidebar-backdrop { display: none; }
