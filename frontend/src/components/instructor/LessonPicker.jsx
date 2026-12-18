@@ -1,10 +1,12 @@
-import { courseService } from '../../services/instructor/assessmentService';
+// Two-step course → lesson selector for the AI generator (GET /api/instructor/assessments/generate/lessons).
+import { instructorAiService } from '../../services/instructor/aiService';
 import { useAsync } from '../../hooks';
 import { Select } from '../common';
 
 export default function LessonPicker({ courseId, lessonId, onChange, error }) {
-  const { data: courses } = useAsync(() => courseService.mine(), []);
-  const lessons = courses?.find((course) => course.id === Number(courseId))?.lessons || [];
+  const { data: courses } = useAsync(() => instructorAiService.sources(), []);
+  const lessons = (courses || []).find((c) => c.id === courseId)?.lessons || [];
+
   return (
     <div className="form-grid">
       <Select label="Course" required placeholder="Select a course" value={courseId || ''} options={(courses || []).map((c) => ({ value: c.id, label: c.title }))} onChange={(e) => onChange({ courseId: Number(e.target.value) || '', lessonId: '' })} />

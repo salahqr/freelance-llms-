@@ -1,3 +1,4 @@
+// Helpers for editable assessment drafts (see AssessmentForm): new question, empty draft, validation and API payload.
 export const newQuestion = (type = 'mcq') => ({
   id: `q${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, type, question: '',
   options: type === 'mcq' ? ['', '', '', ''] : type === 'true_false' ? ['True', 'False'] : [],
