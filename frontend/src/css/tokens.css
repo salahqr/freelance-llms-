@@ -7,6 +7,18 @@
   --color-lavender: #EAE6FA;
   --color-surface: #F4F5FA;
   --color-white: #FFFFFF;
+  --color-bg: #FFFFFF;
+  --color-card: #FFFFFF;
+  --color-card-soft: #FBFAFF;
+  --color-row-hover: #FAFAFE;
+  --color-text-soft: #374151;
+  --color-accent-soft: #F3EEFF;
+  --color-border-hover: #D9D5F5;
+  --color-nav-bg: rgba(255, 255, 255, 0.72);
+  --color-nav-bg-solid: rgba(255, 255, 255, 0.9);
+  --color-header-bg: rgba(244, 245, 250, 0.85);
+  --color-skeleton: #EFF0F6;
+  --color-skeleton-shine: #F7F7FB;
   --color-text: #111827;
   --color-muted: #64748B;
   --color-border: #E5E7EB;

@@ -35,6 +35,7 @@ class HomeController extends Controller
         return response()->json([
             'success' => true,
             'data' => [
+                'courses' => CourseResource::collection($courses->sortBy('id')->values())->resolve($request),
                 'featured_courses' => CourseResource::collection($courses->sortByDesc('reviews_avg_rating')->take(3)->values())->resolve($request),
                 'popular_courses' => CourseResource::collection($courses->sortByDesc('students_count')->take(6)->values())->resolve($request),
                 'instructors' => InstructorResource::collection($instructors)->resolve($request),
@@ -43,6 +44,7 @@ class HomeController extends Controller
                     'courses' => $courses->count(),
                     'instructors' => $this->catalog->approvedInstructors()->count(),
                     'students' => User::query()->where('role', 'student')->count(),
+                    'reviews' => CourseReview::query()->whereIn('course_id', $this->catalog->visibleCourses()->select('courses.id'))->count(),
                     'lessons' => Lesson::query()->where('is_published', true)
                         ->whereHas('course', fn (Builder $q) => $q->where('is_published', true))->count(),
                 ],

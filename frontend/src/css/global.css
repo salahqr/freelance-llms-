@@ -2,12 +2,13 @@
 @import './components.css';
 @import './layouts.css';
 @import './pages.css';
+@import './dark.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.6;
-  color: var(--color-text); background: var(--color-white); -webkit-font-smoothing: antialiased;
+  color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, h5 { font-family: var(--font-heading); line-height: 1.2; margin: 0 0 var(--space-3); letter-spacing: -0.02em; font-weight: 700; }
 h1 { font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: -0.035em; }
@@ -63,7 +64,7 @@ ul { margin: 0; padding-left: 1.2em; }
 @media (max-width: 1024px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-main-side { grid-template-columns: 1fr; }
+  .grid-main-side { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .container { padding: 0 var(--space-4); }
