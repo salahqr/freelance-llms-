@@ -1,3 +1,4 @@
+import assessmentRoutes from './InstructorAssessmentRoutes';
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import InstructorLayout from '../layouts/InstructorLayout';
@@ -26,8 +27,7 @@ export default function InstructorRoutes() {
         <Route element={<InstructorLayout />}>
           <Route index element={<ComingSoon page={INSTRUCTOR_PAGES.dashboard} />} />
           <Route path="courses" element={<ComingSoon page={INSTRUCTOR_PAGES.courses} />} />
-          <Route path="assessments" element={<ComingSoon page={INSTRUCTOR_PAGES.assessments} />} />
-          <Route path="submissions" element={<ComingSoon page={INSTRUCTOR_PAGES.submissions} />} />
+          {assessmentRoutes}
           <Route path="students" element={<MyStudents />} />
           <Route path="students/:id" element={<StudentDetails />} />
           <Route path="analytics" element={<Analytics />} />
