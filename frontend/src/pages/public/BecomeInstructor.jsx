@@ -1,4 +1,4 @@
-import { ArrowRight, Globe2, Wallet, Sparkles, BarChart3, Users, ShieldCheck, Wand2, ClipboardCheck, Clock } from 'lucide-react';
+import { ArrowRight, Globe2, Wallet, Rocket, BarChart3, Users, ShieldCheck, Wand2, ClipboardCheck, Clock } from 'lucide-react';
 import { useDocumentTitle } from '../../hooks';
 import { Button } from '../../components/common';
 import Reveal from '../../components/public/Reveal';
@@ -59,7 +59,7 @@ export default function BecomeInstructor() {
           </Reveal>
         </div>
       </section>
-      <section className="section-sm"><div className="container"><div className="cta-band"><div><h2><Sparkles size={26} style={{ verticalAlign: -3 }} /> Start teaching today</h2><p className="mb-0">Applications are reviewed before your instructor workspace is activated.</p></div><Button to="/register?role=teacher" size="lg" variant="secondary" iconRight={ArrowRight}>Apply now</Button></div></div></section>
+      <section className="section-sm"><div className="container"><div className="cta-band"><div><h2><Rocket size={26} style={{ verticalAlign: -3 }} /> Start teaching today</h2><p className="mb-0">Applications are reviewed before your instructor workspace is activated.</p></div><Button to="/register?role=teacher" size="lg" variant="secondary" iconRight={ArrowRight}>Apply now</Button></div></div></section>
     </>
   );
 }

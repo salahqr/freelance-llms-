@@ -3,9 +3,9 @@
    Uses the shared tokens in styles/tokens.css. Loaded by layouts/AdminLayout.jsx.
    ========================================================================== */
 :root {
-  --admin-sidebar: 264px;
+  --admin-sidebar: 240px;
   --admin-sidebar-collapsed: 80px;
-  --admin-header: 72px;
+  --admin-header: 64px;
   --admin-content-max: 1440px;
 }
 
@@ -17,7 +17,7 @@
 /* ---------- Sidebar (desktop) ---------- */
 .admin-sidebar {
   position: fixed; inset: 0 auto 0 0; z-index: 150; width: var(--admin-sidebar);
-  display: flex; flex-direction: column; padding: var(--space-5) var(--space-4) var(--space-4);
+  display: flex; flex-direction: column; padding: var(--space-4);
   background: var(--color-white); border-right: 1px solid var(--color-border);
   transition: width .28s var(--ease);
 }
@@ -36,7 +36,7 @@
 .admin-nav-dot { width: 18px; height: 2px; border-radius: 2px; background: var(--color-border); margin-bottom: 4px; }
 .admin-nav-link {
   position: relative; display: flex; align-items: center; gap: 12px; width: 100%;
-  padding: 10px 12px; border-radius: var(--radius-md); border: 0; background: none; cursor: pointer;
+  padding: 8px 12px; border-radius: var(--radius-md); border: 0; background: none; cursor: pointer;
   color: var(--color-text-soft); font-size: 14px; font-weight: 500; text-align: left; white-space: nowrap;
   transition: background .2s, color .2s;
 }
@@ -59,7 +59,7 @@
 
 .admin-header {
   position: sticky; top: 0; z-index: 90; height: var(--admin-header);
-  display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8);
+  display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-6);
   background: var(--color-header-bg); backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -85,16 +85,16 @@
 .admin-account-action small { color: var(--color-muted); font-size: 12px; }
 .admin-account-action-arrow { color: var(--color-muted); transform: rotate(-90deg); }
 
-.admin-content { flex: 1; padding: var(--space-8); outline: none; }
+.admin-content { flex: 1; padding: var(--space-6); outline: none; }
 .admin-container { width: 100%; max-width: var(--admin-content-max); margin: 0 auto; }
 
 /* ---------- Page header ---------- */
-.admin-page-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6); }
+.admin-page-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-5); }
 .admin-page-title { font-size: clamp(1.35rem, 2vw, 1.6rem); margin: 0 0 4px; }
 .admin-page-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
 
 /* ---------- Placeholder (remove when the page is built) ---------- */
-.admin-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 360px; padding: var(--space-10) var(--space-6); text-align: center; background: var(--color-white); border: 1.5px dashed var(--color-border-strong); border-radius: var(--radius-lg); }
+.admin-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 240px; padding: var(--space-8) var(--space-5); text-align: center; background: var(--color-white); border: 1.5px dashed var(--color-border-strong); border-radius: var(--radius-lg); }
 .admin-placeholder h2 { font-size: 1.1rem; margin: 6px 0 0; }
 .admin-placeholder-icon { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; background: var(--color-lavender); color: var(--color-primary-text); }
 

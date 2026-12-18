@@ -362,25 +362,16 @@ export default function Results() {
         <div
           role="dialog"
           aria-modal="true"
+          className="modal-backdrop"
           onClick={closeDetail}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.45)',
-            display: 'flex',
-            justifyContent: 'flex-end',
-            zIndex: 1000,
-          }}
         >
           <div
+            className="modal"
             onClick={(e) => e.stopPropagation()}
             style={{
-              width: 'min(520px, 100vw)',
-              height: '100%',
-              background: 'var(--color-surface, #fff)',
+              maxWidth: 600,
+              background: 'var(--color-surface)',
               padding: 22,
-              overflowY: 'auto',
-              boxShadow: '-8px 0 30px rgba(15, 23, 42, 0.16)',
               display: 'grid',
               gap: 16,
               alignContent: 'start',

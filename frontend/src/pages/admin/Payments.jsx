@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CreditCard, CheckCircle2, Clock, XCircle, Search, RotateCcw } from 'lucide-react';
+import { CreditCard, CheckCircle2, XCircle, Search, RotateCcw } from 'lucide-react';
 import AdminPageHeader from '../../components/admin/layout/AdminPageHeader';
 import {
   Avatar,
@@ -20,9 +20,7 @@ import { paymentsService } from '../../services/admin/paymentsService';
 
 const STATUS_OPTIONS = [
   { value: 'succeeded', label: 'Succeeded' },
-  { value: 'pending', label: 'Pending' },
   { value: 'failed', label: 'Failed' },
-  { value: 'refunded', label: 'Refunded' },
 ];
 
 const SORT_OPTIONS = [
@@ -260,13 +258,6 @@ export default function Payments() {
           label="Succeeded"
           value={summary?.succeeded_count ?? summary?.succeeded_payments ?? summary?.succeeded ?? 0}
           tone="success"
-          loading={loading && !summary}
-        />
-        <StatCard
-          icon={Clock}
-          label="Pending"
-          value={summary?.pending_count ?? summary?.pending_payments ?? summary?.pending ?? 0}
-          tone="warning"
           loading={loading && !summary}
         />
         <StatCard

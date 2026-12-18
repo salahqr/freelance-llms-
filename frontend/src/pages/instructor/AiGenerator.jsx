@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Wand2, RefreshCw, Save, Send, FileText, Sparkles, Trash2 } from 'lucide-react';
+import { Wand2, RefreshCw, Save, Send, FileText, Bot, Trash2 } from 'lucide-react';
 import { instructorAiService } from '../../services/instructor/aiService';
 import { useAsync, useDocumentTitle, useToast } from '../../hooks';
-import { PageHeader, Card, Button, Select, Input, Textarea, Pills, Alert, DemoTag, RichText, Tabs, ConfirmDialog } from '../../components/common';
+import { PageHeader, Card, Button, Select, Input, Textarea, Pills, Alert, RichText, Tabs, ConfirmDialog } from '../../components/common';
 import AssessmentForm from '../../components/instructor/AssessmentForm';
 import { validateAssessment, toPayload } from '../../components/instructor/assessmentDraft';
 import LessonPicker from '../../components/instructor/LessonPicker';
@@ -55,7 +55,7 @@ export default function AiGenerator() {
 
   return (
     <>
-      <PageHeader title="AI Content Analysis & Assessment Generator" subtitle="Analyse lesson content and generate editable quiz and assignment drafts." breadcrumbs={[{ label: 'Assessments', to: INSTRUCTOR_PAGES.assessments.path }, { label: 'AI generator' }]} actions={<DemoTag>Google Gemini</DemoTag>} />
+      <PageHeader title="AI Content Analysis & Assessment Generator" subtitle="Analyse lesson content and generate editable quiz and assignment drafts." breadcrumbs={[{ label: 'Assessments', to: INSTRUCTOR_PAGES.assessments.path }, { label: 'AI generator' }]} />
       <div className="grid grid-main-side" style={{ alignItems: 'start' }}>
         <div className="stack-lg">
           <Card className="stack">
@@ -73,7 +73,7 @@ export default function AiGenerator() {
 
           {generating && (
             <Card className="ai-generating">
-              <span className="ai-orb"><Sparkles size={30} /></span>
+              <span className="ai-orb"><Bot size={30} /></span>
               <h3 className="mb-0">Analysing lesson content…</h3>
               <p className="small muted mb-0">Extracting key ideas, practical steps and common mistakes to draft {config.type === 'both' ? 'a quiz and an assignment' : `a ${config.type}`}.</p>
               <div className="ai-scan" />

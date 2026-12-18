@@ -84,7 +84,7 @@ export default function Enrollments() {
       columns={columns} details={details}
       fields={({ courses = [] }) => [
         ['course_id', 'Course', courses.map((course) => ({ value: course.id, label: course.title }))],
-        ['status', 'Status', ['active', 'completed', 'cancelled']],
+        ['status', 'Status', ['active', 'completed']],
         ['from', 'Enrolled from', 'date'], ['to', 'Enrolled through', 'date'],
       ]}
       sorts={[

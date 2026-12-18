@@ -71,7 +71,7 @@ export default function ResetPassword() {
 
         {isMissingParams ? (
           <div style={{ display: 'grid', gap: 12 }}>
-            <div className="row small" style={{ gap: 8, padding: 12, borderRadius: 10, background: '#fef2f2', color: '#dc2626' }}>
+            <div className="row small" style={{ gap: 8, padding: 12, borderRadius: 10, background: 'var(--color-danger-soft)', color: 'var(--color-danger)' }}>
               <AlertTriangle size={18} />
               <span>This password reset link is incomplete or invalid.</span>
             </div>
@@ -82,7 +82,7 @@ export default function ResetPassword() {
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 14 }}>
             {error && (
-              <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: '#fef2f2', color: '#dc2626' }}>
+              <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: 'var(--color-danger-soft)', color: 'var(--color-danger)' }}>
                 {error}
               </div>
             )}

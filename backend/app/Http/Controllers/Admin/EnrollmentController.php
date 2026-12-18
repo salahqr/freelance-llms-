@@ -54,7 +54,7 @@ class EnrollmentController extends Controller
         $query->orderBy($request->input('sort', 'enrolled_at'), $request->input('direction', 'desc'))->orderBy('id');
         $counts = Enrollment::selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
         $stats = ['Total' => $counts->sum()];
-        foreach (['active', 'completed', 'cancelled'] as $status) {
+        foreach (['active', 'completed'] as $status) {
             $stats[ucfirst($status)] = $counts->get($status, 0);
         }
         $query->afterQuery(fn ($rows) => $rows->each(fn ($row) => $this->progress($row)));

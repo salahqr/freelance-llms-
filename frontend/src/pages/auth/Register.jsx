@@ -100,7 +100,7 @@ export default function Register() {
         </div>
 
         {error && (
-          <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: '#fef2f2', color: '#dc2626' }}>
+          <div className="small" style={{ padding: '10px 12px', borderRadius: 10, background: 'var(--color-danger-soft)', color: 'var(--color-danger)' }}>
             {error}
           </div>
         )}
@@ -111,14 +111,14 @@ export default function Register() {
             <input
               id="reg-name"
               type="text"
-              className="filter-select"
+              className="input"
               style={{ width: '100%' }}
               placeholder="Your full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
             />
-            {fieldErrors.name && <div className="xs" style={{ color: '#dc2626', marginTop: 4 }}>{fieldErrors.name[0]}</div>}
+            {fieldErrors.name && <div className="xs" style={{ color: 'var(--color-danger)', marginTop: 4 }}>{fieldErrors.name[0]}</div>}
           </div>
 
           <div>
@@ -126,7 +126,7 @@ export default function Register() {
             <input
               id="reg-email"
               type="email"
-              className="filter-select"
+              className="input"
               style={{ width: '100%' }}
               placeholder="you@example.com"
               value={email}
@@ -134,7 +134,7 @@ export default function Register() {
               autoComplete="email"
               required
             />
-            {fieldErrors.email && <div className="xs" style={{ color: '#dc2626', marginTop: 4 }}>{fieldErrors.email[0]}</div>}
+            {fieldErrors.email && <div className="xs" style={{ color: 'var(--color-danger)', marginTop: 4 }}>{fieldErrors.email[0]}</div>}
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -143,7 +143,7 @@ export default function Register() {
               <input
                 id="reg-password"
                 type="password"
-                className="filter-select"
+                className="input"
                 style={{ width: '100%' }}
                 placeholder="Min. 8 characters"
                 value={password}
@@ -151,7 +151,7 @@ export default function Register() {
                 autoComplete="new-password"
                 required
               />
-              {fieldErrors.password && <div className="xs" style={{ color: '#dc2626', marginTop: 4 }}>{fieldErrors.password[0]}</div>}
+              {fieldErrors.password && <div className="xs" style={{ color: 'var(--color-danger)', marginTop: 4 }}>{fieldErrors.password[0]}</div>}
             </div>
 
             <div>
@@ -159,7 +159,7 @@ export default function Register() {
               <input
                 id="reg-confirm"
                 type="password"
-                className="filter-select"
+                className="input"
                 style={{ width: '100%' }}
                 placeholder="Repeat password"
                 value={passwordConfirmation}
@@ -168,7 +168,7 @@ export default function Register() {
                 required
               />
               {fieldErrors.password_confirmation && (
-                <div className="xs" style={{ color: '#dc2626', marginTop: 4 }}>{fieldErrors.password_confirmation[0]}</div>
+                <div className="xs" style={{ color: 'var(--color-danger)', marginTop: 4 }}>{fieldErrors.password_confirmation[0]}</div>
               )}
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function Register() {
                 <input
                   id="reg-spec"
                   type="text"
-                  className="filter-select"
+                  className="input"
                   style={{ width: '100%' }}
                   placeholder="e.g. Full-Stack Web Development, Data Science"
                   value={specialization}
@@ -190,7 +190,7 @@ export default function Register() {
                   required
                 />
                 {fieldErrors.specialization && (
-                  <div className="xs" style={{ color: '#dc2626', marginTop: 4 }}>{fieldErrors.specialization[0]}</div>
+                  <div className="xs" style={{ color: 'var(--color-danger)', marginTop: 4 }}>{fieldErrors.specialization[0]}</div>
                 )}
               </div>
 
@@ -201,7 +201,7 @@ export default function Register() {
                 <textarea
                   id="reg-bio"
                   rows={3}
-                  className="filter-select"
+                  className="textarea"
                   style={{ width: '100%', padding: 10, resize: 'vertical' }}
                   placeholder="Briefly describe your teaching experience..."
                   value={bio}
@@ -209,7 +209,7 @@ export default function Register() {
                 />
               </div>
 
-              <div className="xs muted" style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--color-surface-subtle, #f8fafc)' }}>
+              <div className="xs muted" style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--color-surface)' }}>
                 Instructor accounts require admin approval before accessing the instructor workspace.
               </div>
             </>

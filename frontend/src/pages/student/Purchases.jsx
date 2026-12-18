@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Receipt } from 'lucide-react';
-import { ErrorState, PageHeader, Pagination, Skeleton, StatCard, Thumbnail } from '../../components/common';
+import { ArrowRight, Receipt } from 'lucide-react';
+import { Button, Card, EmptyState, ErrorState, PageHeader, Pagination, Skeleton, StatCard, Thumbnail } from '../../components/common';
 import { useAsync } from '../../hooks/useAsync';
 import { studentApi } from '../../services/student/studentClient';
 
@@ -55,7 +55,9 @@ export default function Purchases() {
       {error && <ErrorState error={error} onRetry={reload} />}
       {loading && <Skeleton height={160} />}
       {!error && !loading && data?.meta.total === 0 && (
-        <p className="card">You haven’t made any purchases yet.</p>
+        <Card className="card-tight">
+          <EmptyState icon={Receipt} title="No purchases yet" message="Courses you buy will appear here with their receipts." action={<Button size="sm" to="/courses" iconRight={ArrowRight}>Browse courses</Button>} />
+        </Card>
       )}
       {!error && !loading && purchases.length > 0 && (
         <div className="card student-purchases-table-wrap">

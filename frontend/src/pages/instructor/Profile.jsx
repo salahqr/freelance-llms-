@@ -137,12 +137,13 @@ function PersonalInformation({ user }) {
                 </button>
               ))}
 
-              <label htmlFor={uploadId} className="row">
+              <label htmlFor={uploadId} className="btn btn-secondary btn-sm profile-upload">
                 <ImagePlus size={16} aria-hidden="true" />
                 Upload
               </label>
               <input
                 id={uploadId}
+                className="sr-only"
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
                 onChange={handleUpload}
@@ -336,7 +337,6 @@ function AccountInformation({ user }) {
           </dd>
         </div>
         <div><dt>Member since</dt><dd>{memberSince}</dd></div>
-        <div><dt>Account ID</dt><dd>#{user.id}</dd></div>
       </dl>
     </Card>
   );

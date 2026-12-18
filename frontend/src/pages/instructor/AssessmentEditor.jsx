@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Save, Send, Sparkles } from 'lucide-react';
+import { Save, Send, Bot } from 'lucide-react';
 import { assessmentService } from '../../services/instructor';
 import { useDocumentTitle, useToast } from '../../hooks';
 import { PageHeader, Card, Button, PageLoader, ErrorState, Alert, StatusBadge } from '../../components/common';
@@ -45,7 +45,7 @@ export default function AssessmentEditorPage() {
   return (
     <>
       <PageHeader title={isEdit ? 'Edit assessment' : 'Create assessment'} breadcrumbs={[{ label: 'Assessments', to: '/instructor/assessments' }, { label: isEdit ? draft.title : 'New' }]}
-        subtitle={isEdit && <span className="row" style={{ gap: 8 }}><StatusBadge status={draft.is_published ? 'published' : 'draft'} />{draft.created_by_ai && <span className="row xs" style={{ gap: 4 }}><Sparkles size={13} />AI-generated draft</span>}</span>}
+        subtitle={isEdit && <span className="row" style={{ gap: 8 }}><StatusBadge status={draft.is_published ? 'published' : 'draft'} />{draft.created_by_ai && <span className="row xs" style={{ gap: 4 }}><Bot size={13} />AI-generated draft</span>}</span>}
         actions={<><Button variant="secondary" icon={Save} loading={saving === 'draft'} disabled={Boolean(saving)} onClick={() => save(false)}>Save Draft</Button><Button icon={Send} loading={saving === 'publish'} disabled={Boolean(saving)} onClick={() => save(true)}>Publish</Button></>} />
       <div className="stack-lg">
         <Card><LessonPicker courseId={courseId} lessonId={draft.lesson_id} error={errors.lesson_id} onChange={({ courseId: c, lessonId }) => { setCourseId(c); setDraft({ ...draft, lesson_id: lessonId }); }} /></Card>
