@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import PublicLayout from '../layouts/PublicLayout';
-import NotFoundPage from '../pages/errors/NotFoundPage';
+import NotFoundPage from '../pages/public/NotFoundPage';
 
 const Home = lazy(() => import('../pages/public/Home'));
 const Courses = lazy(() => import('../pages/public/Courses'));
