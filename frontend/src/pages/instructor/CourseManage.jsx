@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { Pencil, Plus, Trash2, ArrowUp, ArrowDown, Eye, EyeOff, Wand2, ExternalLink, Users, Wallet, CheckCircle2, BookOpen, GripVertical } from 'lucide-react';
+import { Pencil, Plus, Trash2, ArrowUp, ArrowDown, Eye, EyeOff, ExternalLink, Users, Wallet, CheckCircle2, BookOpen, GripVertical } from 'lucide-react';
 import { courseService } from '../../services/instructor';
 import { lessonService } from '../../services/instructor';
 import { assessmentService } from '../../services/instructor';
@@ -87,7 +87,7 @@ export default function CourseManagePage() {
               <StatusBadge status={l.is_published ? 'published' : 'draft'} />
               <Button size="sm" variant="ghost" icon={ArrowUp} aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} />
               <Button size="sm" variant="ghost" icon={ArrowDown} aria-label="Move down" disabled={i === course.lessons.length - 1} onClick={() => move(i, 1)} />
-              <Button size="sm" variant="ghost" icon={Wand2} aria-label="Generate assessment with AI" title="Generate assessment with AI" onClick={() => navigate(`/instructor/assessments/generate?course=${course.id}&lesson=${l.id}`)} />
+              <Button size="sm" variant="ghost" icon={Plus} aria-label="Add assessment to lesson" title="Add assessment" onClick={() => navigate(`/instructor/assessments/new?course=${course.id}&lesson=${l.id}`)} />
               <Button size="sm" variant="ghost" icon={Pencil} aria-label="Edit lesson" to={`/instructor/lessons/${l.id}/edit`} />
               <Button size="sm" variant="ghost" icon={Trash2} aria-label="Delete lesson" onClick={() => setConfirm({ kind: 'lesson', item: l })} />
             </div>
@@ -97,7 +97,7 @@ export default function CourseManagePage() {
 
       {tab === 'assessments' && (
         <div className="stack">
-          <div className="row end wrap"><Button variant="secondary" icon={Wand2} to={`/instructor/assessments/generate?course=${course.id}`}>Generate with AI</Button><Button icon={Plus} to={`/instructor/assessments/new?course=${course.id}`}>New assessment</Button></div>
+          <div className="row end wrap"><Button icon={Plus} to={`/instructor/assessments/new?course=${course.id}`}>New assessment</Button></div>
           <DataTable rows={course.assessments} emptyTitle="No assessments yet" columns={[
             { key: 't', label: 'Title', render: (a) => <div><div className="strong small">{a.title}</div><div className="xs muted">Lesson {a.lesson?.position}: {a.lesson?.title}</div></div> },
             { key: 'y', label: 'Type', render: (a) => <span className="row" style={{ gap: 6 }}><StatusBadge status={a.type} />{a.created_by_ai && <Badge tone="violet">AI</Badge>}</span> },

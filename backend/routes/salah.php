@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\InstructorController;
-use App\Http\Controllers\Instructor\AssessmentController as InstructorAssessmentController;
 use App\Http\Controllers\Instructor\CourseController as InstructorCourseController;
 use App\Http\Controllers\Instructor\LessonController as InstructorLessonController;
 use App\Http\Controllers\Student\EnrollmentController as StudentEnrollmentController;
@@ -50,10 +49,4 @@ Route::prefix('instructor')
         Route::patch('/lessons/{id}/publish', [InstructorLessonController::class, 'publish'])->whereNumber('id');
         Route::delete('/lessons/{id}', [InstructorLessonController::class, 'destroy'])->whereNumber('id');
 
-        Route::get('/assessments', [InstructorAssessmentController::class, 'index']);
-        Route::post('/assessments', [InstructorAssessmentController::class, 'store']);
-        Route::get('/assessments/{id}', [InstructorAssessmentController::class, 'show'])->whereNumber('id');
-        Route::put('/assessments/{id}', [InstructorAssessmentController::class, 'update'])->whereNumber('id');
-        Route::delete('/assessments/{id}', [InstructorAssessmentController::class, 'destroy'])->whereNumber('id');
-        Route::patch('/assessments/{id}/publish', [InstructorAssessmentController::class, 'publish'])->whereNumber('id');
     });

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Save, Send, Wand2, Video, Trash2, FileText } from 'lucide-react';
+import { Save, Send, Plus, Video, Trash2, FileText } from 'lucide-react';
 import { lessonService } from '../../services/instructor';
 import { courseService } from '../../services/instructor';
 import { useDocumentTitle, useToast } from '../../hooks';
@@ -61,7 +61,7 @@ export default function LessonFormPage() {
     } catch (e) { setErrors(e.errors || {}); toast.error(e); return null; } finally { setSaving(''); }
   };
   const saveAndBack = async (publish) => { if (await save(publish)) navigate(`/instructor/courses/${course.id}`); };
-  const generate = async () => { const lesson = await save(null); if (lesson) navigate(`/instructor/assessments/generate?course=${course.id}&lesson=${lesson.id}`); };
+  const addAssessment = async () => { const lesson = await save(null); if (lesson) navigate(`/instructor/assessments/new?course=${course.id}&lesson=${lesson.id}`); };
 
   return (
     <>
@@ -94,8 +94,8 @@ export default function LessonFormPage() {
             <Button block variant="secondary" icon={Save} loading={saving === 'draft'} disabled={Boolean(saving)} onClick={() => saveAndBack(false)}>Save as Draft</Button>
             <Button block icon={Send} loading={saving === 'publish'} disabled={Boolean(saving)} onClick={() => saveAndBack(true)}>Save & Publish</Button>
             <hr className="divider" style={{ margin: '4px 0' }} />
-            <Button block variant="soft" icon={Wand2} disabled={Boolean(saving)} onClick={generate}>Generate Assessment with AI</Button>
-            <span className="xs muted">Saves the lesson, then opens the AI generator with this lesson selected.</span>
+            <Button block variant="soft" icon={Plus} disabled={Boolean(saving)} onClick={addAssessment}>Add assessment</Button>
+            <span className="xs muted">Saves the lesson, then opens the assessment editor.</span>
           </Card>
         </div>
       </div>

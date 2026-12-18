@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks';
-import { homePathFor } from '../utils/format';
+import { getHomePathForUser } from '../store/slices/authSlice';
 import { PageLoader } from '../components/common/Feedback';
 
 export function ProtectedRoute({ roles, loginPath = '/login', requireApproved = false }) {
@@ -18,5 +18,5 @@ export function GuestRoute() {
   const { user, initialized } = useAuth();
   const location = useLocation();
   if (!initialized) return <PageLoader />;
-  return user ? <Navigate to={location.state?.from || homePathFor(user)} replace /> : <Outlet />;
+  return user ? <Navigate to={location.state?.from || getHomePathForUser(user)} replace /> : <Outlet />;
 }

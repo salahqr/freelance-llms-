@@ -21,21 +21,7 @@ export const lessonService = {
   reorder: (courseId, order) => instructorApi.patch(`/courses/${courseId}/lessons/reorder`, { order }),
 };
 
-export const assessmentService = {
-  list: (params) => instructorApi.get('/assessments', params).then(toPage('assessments')),
-  get: (id) => instructorApi.get(`/assessments/${id}`),
-  create: (payload) => instructorApi.post('/assessments', payload),
-  update: (id, payload) => instructorApi.put(`/assessments/${id}`, payload),
-  setPublished: (id, isPublished) => instructorApi.patch(`/assessments/${id}/publish`, { is_published: isPublished }),
-  remove: (id) => instructorApi.remove(`/assessments/${id}`),
-};
-
-export const submissionService = {
-  list: (params) => instructorApi.get('/submissions', params).then(toPage('submissions')),
-  get: (id) => instructorApi.get(`/submissions/${id}`),
-  // The instructor's final decision: {status: 'graded'|'returned', grade, feedback, ai_feedback}.
-  grade: (id, payload) => instructorApi.patch(`/submissions/${id}/grade`, payload),
-};
+export { assessmentService, submissionService } from './assessmentService';
 
 export const instructorService = {
   students: (params) => instructorApi.get('/students', params).then(toPage('students')),

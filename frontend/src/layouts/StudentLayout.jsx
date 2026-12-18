@@ -1,8 +1,6 @@
-import { BookOpen } from 'lucide-react';
 import DashboardShell from '../components/common/DashboardShell';
-
-const nav = [{ to: '/student/courses', label: 'My Courses', icon: BookOpen }];
+import { STUDENT_BASE, STUDENT_LOGIN_PATH, STUDENT_NAV } from '../config/studentNavigation';
 
 export default function StudentLayout() {
-  return <DashboardShell nav={nav} basePath="/student" loginPath="/login" showProfile={false} />;
+  return <DashboardShell nav={STUDENT_NAV} basePath={STUDENT_BASE} loginPath={STUDENT_LOGIN_PATH} />;
 }

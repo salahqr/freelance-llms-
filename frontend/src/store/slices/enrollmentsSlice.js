@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { coursesService } from '../../services/student/coursesService';
-import { login, logout, sessionExpired } from './authSlice';
+import { login, logout, register, sessionExpired } from './authSlice';
 
 // The student's enrollments, loaded from Laravel. The server decides who is enrolled:
 // paid courses are added only after Stripe confirms the payment (webhook or payment check),
@@ -87,7 +87,8 @@ const enrollmentsSlice = createSlice({
       // Private data: cleared when the user signs out or another account signs in.
       .addCase(logout.fulfilled, () => initialState)
       .addCase(sessionExpired, () => initialState)
-      .addCase(login.fulfilled, () => initialState);
+      .addCase(login.fulfilled, () => initialState)
+      .addCase(register.fulfilled, () => initialState);
   },
 });
 

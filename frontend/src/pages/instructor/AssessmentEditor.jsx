@@ -14,7 +14,7 @@ export default function AssessmentEditorPage() {
   useDocumentTitle(isEdit ? 'Edit assessment' : 'New assessment');
   const navigate = useNavigate();
   const toast = useToast();
-  const [draft, setDraft] = useState(isEdit ? null : emptyAssessment('quiz', ''));
+  const [draft, setDraft] = useState(isEdit ? null : emptyAssessment('quiz', Number(params.get('lesson')) || ''));
   const [courseId, setCourseId] = useState(Number(params.get('course')) || '');
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState('');
