@@ -79,3 +79,57 @@ ul { margin: 0; padding-left: 1.2em; }
 }
 @media (max-width: 640px) { .hide-sm { display: none !important; } }
 @media (max-width: 1024px) { .hide-mobile { display: none !important; } }
+
+/* Shared responsive safeguards for public, student, instructor, and admin pages. */
+html, body, #root { min-width: 320px; }
+body { overflow-x: clip; }
+main, section, article, aside, form, fieldset { min-width: 0; }
+button, input, select, textarea { max-width: 100%; }
+textarea { resize: vertical; }
+pre, code, .rich, .alert, .state p { overflow-wrap: anywhere; }
+.grid > *, .row > *, .stack > *, .stack-sm > *, .stack-lg > * { min-width: 0; }
+.chart-box, canvas, svg.recharts-surface { max-width: 100%; }
+.drawer { width: min(820px, calc(100vw - 32px)); }
+.drawer-modal { width: min(520px, calc(100vw - 32px)); }
+.modal { width: min(100%, 820px); }
+.toast { min-width: 0; width: min(380px, calc(100vw - 40px)); }
+.toast-stack { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+
+@media (max-width: 900px) {
+  .grid-auto { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .grid-main-side { grid-template-columns: minmax(0, 1fr); }
+  .admin-content { padding-inline: var(--space-4); }
+}
+
+@media (max-width: 640px) {
+  .container { padding-inline: var(--space-4); }
+  .section { padding-block: var(--space-8); }
+  .card { padding: var(--space-4); }
+  .page-header, .admin-page-header { align-items: stretch; }
+  .page-header .row, .admin-page-actions { width: 100%; }
+  .page-header .row { flex-wrap: wrap; }
+  .admin-page-actions > * { min-width: 0; }
+  .toolbar { align-items: stretch; }
+  .toolbar > *, .toolbar .search-bar, .filter-control { flex: 1 1 100%; width: 100%; }
+  .search-bar { min-width: 0; max-width: none; }
+  .filter-select-wrap, .filter-select { width: 100%; min-width: 0; }
+  .pagination { align-items: flex-start; }
+  .pagination-pages { flex-wrap: wrap; }
+  .drawer-backdrop { padding: 12px; }
+  .drawer, .drawer-modal { width: 100%; max-height: calc(100dvh - 24px); border-radius: var(--radius-lg); }
+  .drawer-head { padding: var(--space-4); }
+  .drawer-body { padding: var(--space-4); }
+  .drawer-foot { flex-wrap: wrap; padding: var(--space-3) var(--space-4); }
+  .drawer-foot .btn { flex: 1 1 auto; }
+  .role-picker { grid-template-columns: 1fr; }
+  .info-list > div { align-items: flex-start; flex-wrap: wrap; }
+  .info-list dd { overflow-wrap: anywhere; }
+  .toast-stack { left: 12px; right: 12px; max-width: none; }
+  .toast { width: 100%; max-width: none; }
+}
+
+@media (max-width: 380px) {
+  .container { padding-inline: 12px; }
+  .dash-content, .admin-content { padding-inline: 12px; }
+  .page-btn { min-width: 32px; height: 32px; }
+}
