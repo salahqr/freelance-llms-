@@ -60,7 +60,7 @@ export default function Purchases() {
         </Card>
       )}
       {!error && !loading && purchases.length > 0 && (
-        <div className="card student-purchases-table-wrap">
+        <div className="card student-purchases-table-wrap" role="region" aria-label="Purchase history table" tabIndex={0}>
           <table className="student-purchases-table" aria-label="Course purchases">
             <thead>
               <tr>
@@ -76,7 +76,7 @@ export default function Purchases() {
             <tbody>
               {purchases.map((purchase) => (
                 <tr key={purchase.id}>
-                  <th scope="row">
+                  <th scope="row" data-label="Course">
                     <div className="student-purchases-course">
                       <div className="student-purchases-thumbnail" aria-hidden="true">
                         <Thumbnail src={purchase.thumbnail} />
@@ -84,10 +84,10 @@ export default function Purchases() {
                       <span>{purchase.course}</span>
                     </div>
                   </th>
-                  <td>{formatMoney(purchase.amount, purchase.currency)}</td>
-                  <td>{purchase.date ? dateFormat.format(new Date(purchase.date)) : '—'}</td>
-                  <td>{purchase.method ?? '—'}</td>
-                  <td>
+                  <td data-label="Amount">{formatMoney(purchase.amount, purchase.currency)}</td>
+                  <td data-label="Date">{purchase.date ? dateFormat.format(new Date(purchase.date)) : '—'}</td>
+                  <td data-label="Method">{purchase.method ?? '—'}</td>
+                  <td data-label="Status">
                     <span
                       className="student-purchases-status"
                       data-status={purchase.status}
@@ -95,7 +95,7 @@ export default function Purchases() {
                       {statusLabels[purchase.status] ?? purchase.status}
                     </span>
                   </td>
-                  <td>{purchase.reference ?? '—'}</td>
+                  <td data-label="Reference">{purchase.reference ?? '—'}</td>
                 </tr>
               ))}
             </tbody>
