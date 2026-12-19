@@ -1,66 +1,149 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LanceHub — Freelance Academy
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Learn. Build. Freelance.**
 
-## About Laravel
+LanceHub is a learning platform for aspiring freelancers. Students take practical courses, complete quizzes and real assignments, and get career guidance from an AI Freelance Advisor. Instructors publish courses and use AI to draft assessments and grading feedback. Admins manage the whole platform from one dashboard.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Public site
+- Home page with an animated 3D course gallery, a live course counter, and light and dark mode
+- Course catalog with filters, course details (curriculum, instructor, reviews), and learning paths from beginner to advanced
+- Instructor directory and profiles
+- "Become an Instructor" application
 
-## Learning Laravel
+### Students
+- Dashboard with progress, recent activity, and recommended courses
+- Course player with lessons and progress tracking
+- Quizzes and assignments, with results and instructor feedback
+- **AI Freelance Advisor**: a chat for real freelancing questions (pricing, clients, proposals, negotiation), with saved conversation history
+- Course purchases through Stripe Checkout, and purchase history
+- Profile and settings
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Instructors
+- Dashboard with enrollment trends, sales, and course performance
+- Course and lesson management (draft and publish)
+- Assessment management (quizzes and assignments)
+- **AI Assessment Generator**: reads a lesson and drafts editable quizzes and assignments
+- Submissions and grading, with **AI-assisted grade suggestions**. Suggestions are never released automatically; the instructor approves the final grade.
+- Student list and reviews
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Admin
+- Overview with platform statistics and interactive charts
+- Students and instructors, including instructor application approval
+- Courses, enrollments, payments, and reviews management
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite, React Router 7, Redux Toolkit, Axios, Recharts |
+| Backend | Laravel 12 (PHP 8.2+), Laravel Sanctum (cookie-based SPA auth) |
+| Database | MySQL |
+| AI | Google Gemini API, called only from the Laravel server (the key never reaches the browser) |
+| Payments | Stripe Checkout (test mode) |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Project Structure
 
-## Contributing
+```
+freelance-llms-/
+├── backend/            Laravel API
+│   ├── app/            Controllers, models, services (AI, Stripe)
+│   ├── database/       Migrations and seeders
+│   └── routes/         API routes (api.php loads each module's route file)
+└── frontend/           React app
+    └── src/
+        ├── pages/      public, student, instructor, admin pages
+        ├── components/ shared and role-specific components
+        ├── services/   API calls
+        ├── config/     navigation per role
+        └── css/        design tokens and styles
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Getting Started
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Requirements
+- PHP 8.2+ and Composer
+- Node.js 20.19+ and npm
+- MySQL
 
-## Security Vulnerabilities
+### 1. Backend
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-## License
+Create an empty MySQL database, then fill in `backend/.env` (see [Environment Variables](#environment-variables)). Then:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
+
+The API runs on `http://localhost:8000`. The seeder creates the admin account from `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+
+**Optional demo data:** import `backend/database/seeders/instructor_admin_demo.sql` into the database (for example with phpMyAdmin) to get sample instructors, courses, and enrollments.
+
+### 2. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The app runs on `http://localhost:5173`. Vite proxies `/api`, `/sanctum`, and `/storage` to the Laravel server on port 8000, so no frontend `.env` is needed for local development.
+
+---
+
+## Environment Variables
+
+Set these in `backend/.env`. Never commit `.env` or real keys.
+
+| Variable | Purpose |
+|---|---|
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection |
+| `APP_URL` | Backend URL, e.g. `http://localhost:8000` |
+| `FRONTEND_URL` | Frontend URL, e.g. `http://localhost:5173` |
+| `SANCTUM_STATEFUL_DOMAINS` | Frontend host(s) allowed to use cookie auth, e.g. `localhost:5173` |
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Admin account created by the seeder (password: 8+ characters) |
+| `GEMINI_API_KEY` | Google Gemini API key for the AI features |
+| `GEMINI_MODEL` | Optional. Gemini model name (defaults to `gemini-3.1-flash-lite`) |
+| `GEMINI_TIMEOUT` | Optional. Request timeout in seconds (defaults to 30) |
+| `STRIPE_SECRET` | Stripe **test** secret key for course checkout |
+| `STRIPE_CURRENCY` | Optional. Checkout currency |
+
+The AI features return a clear "unavailable" message if `GEMINI_API_KEY` is missing; the rest of the platform keeps working.
+
+---
+
+## Useful Commands
+
+| Command | Where | What it does |
+|---|---|---|
+| `php artisan test` | `backend/` | Runs the backend test suite |
+| `npm run dev` | `frontend/` | Starts the dev server |
+| `npm run build` | `frontend/` | Builds for production |
+| `npm run lint` | `frontend/` | Runs ESLint |
+
+---
+
+## User Roles
+
+| Role | Sign-in page | Area |
+|---|---|---|
+| Student | `/login` | `/student` |
+| Instructor | `/login` (after admin approval) | `/instructor` |
+| Admin | `/admin/login` | `/admin/dashboard` |
