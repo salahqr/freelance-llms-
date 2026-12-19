@@ -5,7 +5,8 @@ import { ArrowRight, BookOpen, CheckCircle2, Lock, Mail, Rocket } from 'lucide-r
 import { Alert, Button, Input, Logo } from '../../components/common';
 import { useDocumentTitle } from '../../hooks';
 import { fieldErrors } from '../../services/api';
-import { getHomePathForUser, login } from '../../store/slices/authSlice';
+import { authService } from '../../services/authService';
+import { getHomePathForUser, userUpdated } from '../../store/slices/authSlice';
 import '../../css/admin/login.css';
 
 export default function Login() {
@@ -23,7 +24,14 @@ export default function Login() {
     setMessage('');
     setLoading(true);
     try {
-      const session = await dispatch(login({ email: form.email.trim(), password: form.password })).unwrap();
+      const session = await authService.login({ email: form.email.trim(), password: form.password });
+      if (session.user.role === 'admin') {
+        await authService.logout().catch(() => null);
+        setMessage('Administrator accounts can only sign in from the admin login page.');
+        return;
+      }
+
+      dispatch(userUpdated(session.user));
       const requestedPath = location.state?.from;
       const returnPath = typeof requestedPath === 'string' && requestedPath.startsWith('/') && !requestedPath.startsWith('//')
         ? requestedPath
